@@ -1,0 +1,14 @@
+*{box-sizing:border-box}
+body{margin:0;background:#081421;color:#dbe3ec;font:17px/1.62 system-ui,-apple-system,sans-serif}
+nav,main,footer{max-width:760px;margin:auto;padding:0 24px}
+header{background:#0c1b2b;border-top:4px solid #fe7355;border-bottom:1px solid #233548}
+nav,.name{display:flex;align-items:center}
+nav{justify-content:space-between;height:87px}
+.name{font-weight:900;font-size:23px;letter-spacing:-1px;gap:14px;color:white;text-decoration:none;font-style:italic}
+img{border-radius:11px}a{color:#91edda;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:white}
+h1,h2,strong{color:white}h1{font-size:clamp(38px,7vw,64px);letter-spacing:-.056em;margin:0 0 20px;line-height:1.04}h2{font-size:23px;letter-spacing:-.03em;margin:32px 0 6px;line-height:1.25}p{margin:6px 0 18px}
+.tag{font:700 12px/1.6 ui-monospace,monospace;letter-spacing:.12em;color:#ff997e;margin:42px 0 14px}
+.intro{font-size:21px;line-height:1.47;color:#ecf3fc;padding-bottom:27px;border-bottom:1px solid #304055}
+section{border-left:3px solid #91edda;padding:20px;background:#102437;margin:34px 0}
+section h2{margin-top:0}section p:last-child{margin-bottom:0}
+footer{margin-top:45px;padding-block:22px 43px;font-size:14px;color:#aab9ca;border-top:1px solid #283b4b}
