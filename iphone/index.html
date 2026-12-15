@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#081421">
 <meta name="referrer" content="no-referrer">
 <title>27 LEFT for iPhone | App Store</title>
-<meta name="description" content="Fly Concorde over London, bring a 747 into Heathrow or land a Super Hornet on a carrier. Check availability in the UK, US, Canada and Australia.">
+<meta name="description" content="Fly Concorde over London, bring a 747 into Heathrow or land a Super Hornet on a carrier. Free on the App Store in the UK, US, Canada and Australia.">
 <link rel="canonical" href="https://wudwerd.github.io/27-left/iphone/">
 <meta property="og:title" content="27 LEFT for iPhone">
 <meta property="og:description" content="Can you land a 747 on Heathrow’s runway 27L?">
@@ -59,7 +59,7 @@ h1{font-size:clamp(43px,11.9vw,68px);margin:9px 0 12px}
 section{padding:22px 0 30px}
 }
 </style>
-<script defer src="availability.js?v=4"></script>
+
 </head>
 <body>
 <header>
@@ -68,7 +68,7 @@ section{padding:22px 0 30px}
 </header>
 <main>
 <div class="intro">
-<div><p class="kicker" id="status" role="status">App Store</p>
+<div><p class="kicker" id="status" role="status">London · New York · Pacific</p>
 <h1>27 LEFT <small>for iPhone</small></h1>
 <p class="lead">Take Concorde over London. Bring a 747 into Heathrow in the rain. Or try landing a Super Hornet on a carrier in the Pacific.</p></div>
 <div class="action">
@@ -79,9 +79,9 @@ section{padding:22px 0 30px}
 <option value="ca">Canada</option>
 <option value="au">Australia</option>
 </select></label>
-<a hidden id="store">View on the App Store <span aria-hidden="true">↗</span></a>
-<a id="film" href="https://youtu.be/frCzbuMwCho"><span aria-hidden="true">▶</span> Watch the 20-second film</a>
-<p id="details" aria-live="polite">Check the App Store in the UK, US, Canada or Australia for 27 LEFT.</p>
+<a id="store" href="https://apps.apple.com/app/27-left/id6847284000?uo=4">Download free on the App Store <span aria-hidden="true">↗</span></a>
+<a class="small" id="film" href="https://youtu.be/frCzbuMwCho"><span aria-hidden="true">▶</span> Watch the original trailer</a>
+<p id="details" aria-live="polite">All three aircraft included. No subscription or in-app purchases. Requires a compatible iPhone with iOS 26 or later.</p>
 </div>
 </div>
 <section><h2>On the iPhone 17 Pro Max</h2>
@@ -94,5 +94,28 @@ section{padding:22px 0 30px}
 </main>
 <footer><p>27 LEFT is an independent flight game. The screenshots above were taken on iPhone. The cover shows the game rendered on Mac. The film was captured on Mac with a separate sound mix.</p>
 <p>Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Contains modified Copernicus Sentinel data 2024. New York aerial imagery © <a href="https://github.com/CityOfNewYork/nyc-geo-metadata/blob/main/Metadata/Metadata_AerialImagery.md">City of New York 2024</a>, adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="../notices.zip">Full credits</a>.</p>
-<p>This page checks availability with Apple. No sign-up is needed. &nbsp; <a href="../privacy.html">Privacy</a> &nbsp; <a href="../">Support</a></p></footer>
+<p>Available in the UK, US, Canada and Australia. &nbsp; <a href="../privacy.html">Privacy</a> &nbsp; <a href="../">Support</a></p></footer>
+<script>
+(() => {
+  const country = document.getElementById('country');
+  const store = document.getElementById('store');
+  const url = new URL(location.href);
+  const markets = new Set(Array.from(country.options, option => option.value));
+  const requested = (url.searchParams.get('country') || '').toLowerCase();
+  let region;
+  try { region = new Intl.Locale(navigator.language).region?.toLowerCase(); } catch (_) {}
+  country.value = markets.has(requested) ? requested : markets.has(region) ? region : 'gb';
+  function showStore() {
+    if (markets.has(country.value)) store.href = 'https://apps.apple.com/' + country.value + '/app/27-left/id6847284000?uo=4';
+  }
+  document.getElementById('market').hidden = false;
+  country.addEventListener('change', () => {
+    showStore();
+    url.searchParams.set('country', country.value);
+    try { history.replaceState(null, '', url); } catch (_) {}
+  });
+  window.addEventListener('pageshow', showStore);
+  showStore();
+})();
+</script>
 </body></html>
