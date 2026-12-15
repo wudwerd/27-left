@@ -28,7 +28,7 @@ nav{max-width:1256px;margin:auto;padding:calc(25px + env(safe-area-inset-top)) c
 nav img{border-radius:11px}nav b{font:italic 950 24px/1 system-ui,sans-serif;letter-spacing:-1.2px;text-shadow:0 1px 9px #16202b66}
 nav a{margin-left:auto;font-size:15px;text-shadow:0 1px 5px #101a2c}
 a{color:inherit;text-underline-offset:.23em;text-decoration-thickness:1px}a:focus-visible{outline:3px solid #80e4e6;outline-offset:5px}
-.intro{position:relative;margin-top:-66px;display:grid;grid-template-columns:1fr minmax(285px,33%);align-items:end;gap:20px 5vw;padding-bottom:42px}
+.intro{position:relative;margin-top:-66px;display:grid;grid-template-columns:1fr minmax(330px,33%);align-items:end;gap:20px 5vw;padding-bottom:42px}
 h1,h2,p,figure{margin:0}h1{font-size:clamp(50px,7vw,92px);font-style:italic;letter-spacing:-.065em;font-weight:950;line-height:.99;margin:10px 0 14px}
 h1 small{font-size:.4em;font-weight:500;letter-spacing:-.045em;font-style:normal;white-space:nowrap}
 .kicker{font:700 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--tint);text-transform:uppercase}
@@ -39,9 +39,11 @@ h1 small{font-size:.4em;font-weight:500;letter-spacing:-.045em;font-style:normal
 .action .small{background:none;color:#fff;text-decoration:underline;padding:0;min-height:38px}
 .action .small:hover{background:none;color:var(--tint)}
 .action p{color:var(--muted);font-size:14px}
-.market{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:14px}
-.market select{max-width:100%;min-height:44px;padding:6px 8px;background:#102133;color:var(--paper);border:1px solid #546175;border-radius:9px;font:inherit;font-size:16px}
-.market select:focus-visible{outline:3px solid #80e4e6;outline-offset:3px}
+.market{display:flex;align-items:center;justify-content:space-between;gap:3px;color:var(--muted);font-size:clamp(13px,1.1vw,15px)}
+.market a{white-space:nowrap;min-height:44px;gap:4px;background:none;padding:0 1px;color:var(--paper);font-size:inherit;text-underline-offset:4px}
+.market a:hover,.market a:focus-visible{background:none;color:var(--tint);text-decoration:underline}
+@media(max-width:375px){.market{font-size:12px;gap:2px}.market a{gap:2px}}
+@media(max-width:340px){.market{display:grid;grid-template-columns:1fr 1fr}.market>span{display:none}}
 section{padding:29px 0 33px;border-top:1px solid #324051}
 h2{font-size:clamp(23px,2.9vw,34px);letter-spacing:-.045em;line-height:1.2;margin-bottom:19px}
 .strip{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -85,13 +87,7 @@ section{padding:22px 0 30px}
 <h1>27 LEFT <small>for iPhone</small></h1>
 <p class="lead">Take Concorde over London. Bring a 747 into Heathrow in the rain. Or try landing a Super Hornet on a carrier in the Pacific.</p><a class="enter" href="#heathrow">Try the Heathrow landing challenge ↓</a></div>
 <div class="action" id="download">
-<label class="market" id="market" hidden>App Store
-<select id="country" aria-label="App Store country">
-<option value="gb">United Kingdom</option>
-<option value="us">United States</option>
-<option value="ca">Canada</option>
-<option value="au">Australia</option>
-</select></label>
+<div class="market" id="market" role="group" aria-label="Choose your App Store"><a href="https://apps.apple.com/gb/app/27-left/id6847284000" aria-label="27 LEFT on the UK App Store"><span aria-hidden="true">🇬🇧</span> UK</a> <span aria-hidden="true">·</span> <a href="https://apps.apple.com/us/app/27-left/id6847284000" aria-label="27 LEFT on the US App Store"><span aria-hidden="true">🇺🇸</span> US</a> <span aria-hidden="true">·</span> <a href="https://apps.apple.com/ca/app/27-left/id6847284000" aria-label="27 LEFT on the Canada App Store"><span aria-hidden="true">🇨🇦</span> Canada</a> <span aria-hidden="true">·</span> <a href="https://apps.apple.com/au/app/27-left/id6847284000" aria-label="27 LEFT on the Australia App Store"><span aria-hidden="true">🇦🇺</span> Australia</a></div>
 <a id="store" href="https://apps.apple.com/app/27-left/id6847284000?uo=4">Download free on the App Store <span aria-hidden="true">↗</span></a>
 <a class="small" id="film" href="https://youtube.com/shorts/5aw7556JXWs"><span aria-hidden="true">▶</span> Watch the 15-second film</a>
 <p id="details" aria-live="polite">All three aircraft included. No subscription or in-app purchases. Requires a compatible iPhone with iOS 26 or later.</p>
@@ -124,25 +120,12 @@ section{padding:22px 0 30px}
 <p>Available in the UK, US, Canada and Australia. &nbsp; <a href="../privacy.html">Privacy</a> &nbsp; <a href="../">Support</a></p></footer>
 <script>
 (() => {
-  const country = document.getElementById('country');
+  const market = new URL(location.href).searchParams.get('country')?.toLowerCase();
   const store = document.getElementById('store');
-  const url = new URL(location.href);
-  const markets = new Set(Array.from(country.options, option => option.value));
-  const requested = (url.searchParams.get('country') || '').toLowerCase();
-  let region;
-  try { region = new Intl.Locale(navigator.language).region?.toLowerCase(); } catch (_) {}
-  country.value = markets.has(requested) ? requested : markets.has(region) ? region : 'gb';
-  function showStore() {
-    if (markets.has(country.value)) store.href = 'https://apps.apple.com/' + country.value + '/app/27-left/id6847284000?uo=4';
-  }
-  document.getElementById('market').hidden = false;
-  country.addEventListener('change', () => {
-    showStore();
-    url.searchParams.set('country', country.value);
-    try { history.replaceState(null, '', url); } catch (_) {}
-  });
-  window.addEventListener('pageshow', showStore);
-  showStore();
+  let locale;
+  try { locale = new Intl.Locale(navigator.language).region?.toLowerCase(); } catch (_) {}
+  const code = [market,locale].find(c => ['gb','us','ca','au'].includes(c));
+  if (code) store.href = 'https://apps.apple.com/' + code + '/app/27-left/id6847284000?uo=4';
 })();
 </script>
 </body></html>
