@@ -58,6 +58,19 @@ h1{font-size:clamp(43px,11.9vw,68px);margin:9px 0 12px}
 .strip{grid-template-columns:1fr;gap:23px}
 section{padding:22px 0 30px}
 }
+#heathrow{scroll-margin-top:8px}
+#heathrow .brief{display:grid;grid-template-columns:1.25fr 1fr;gap:25px 5vw;align-items:center}
+#heathrow h2{font-size:clamp(30px,3.75vw,48px);line-height:1.03;margin:12px 0 16px;text-wrap:balance}
+#heathrow ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 4%;list-style:none;counter-reset:landing;padding:0;margin:25px 0 18px}
+#heathrow li{border-top:1px solid #435264;padding-top:17px;color:#cfdbe8;font-size:16px;counter-increment:landing}
+#heathrow li b{display:block;color:var(--paper);font-size:20px;line-height:1.25;letter-spacing:-.024em;margin-bottom:8px}
+#heathrow li b:before{content:counter(landing,decimal-leading-zero);font:600 14px/1 ui-monospace,monospace;color:var(--tint);margin-right:11px}
+#heathrow strong{font-weight:600;color:var(--paper)}
+.challenge-foot{display:flex;align-items:center;flex-wrap:wrap;gap:4px 30px;justify-content:space-between;font-size:16px}
+.challenge-foot a,.enter{color:var(--tint);font-weight:600;display:inline-block;padding:12px 0}
+#market{scroll-margin-top:50px}
+@media(max-width:760px){#heathrow .brief,#heathrow ol{grid-template-columns:minmax(0,1fr);gap:15px}#heathrow ol{margin:19px 0 8px}#heathrow li{padding-top:14px}.challenge-foot{display:block}.challenge-foot span{display:block}}
+
 </style>
 
 </head>
@@ -70,8 +83,8 @@ section{padding:22px 0 30px}
 <div class="intro">
 <div><p class="kicker" id="status" role="status">London · New York · Pacific</p>
 <h1>27 LEFT <small>for iPhone</small></h1>
-<p class="lead">Take Concorde over London. Bring a 747 into Heathrow in the rain. Or try landing a Super Hornet on a carrier in the Pacific.</p></div>
-<div class="action">
+<p class="lead">Take Concorde over London. Bring a 747 into Heathrow in the rain. Or try landing a Super Hornet on a carrier in the Pacific.</p><a class="enter" href="#heathrow">Try the Heathrow landing challenge ↓</a></div>
+<div class="action" id="download">
 <label class="market" id="market" hidden>App Store
 <select id="country" aria-label="App Store country">
 <option value="gb">United Kingdom</option>
@@ -80,10 +93,24 @@ section{padding:22px 0 30px}
 <option value="au">Australia</option>
 </select></label>
 <a id="store" href="https://apps.apple.com/app/27-left/id6847284000?uo=4">Download free on the App Store <span aria-hidden="true">↗</span></a>
-<a class="small" id="film" href="https://youtu.be/frCzbuMwCho"><span aria-hidden="true">▶</span> Watch the original trailer</a>
+<a class="small" id="film" href="https://youtube.com/shorts/5aw7556JXWs"><span aria-hidden="true">▶</span> Watch the 15-second film</a>
 <p id="details" aria-live="polite">All three aircraft included. No subscription or in-app purchases. Requires a compatible iPhone with iOS 26 or later.</p>
 </div>
 </div>
+<section id="heathrow" aria-labelledby="question">
+  <div class="brief">
+    <div><p class="kicker">Heathrow landing challenge &nbsp; / &nbsp; 27L</p>
+    <h2 id="question">Can you score 95 in the rain?</h2>
+    <p class="lead">Bring the 747 into Heathrow. Aim for 95 out of 100 or better. On level points, the landing closest to the centreline takes it.</p></div>
+    <figure><img src="cockpit.webp" width="1060" height="488" alt="The runway ahead through the rain on the 747 windscreen in 27 LEFT on iPhone"></figure>
+  </div>
+  <ol>
+    <li><b>Set up the approach</b>Pick the <strong>747-400</strong> in the hangar. Open <strong>Options</strong> and choose <strong>Final</strong>, <strong>Day</strong> and <strong>Rain</strong>. Use <strong>Airline</strong> handling and tap <strong>Fly 747-400</strong>.</li>
+    <li><b>Lower the gear</b>Tap <strong>Gear UP</strong> and check it changes to <strong>Gear DN</strong>. After touchdown, take a screenshot of your points and metres off centre before the result disappears.</li>
+    <li><b>Show us the landing</b>Tap <strong>Share 9:16</strong> for a replay. Post your clip or screenshot with <strong>#27LEFTChallenge</strong>. Add your distance in the caption. Have as many goes as you like.</li>
+  </ol>
+  <div class="challenge-foot"><span>Tag 27 LEFT on <a href="https://www.instagram.com/fly27left/">Instagram</a> or <a href="https://www.tiktok.com/@27.left">TikTok</a>.</span><a href="#download">Get the game free on iPhone ↑</a></div>
+</section>
 <section><h2>On the iPhone 17 Pro Max</h2>
 <div class="strip">
 <figure><img src="westminster.webp" alt="Concorde banking above Westminster and the Thames"><figcaption>Concorde over Westminster</figcaption></figure>
