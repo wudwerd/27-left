@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script defer src="../campaign.js"></script>
 <title>Can you land a 747 at Kai Tak? | 27 LEFT</title>
 <meta name="description" content="Call your score before the turn over Kowloon. One 747, one go at Kai Tak. Get 27 LEFT free on iPhone and share your result.">
 <meta property="og:title" content="I could land that. Go on then.">
@@ -28,7 +29,7 @@ footer p{margin:0}summary{cursor:pointer}#make{scroll-margin-top:16px}
 <div class="hero"><section><div class="brand">BOEING 747 &nbsp; / &nbsp; RUNWAY 13</div>
 <h1>“I could land that.”<br><span>Go on then.</span></h1>
 <p>Tell your mates what you’ll score out of 100. One go at landing a 747 at Kai Tak. Send the screenshot afterwards.</p>
-<div class="cta"><a class="btn" id="app" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=27mates&amp;mt=8" target="_blank" rel="noopener">Get 27 LEFT free</a> &nbsp; <a href="#make">Make a scorecard</a></div>
+<div class="cta"><a class="btn" id="app" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-kaitak&amp;mt=8" target="_blank" rel="noopener">Get 27 LEFT free</a> &nbsp; <a href="#make">Make a scorecard</a></div>
 <small>iPhone 15 Pro or later with A17 Pro or newer. iOS 26 or later.<br>Free. No ads or in-app purchases.</small>
 <p><b>In the game</b><br>Lost Legends &nbsp; / &nbsp; Kai Tak &nbsp; / &nbsp; The checkerboard</p>
 </section><video controls playsinline preload="none" poster="cover.jpg" src="one-go.mp4" aria-label="A 747 banks over Kowloon towards runway 13 in 27 LEFT. Assisted game footage on Mac with aircraft sounds."></video></div>
@@ -40,14 +41,14 @@ footer p{margin:0}summary{cursor:pointer}#make{scroll-margin-top:16px}
 <button disabled id="save">Save my prediction</button><button disabled id="copy">Copy for the group</button>
 <textarea hidden readonly id="fallback" rows="7"></textarea>
 <output id="msg" aria-live="polite"></output>
-<small><a target="_blank" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=27mates&amp;mt=8" rel="noopener">Get 27 LEFT free on iPhone</a><br>Lost Legends &nbsp; / &nbsp; Kai Tak &nbsp; / &nbsp; The checkerboard</small>
+<small><a target="_blank" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-kaitak&amp;mt=8" rel="noopener">Get 27 LEFT free on iPhone</a><br>Lost Legends &nbsp; / &nbsp; Kai Tak &nbsp; / &nbsp; The checkerboard</small>
 <small>The card uses what you enter here. Nothing is posted automatically. Send your game screenshot with the result.</small>
 </section><canvas width="1080" height="1350" id="ticket" role="img" aria-label="Preview of shareable flight score"></canvas></main>
 <footer><a href="../iphone/">All flights</a><a href="../privacy.html">Privacy</a><a href="../">Support</a>
 <details><summary>Film credits</summary>
 <p>Assisted 747 landing captured in 27 LEFT on Mac, edited across camera angles. Aircraft sound adapted from <a href="https://freesound.org/people/hannagreen/sounds/346570/">hannagreen</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. © <a href="https://doi.org/10.5281/zenodo.7254221">ESA WorldCover project 2021</a>. Contains modified Copernicus Sentinel data processed by the ESA WorldCover consortium, CC BY 4.0. Terrain by Mapzen, SRTM data from NASA and USGS. Runways from OurAirports.</p></details></footer>
 <script>
-const el=id=>document.getElementById(id),cv=el('ticket'),ctx=cv.getContext('2d'),url=document.getElementById('app').href;
+const el=id=>document.getElementById(id),cv=el('ticket'),ctx=cv.getContext('2d'),url='https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&ct=27mates&mt=8';
 const navy='#091927', white='#fbf8ef', red='#ff8354';
 if(navigator.share){const btn=document.createElement('button');btn.textContent='Share with a mate';btn.id='share';el('copy').before(btn);btn.onclick=async()=>{try{await navigator.share({text:caption})}catch(e){if(e.name!=='AbortError') el('copy').click()}}}
 let caption='',gotResult=false;
@@ -75,7 +76,7 @@ function render(){
  box(62,848,955,132,red);line(punch,94,935,60,navy,895);
  line('Your go.',62,1113,99);line('27 LEFT    /    Free on iPhone',67,1207,43);
  line('Lost Legends   /   Kai Tak   /   The checkerboard',67,1270,30,'#405561',956);
- caption=(gotResult?'I said '+p+'/100. I got '+r+'. Your go.':'I reckon I can get '+p+'/100 on my first go. What are you going for?')+'\n\n747 into Kai Tak. One go. Call your score before you fly. Screenshot afterwards.\n\n27 LEFT. Free on iPhone.\n'+url+'\n\nLost Legends > Kai Tak > The checkerboard\nhttps://wudwerd.github.io/27-left/kai-tak/';
+ caption=(gotResult?'I said '+p+'/100. I got '+r+'. Your go.':'I reckon I can get '+p+'/100 on my first go. What are you going for?')+'\n\n747 into Kai Tak. One go. Call your score before you fly. Screenshot afterwards.\n\n27 LEFT. Free on iPhone.\n'+url+'\n\nLost Legends > Kai Tak > The checkerboard\nhttps://wudwerd.github.io/27-left/kai-tak/?ct=27mates';
 }
 for(const k of ['name','pred','got'])el(k).addEventListener('input',render);
 el('save').onclick=()=>{const a=document.createElement('a');a.download='27-LEFT-'+(gotResult?'result':'prediction')+'.png';a.href=cv.toDataURL('image/png');a.click();el('msg').textContent='If the picture opens in a tab, hold it to save it.'};
