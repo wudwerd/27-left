@@ -9,6 +9,7 @@ I started it so I could fly Concorde with my son, and got a bit carried away.
 - [Download 27 LEFT free on the App Store](https://apps.apple.com/app/27-left/id6847284000)
 - [Fly Concorde from Heathrow](https://wudwerd.github.io/27-left/concorde/)
 - [27 LEFT for iPhone](https://wudwerd.github.io/27-left/iphone/)
+- [Is there a Concorde flight simulator?](https://wudwerd.github.io/27-left/concorde-flight-simulator/)
 - [Player support](https://wudwerd.github.io/27-left/)
 
 It has no ads and no in-app purchases. You'll need an iPhone 15 Pro, 15 Pro Max or a newer iPhone with an A17 Pro chip or later, running iOS 26 or later.
