@@ -8,7 +8,7 @@
 <script defer src="../campaign.js"></script>
 <title>27 LEFT | Concorde and 747 flight simulator for iPhone</title>
 <meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=web-iphone&amp;mt=8">
-<meta name="description" content="Fly Concorde over London, bring a 747 into Heathrow or land a Super Hornet on a carrier. Free on the App Store in the UK, US, Canada, Australia, India, Malaysia and all 27 EU countries.">
+<meta name="description" content="Fly Concorde over London, bring a 747 into Heathrow or land a Super Hornet on a carrier. Free on iPhone, with no ads or in-app purchases.">
 <link rel="canonical" href="https://wudwerd.github.io/27-left/iphone/">
 <meta property="og:title" content="27 LEFT for iPhone">
 <meta property="og:description" content="Can you land a 747 on Heathrow’s runway 27L?">
@@ -42,16 +42,22 @@ h1 small{font-size:.4em;font-weight:500;letter-spacing:-.045em;font-style:normal
 .action .small:hover{background:none;color:var(--tint)}
 .action p{color:var(--muted);font-size:14px}
 .market{flex-wrap:wrap}
-.market details{width:100%;text-align:left;min-width:0}
-.market summary{cursor:pointer;min-height:44px;text-align:center;line-height:44px;color:var(--paper);font-weight:700}
-.market summary:focus-visible{outline:3px solid #80e4e6}
-.market details div{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:2px 8px;max-height:240px;overflow-y:auto;border:1px solid #435264;border-radius:12px;padding:5px;overscroll-behavior:contain}
-.market details a:focus-visible{outline-offset:-3px}
+.shortcuts{width:100%;text-align:left;min-width:0}
+.shortcuts summary{cursor:pointer;min-height:44px;text-align:center;line-height:44px;color:var(--paper);font-weight:700}
+.shortcuts summary:focus-visible{outline:3px solid #80e4e6}
+.market .regions{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:2px 8px;max-height:240px;overflow-y:auto;border:1px solid #435264;border-radius:12px;padding:5px;overscroll-behavior:contain}
+.market .regions a:focus-visible{outline-offset:-3px}
+.market .regions a{line-height:1.25;padding:4px;min-width:0}
+.market .regions [hidden]{display:none}
+.market input:not([hidden]){font:inherit;font-size:16px;color:var(--paper);border:1px solid #435264;border-radius:10px;background:#101f2c;display:block;min-height:44px;width:100%;margin:6px 0;padding:6px 12px}
+.market input:focus-visible{outline:2px solid var(--tint)}
+.market input::placeholder{color:var(--muted)}
+.market .regions p{grid-column:1/-1;padding:12px}
 .market{display:flex;align-items:center;justify-content:space-between;gap:3px;color:var(--muted);font-size:clamp(13px,1.1vw,15px)}
-.market a{white-space:nowrap;min-height:44px;gap:4px;background:none;padding:0 1px;color:var(--paper);font-size:inherit;text-underline-offset:4px}
+.market a{white-space:normal;overflow-wrap:anywhere;min-height:44px;gap:4px;background:none;padding:0 1px;color:var(--paper);font-size:inherit;text-underline-offset:4px}
 .market a:hover,.market a:focus-visible{background:none;color:var(--tint);text-decoration:underline}
 @media(max-width:375px){.market{font-size:12px;gap:2px}.market a{gap:2px}}
-@media(max-width:340px){.market{display:grid;grid-template-columns:1fr 1fr}.market>span{display:none}.market details{grid-column:1/-1}}
+
 section{padding:29px 0 33px;border-top:1px solid #324051}
 h2{font-size:clamp(23px,2.9vw,34px);letter-spacing:-.045em;line-height:1.2;margin-bottom:19px}
 .strip{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -95,39 +101,184 @@ section{padding:22px 0 30px}
 <h1>27 LEFT <small>for iPhone</small></h1>
 <p class="lead">Can you land a 747 on Heathrow’s 27L? Try it in the rain. Then fly Concorde over Manhattan at night or bring a Super Hornet back to a carrier in the Pacific.</p><a class="enter" href="#heathrow">Try the Heathrow landing challenge ↓</a></div>
 <div class="action" id="download">
-<div class="market" id="market" role="group" aria-label="Choose your App Store"><a href="https://apps.apple.com/gb/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8" aria-label="27 LEFT on the UK App Store"><span aria-hidden="true">🇬🇧</span> UK</a> <span aria-hidden="true">·</span> <a href="https://apps.apple.com/us/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8" aria-label="27 LEFT on the US App Store"><span aria-hidden="true">🇺🇸</span> US</a> <span aria-hidden="true">·</span> <a href="https://apps.apple.com/ca/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8" aria-label="27 LEFT on the Canada App Store"><span aria-hidden="true">🇨🇦</span> Canada</a> <span aria-hidden="true">·</span> <a href="https://apps.apple.com/au/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8" aria-label="27 LEFT on the Australia App Store"><span aria-hidden="true">🇦🇺</span> Australia</a>
-<details><summary>India, Malaysia and EU App Stores</summary><div>
+<a id="store" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Download free on the App Store <span aria-hidden="true">↗</span></a>
+<details class="shortcuts"><summary>Choose a country or region</summary><div class="market" id="market" role="group" aria-label="App Store links">
+<input type="search" id="find-market" hidden aria-label="Find a country or region" placeholder="Find a country or region" autocomplete="off" spellcheck="false">
+<div class="regions">
+<a lang="en" href="https://apps.apple.com/al/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Albania</a>
+<a lang="en" href="https://apps.apple.com/dz/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Algeria</a>
+<a lang="en" href="https://apps.apple.com/ao/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Angola</a>
+<a lang="en" href="https://apps.apple.com/ai/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Anguilla</a>
+<a lang="en" href="https://apps.apple.com/ag/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Antigua and Barbuda</a>
+<a lang="en" href="https://apps.apple.com/ar/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Argentina</a>
+<a lang="en" href="https://apps.apple.com/am/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Armenia</a>
+<a lang="en" href="https://apps.apple.com/au/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Australia</a>
 <a lang="en" href="https://apps.apple.com/at/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Austria</a>
+<a lang="en" href="https://apps.apple.com/az/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Azerbaijan</a>
+<a lang="en" href="https://apps.apple.com/bs/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Bahamas</a>
+<a lang="en" href="https://apps.apple.com/bh/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Bahrain</a>
+<a lang="en" href="https://apps.apple.com/bb/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Barbados</a>
+<a lang="en" href="https://apps.apple.com/by/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Belarus</a>
 <a lang="en" href="https://apps.apple.com/be/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Belgium</a>
+<a lang="en" href="https://apps.apple.com/bz/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Belize</a>
+<a lang="en" href="https://apps.apple.com/bj/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Benin</a>
+<a lang="en" href="https://apps.apple.com/bm/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Bermuda</a>
+<a lang="en" href="https://apps.apple.com/bt/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Bhutan</a>
+<a lang="en" href="https://apps.apple.com/bo/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Bolivia</a>
+<a lang="en" href="https://apps.apple.com/ba/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Bosnia and Herzegovina</a>
+<a lang="en" href="https://apps.apple.com/bw/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Botswana</a>
+<a lang="en" href="https://apps.apple.com/br/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Brazil</a>
+<a lang="en" href="https://apps.apple.com/vg/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">British Virgin Islands</a>
+<a lang="en" href="https://apps.apple.com/bn/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Brunei</a>
 <a lang="en" href="https://apps.apple.com/bg/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Bulgaria</a>
+<a lang="en" href="https://apps.apple.com/bf/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Burkina Faso</a>
+<a lang="en" href="https://apps.apple.com/kh/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Cambodia</a>
+<a lang="en" href="https://apps.apple.com/cm/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Cameroon</a>
+<a lang="en" href="https://apps.apple.com/ca/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Canada</a>
+<a lang="en" href="https://apps.apple.com/cv/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Cape Verde</a>
+<a lang="en" href="https://apps.apple.com/ky/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Cayman Islands</a>
+<a lang="en" href="https://apps.apple.com/td/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Chad</a>
+<a lang="en" href="https://apps.apple.com/cl/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Chile</a>
+<a lang="en" href="https://apps.apple.com/co/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Colombia</a>
+<a lang="en" href="https://apps.apple.com/cr/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Costa Rica</a>
+<a lang="en" href="https://apps.apple.com/ci/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Côte d’Ivoire</a>
 <a lang="en" href="https://apps.apple.com/hr/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Croatia</a>
 <a lang="en" href="https://apps.apple.com/cy/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Cyprus</a>
 <a lang="en" href="https://apps.apple.com/cz/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Czechia</a>
 <a lang="en" href="https://apps.apple.com/dk/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Denmark</a>
+<a lang="en" href="https://apps.apple.com/dm/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Dominica</a>
+<a lang="en" href="https://apps.apple.com/do/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Dominican Republic</a>
+<a lang="en" href="https://apps.apple.com/cd/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">DR Congo</a>
+<a lang="en" href="https://apps.apple.com/ec/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Ecuador</a>
+<a lang="en" href="https://apps.apple.com/eg/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Egypt</a>
+<a lang="en" href="https://apps.apple.com/sv/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">El Salvador</a>
 <a lang="en" href="https://apps.apple.com/ee/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Estonia</a>
+<a lang="en" href="https://apps.apple.com/sz/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Eswatini</a>
+<a lang="en" href="https://apps.apple.com/fj/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Fiji</a>
 <a lang="en" href="https://apps.apple.com/fi/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Finland</a>
-<a lang="en" href="https://apps.apple.com/fr/app/apple-store/id6847284000?l=en-GB&amp;pt=120290037&amp;ct=web-iphone&amp;mt=8">France</a>
-<a lang="en" href="https://apps.apple.com/de/app/apple-store/id6847284000?l=en-GB&amp;pt=120290037&amp;ct=web-iphone&amp;mt=8">Germany</a>
+<a lang="en" href="https://apps.apple.com/fr/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">France</a>
+<a lang="en" href="https://apps.apple.com/ga/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Gabon</a>
+<a lang="en" href="https://apps.apple.com/gm/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Gambia</a>
+<a lang="en" href="https://apps.apple.com/ge/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Georgia</a>
+<a lang="en" href="https://apps.apple.com/de/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Germany</a>
+<a lang="en" href="https://apps.apple.com/gh/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Ghana</a>
 <a lang="en" href="https://apps.apple.com/gr/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Greece</a>
+<a lang="en" href="https://apps.apple.com/gd/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Grenada</a>
+<a lang="en" href="https://apps.apple.com/gt/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Guatemala</a>
+<a lang="en" href="https://apps.apple.com/gw/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Guinea-Bissau</a>
+<a lang="en" href="https://apps.apple.com/gy/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Guyana</a>
+<a lang="en" href="https://apps.apple.com/hn/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Honduras</a>
+<a lang="en" href="https://apps.apple.com/hk/app/27-left/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Hong Kong</a>
 <a lang="en" href="https://apps.apple.com/hu/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Hungary</a>
+<a lang="en" href="https://apps.apple.com/is/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Iceland</a>
 <a lang="en" href="https://apps.apple.com/in/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">India</a>
+<a lang="en" href="https://apps.apple.com/id/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Indonesia</a>
+<a lang="en" href="https://apps.apple.com/iq/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Iraq</a>
 <a lang="en" href="https://apps.apple.com/ie/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Ireland</a>
+<a lang="en" href="https://apps.apple.com/il/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Israel</a>
 <a lang="en" href="https://apps.apple.com/it/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Italy</a>
+<a lang="en" href="https://apps.apple.com/jm/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Jamaica</a>
+<a lang="en" href="https://apps.apple.com/jp/app/27-left/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Japan</a>
+<a lang="en" href="https://apps.apple.com/jo/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Jordan</a>
+<a lang="en" href="https://apps.apple.com/kz/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Kazakhstan</a>
+<a lang="en" href="https://apps.apple.com/ke/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Kenya</a>
+<a lang="en" href="https://apps.apple.com/xk/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Kosovo</a>
+<a lang="en" href="https://apps.apple.com/kw/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Kuwait</a>
+<a lang="en" href="https://apps.apple.com/kg/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Kyrgyzstan</a>
+<a lang="en" href="https://apps.apple.com/la/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Laos</a>
 <a lang="en" href="https://apps.apple.com/lv/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Latvia</a>
+<a lang="en" href="https://apps.apple.com/lb/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Lebanon</a>
+<a lang="en" href="https://apps.apple.com/lr/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Liberia</a>
+<a lang="en" href="https://apps.apple.com/ly/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Libya</a>
 <a lang="en" href="https://apps.apple.com/lt/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Lithuania</a>
 <a lang="en" href="https://apps.apple.com/lu/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Luxembourg</a>
+<a lang="en" href="https://apps.apple.com/mo/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Macau</a>
+<a lang="en" href="https://apps.apple.com/mg/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Madagascar</a>
+<a lang="en" href="https://apps.apple.com/mw/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Malawi</a>
 <a lang="en" href="https://apps.apple.com/my/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Malaysia</a>
+<a lang="en" href="https://apps.apple.com/mv/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Maldives</a>
+<a lang="en" href="https://apps.apple.com/ml/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Mali</a>
 <a lang="en" href="https://apps.apple.com/mt/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Malta</a>
+<a lang="en" href="https://apps.apple.com/mr/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Mauritania</a>
+<a lang="en" href="https://apps.apple.com/mu/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Mauritius</a>
+<a lang="en" href="https://apps.apple.com/mx/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Mexico</a>
+<a lang="en" href="https://apps.apple.com/fm/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Micronesia</a>
+<a lang="en" href="https://apps.apple.com/md/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Moldova</a>
+<a lang="en" href="https://apps.apple.com/mn/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Mongolia</a>
+<a lang="en" href="https://apps.apple.com/me/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Montenegro</a>
+<a lang="en" href="https://apps.apple.com/ms/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Montserrat</a>
+<a lang="en" href="https://apps.apple.com/ma/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Morocco</a>
+<a lang="en" href="https://apps.apple.com/mz/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Mozambique</a>
+<a lang="en" href="https://apps.apple.com/mm/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Myanmar</a>
+<a lang="en" href="https://apps.apple.com/na/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Namibia</a>
+<a lang="en" href="https://apps.apple.com/nr/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Nauru</a>
+<a lang="en" href="https://apps.apple.com/np/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Nepal</a>
 <a lang="en" href="https://apps.apple.com/nl/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Netherlands</a>
+<a lang="en" href="https://apps.apple.com/nz/app/27-left/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">New Zealand</a>
+<a lang="en" href="https://apps.apple.com/ni/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Nicaragua</a>
+<a lang="en" href="https://apps.apple.com/ne/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Niger</a>
+<a lang="en" href="https://apps.apple.com/ng/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Nigeria</a>
+<a lang="en" href="https://apps.apple.com/mk/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">North Macedonia</a>
+<a lang="en" href="https://apps.apple.com/no/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Norway</a>
+<a lang="en" href="https://apps.apple.com/om/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Oman</a>
+<a lang="en" href="https://apps.apple.com/pk/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Pakistan</a>
+<a lang="en" href="https://apps.apple.com/pw/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Palau</a>
+<a lang="en" href="https://apps.apple.com/pa/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Panama</a>
+<a lang="en" href="https://apps.apple.com/pg/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Papua New Guinea</a>
+<a lang="en" href="https://apps.apple.com/py/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Paraguay</a>
+<a lang="en" href="https://apps.apple.com/pe/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Peru</a>
+<a lang="en" href="https://apps.apple.com/ph/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Philippines</a>
 <a lang="en" href="https://apps.apple.com/pl/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Poland</a>
 <a lang="en" href="https://apps.apple.com/pt/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Portugal</a>
+<a lang="en" href="https://apps.apple.com/qa/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Qatar</a>
+<a lang="en" href="https://apps.apple.com/cg/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Republic of the Congo</a>
 <a lang="en" href="https://apps.apple.com/ro/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Romania</a>
+<a lang="en" href="https://apps.apple.com/ru/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Russia</a>
+<a lang="en" href="https://apps.apple.com/rw/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Rwanda</a>
+<a lang="en" href="https://apps.apple.com/st/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">São Tomé and Príncipe</a>
+<a lang="en" href="https://apps.apple.com/sa/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Saudi Arabia</a>
+<a lang="en" href="https://apps.apple.com/sn/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Senegal</a>
+<a lang="en" href="https://apps.apple.com/rs/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Serbia</a>
+<a lang="en" href="https://apps.apple.com/sc/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Seychelles</a>
+<a lang="en" href="https://apps.apple.com/sl/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Sierra Leone</a>
+<a lang="en" href="https://apps.apple.com/sg/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Singapore</a>
 <a lang="en" href="https://apps.apple.com/sk/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Slovakia</a>
 <a lang="en" href="https://apps.apple.com/si/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Slovenia</a>
+<a lang="en" href="https://apps.apple.com/sb/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Solomon Islands</a>
+<a lang="en" href="https://apps.apple.com/za/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">South Africa</a>
+<a lang="en" href="https://apps.apple.com/kr/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">South Korea</a>
 <a lang="en" href="https://apps.apple.com/es/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Spain</a>
+<a lang="en" href="https://apps.apple.com/lk/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Sri Lanka</a>
+<a lang="en" href="https://apps.apple.com/kn/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">St. Kitts and Nevis</a>
+<a lang="en" href="https://apps.apple.com/lc/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">St. Lucia</a>
+<a lang="en" href="https://apps.apple.com/vc/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">St. Vincent and the Grenadines</a>
+<a lang="en" href="https://apps.apple.com/sr/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Suriname</a>
 <a lang="en" href="https://apps.apple.com/se/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Sweden</a>
-</div></details></div>
-<a id="store" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Download free on the App Store <span aria-hidden="true">↗</span></a>
+<a lang="en" href="https://apps.apple.com/ch/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Switzerland</a>
+<a lang="en" href="https://apps.apple.com/tw/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Taiwan</a>
+<a lang="en" href="https://apps.apple.com/tj/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Tajikistan</a>
+<a lang="en" href="https://apps.apple.com/tz/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Tanzania</a>
+<a lang="en" href="https://apps.apple.com/th/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Thailand</a>
+<a lang="en" href="https://apps.apple.com/to/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Tonga</a>
+<a lang="en" href="https://apps.apple.com/tt/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Trinidad and Tobago</a>
+<a lang="en" href="https://apps.apple.com/tn/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Tunisia</a>
+<a lang="en" href="https://apps.apple.com/tr/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Türkiye</a>
+<a lang="en" href="https://apps.apple.com/tm/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Turkmenistan</a>
+<a lang="en" href="https://apps.apple.com/tc/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Turks and Caicos Islands</a>
+<a lang="en" href="https://apps.apple.com/ug/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Uganda</a>
+<a lang="en" href="https://apps.apple.com/ua/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Ukraine</a>
+<a lang="en" href="https://apps.apple.com/ae/app/27-left/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">United Arab Emirates</a>
+<a lang="en" href="https://apps.apple.com/gb/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">United Kingdom</a>
+<a lang="en" href="https://apps.apple.com/us/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">United States</a>
+<a lang="en" href="https://apps.apple.com/uy/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Uruguay</a>
+<a lang="en" href="https://apps.apple.com/uz/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Uzbekistan</a>
+<a lang="en" href="https://apps.apple.com/vu/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Vanuatu</a>
+<a lang="en" href="https://apps.apple.com/ve/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Venezuela</a>
+<a lang="en" href="https://apps.apple.com/ye/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Yemen</a>
+<a lang="en" href="https://apps.apple.com/zm/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Zambia</a>
+<a lang="en" href="https://apps.apple.com/zw/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Zimbabwe</a>
+<p hidden role="status">No matching country or region.</p>
+</div></div></details>
 <a class="small" id="film" href="https://youtube.com/shorts/5aw7556JXWs"><span aria-hidden="true">▶</span> Watch the 15-second film</a>
 <p id="details" aria-live="polite">Free to fly. No ads, accounts or in-app purchases.<br>Requires iPhone 15 Pro, 15 Pro Max or a newer iPhone with an A17 Pro chip or later. iOS 26 or later.</p>
 </div>
@@ -143,7 +294,7 @@ section{padding:22px 0 30px}
   <ol>
     <li><b>Set up the approach</b>Pick the <strong>747-400</strong> in the hangar. Open <strong>Options</strong> and choose <strong>Final</strong>, <strong>Day</strong> and <strong>Rain</strong>. Use <strong>Airline</strong> handling and tap <strong>Fly 747-400</strong>.</li>
     <li><b>Lower the gear</b>Tap <strong>Gear UP</strong> and check it changes to <strong>Gear DN</strong>.</li>
-    <li><b>Show us the landing</b>On version 1.0, a screenshot of your result is enough. In 1.1, tap <strong>Share 9:16</strong>. The film includes your score and metres off centre. Post either with <strong>#27LEFTChallenge</strong>.</li>
+    <li><b>Show us the landing</b>Tap <strong>Share 9:16</strong> after landing. The replay shows your score and metres off centre. Post the clip or a screenshot with <strong>#27LEFTChallenge</strong>.</li>
   </ol>
   <div class="challenge-foot"><span>Tag 27 LEFT on <a href="https://www.instagram.com/fly27left/">Instagram</a> or <a href="https://www.tiktok.com/@27.left">TikTok</a>.</span><a href="#download">Get the game free on iPhone ↑</a></div>
 </section>
@@ -158,16 +309,31 @@ section{padding:22px 0 30px}
 </main>
 <footer><p>27 LEFT is an independent flight game. The cover and gallery were captured on iPhone. The daytime approach was captured on Mac using the iPhone game package. The film was recorded on Mac with a separate sound mix.</p>
 <p>Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Contains modified Copernicus Sentinel data 2024. New York aerial imagery © <a href="https://github.com/CityOfNewYork/nyc-geo-metadata/blob/main/Metadata/Metadata_AerialImagery.md">City of New York 2024</a>, adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="../notices.zip">Full credits</a>.</p>
-<p>Available in the UK, US, Canada, Australia, India, Malaysia and all 27 EU countries. &nbsp; <a href="../privacy.html">Privacy</a> &nbsp; <a href="../">Support</a></p></footer>
+<p>Availability depends on your Apple Account country or region. &nbsp; <a href="../privacy.html">Privacy</a> &nbsp; <a href="../">Support</a></p></footer>
 <script>
 (() => {
   const market = new URL(location.href).searchParams.get('country')?.toLowerCase();
   const store = document.getElementById('store');
-  const code = ['gb', 'us', 'ca', 'au', 'at', 'be', 'bg', 'hr', 'cy', 'cz', 'dk', 'ee', 'fi', 'fr', 'de', 'gr', 'hu', 'in', 'ie', 'it', 'lv', 'lt', 'lu', 'my', 'mt', 'nl', 'pl', 'pt', 'ro', 'sk', 'si', 'es', 'se'].includes(market) ? market : null;
-  if (code) {
-    const countryLink = document.querySelector('#market a[href^="https://apps.apple.com/' + code + '/"]');
-    if (countryLink) store.href = countryLink.href;
-  }
+  const lookup = document.getElementById('find-market');
+  const empty = document.querySelector('.regions [role="status"]');
+  const normal = value => value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const aliases = {gb:'uk united kingdom britain england scotland wales northern ireland',us:'usa america',ae:'uae dubai',cz:'czech republic',kr:'korea republic of',tr:'turkey',hk:'hong kong',mo:'macao',cd:'democratic republic of the congo',ci:'ivory coast',tw:'taiwan'};
+  const links = Array.from(document.querySelectorAll('#market a'), a => {
+    const region = new URL(a.href).pathname.split('/')[1];
+    if (market === region) store.href = a.href;
+    return {a, region, text: normal(a.textContent + ' ' + (aliases[region] || ''))};
+  });
+  lookup.hidden = false;
+  lookup.addEventListener('input', () => {
+    const term = normal(lookup.value);
+    let visible = 0;
+    for (const {a, region, text} of links) {
+      a.hidden = term !== region && !text.includes(term);
+      if (!a.hidden) visible++;
+    }
+    empty.hidden = visible > 0;
+    empty.parentElement.scrollTop = 0;
+  });
 })();
 </script>
 </body></html>
