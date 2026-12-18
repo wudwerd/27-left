@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08131e">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'self' 'unsafe-inline'">
+<title>Spot the runway | The Kai Tak challenge · 27 LEFT</title>
+<meta name="description" content="A 747 over Hong Kong. One tap. How quickly can you find the runway at Kai Tak? Play free in your browser and challenge a mate.">
+<link rel="canonical" href="https://wudwerd.github.io/27-left/spot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="27 LEFT">
+<meta property="og:title" content="How fast can you spot the runway?">
+<meta property="og:description" content="One 747. One tap. You've got 25 seconds over Hong Kong. Play free in your browser.">
+<meta property="og:url" content="https://wudwerd.github.io/27-left/spot/">
+<meta property="og:image" content="https://wudwerd.github.io/27-left/spot/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 747 turning above Kowloon in 27 LEFT. Spot the runway.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="headline.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="spot.css">
+<script defer src="../campaign.js?v=spot1"></script>
+<script defer src="strip.js"></script>
+<script defer src="spot.js"></script>
+<script defer src="qr.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="send" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></symbol>
+ <symbol id="chev" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6m-6-1a9 9 0 1 1 1 8"/></symbol>
+ <symbol id="links" viewBox="0 0 24 24"><path d="M9 14 15 8m-4-1 4-4a4.3 4.3 0 1 1 6 6l-4 4M7 11l-4 4a4.3 4.3 0 1 0 6 6l4-4"/></symbol>
+ <symbol id="chat" viewBox="0 0 24 24"><path d="M21.5 11.7a9.4 9.4 0 0 1-13.8 8.4L2 22l1.7-5.5A9.5 9.5 0 1 1 21.5 11.7Z"/><path d="M8 7c-2 2 1.3 7.2 6.1 9.1 1 .3 2.2-.4 2.7-1.5l-3-1.6-1.1 1-3-3.1.8-1.2L9 7Z" fill="currentColor" stroke-width=".8"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+</svg>
+<div id="shell">
+<header>
+ <a class="logo" href="../iphone/" aria-label="27 LEFT home"><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M1 28 25 2" stroke="#ff7147"/><path d="M10 33 33 8" stroke="#fff"/><path d="M25 33 37 20" stroke="#99c8ed"/></svg>27 LEFT</a>
+ <button id="sendTop" class="plain"><svg aria-hidden="true"><use href="#send"/></svg>Share challenge</button>
+</header>
+<main>
+<section id="home" class="boarding">
+ <div class="visual">
+  <img id="cover" src="approach.jpg" width="1080" height="1920" alt="747 banking low above Kowloon in 27 LEFT" fetchpriority="high">
+  <div class="location"><span class="pin"></span> HONG KONG <i></i> KAI TAK</div>
+  <div class="camera" aria-hidden="true"><span>747-400</span><span>RWY &nbsp;13</span></div>
+ </div>
+ <div class="brief">
+  <div class="eyebrow"><span class="stripes"></span>Kai Tak challenge</div>
+  <h1>Spot the<br><em>runway</em></h1>
+  <p id="invitation" hidden></p>
+  <p id="explain">You’ve got 25 seconds. Tap the runway as soon as you see it. Your first tap counts.</p>
+  <button id="start" class="primary" disabled><span class="play"></span><span id="startText">Play now</span><svg aria-hidden="true"><use href="#chev"/></svg></button>
+  <div id="hint">Free to play &nbsp; · &nbsp; No sign-up or download</div>
+  <p id="error" role="alert" hidden></p>
+  <noscript>Turn on JavaScript to play this challenge.</noscript>
+ </div>
+</section>
+<section id="result" hidden>
+ <div class="review">
+  <div class="eyebrow"><span class="stripes"></span><span id="runType">Kai Tak · First go</span></div>
+  <div class="still">
+   <canvas id="reveal" width="1564" height="720" role="img" aria-label="Your paused frame with the runway marked"></canvas>
+   <div id="answerWait" hidden>Finding the runway…</div>
+  </div>
+  <div class="legend"><span id="tapKey"><i></i>Your tap</span><span><i></i><b id="runwayKey">Runway</b></span><button id="switchFrame" class="plain">See final frame</button></div>
+ </div>
+ <div class="verdict">
+  <p class="eyebrow" id="label"></p>
+  <h2 id="score" tabindex="-1"></h2>
+  <p id="comment"></p>
+  <button class="primary" id="challenge"><svg aria-hidden="true"><use href="#send"/></svg><span id="shareText">Challenge a mate</span><svg aria-hidden="true"><use href="#chev"/></svg></button>
+  <div class="row">
+   <a id="whatsapp" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#chat"/></svg>WhatsApp</a>
+   <button id="copy"><svg aria-hidden="true"><use href="#links"/></svg>Copy link</button>
+   <button id="save"><svg aria-hidden="true"><use href="#down"/></svg>Save card</button>
+  </div>
+  <button class="plain" id="retry"><svg aria-hidden="true"><use href="#again"/></svg>Try again</button>
+ </div>
+</section>
+<div id="feedback" role="status" aria-live="polite" hidden></div>
+<div id="manual" hidden><label for="manualText">Select and copy your challenge</label><textarea id="manualText" readonly rows="4"></textarea></div>
+<div id="install" hidden>
+ <div><h3>Now try landing it.</h3><p>27 LEFT for iPhone &nbsp; · &nbsp; Lost Legends › Kai Tak › The checkerboard</p></div>
+ <a href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-spot&amp;mt=8" id="app">Get 27 LEFT free <svg aria-hidden="true"><use href="#chev"/></svg></a>
+</div>
+</main>
+<footer>
+ <span>27 LEFT &nbsp; / &nbsp; Hong Kong</span>
+ <nav><button class="plain" id="how">How it works</button><a href="../privacy.html">Privacy</a><a href="../iphone/">iPhone game ↗</a></nav>
+</footer>
+</div>
+<section id="stage" aria-label="Tap the runway" hidden>
+ <div id="view">
+  <video id="film" src="turn.mp4" muted playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+  <div id="touch" tabindex="0" role="button" aria-label="Tap the runway. Keyboard players can move the crosshair with the arrow keys and press space."></div>
+  <span id="cross" hidden></span>
+  <small id="timer" aria-hidden="true"></small>
+ </div>
+ <div id="wait" role="status">Loading flight…</div>
+ <button id="exit" aria-label="Quit this attempt">×</button>
+</section>
+<dialog id="about">
+ <button class="close" aria-label="Close">×</button><h3>One tap over Kowloon</h3>
+ <p>Turn your phone sideways for a bigger view. Tap the runway once as soon as you spot it. On a keyboard, move the crosshair with the arrows and press space.</p>
+ <p>Your time starts with the film. The game checks your tap against the visible runway in that frame, with a little room for your fingertip. Lower times win. The first go and retries are marked separately.</p>
+ <p>Your score stays in this tab. If you share, the link carries your time or a miss and whether you retried. No name or account needed. It’s a friendly challenge, with no verified leaderboard.</p>
+ <p><a href="../kai-tak/">Try the 747 landing challenge →</a></p>
+ <details><summary>Footage and credits</summary>
+ <p>Assisted 747 approach recorded in 27 LEFT on Mac. Game footage, not real flight footage. Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. © ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Terrain by Mapzen. SRTM data from NASA and USGS. Runways from OurAirports.</p>
+ <p><a href="../notices.zip">Game credits</a> · <a href="Barlow-LICENSE.txt">Barlow</a> · <a href="BarlowCondensed-LICENSE.txt">Barlow Condensed</a> · <a href="QR-LICENSE.txt">QR code generator</a></p>
+ </details>
+</dialog>
+<dialog id="sendOptions">
+ <button class="close" aria-label="Close">×</button><h3>Challenge a mate</h3>
+ <p id="message"></p><div id="qrBox"></div>
+ <div class="row"><button id="copyAgain"><svg aria-hidden="true"><use href="#links"/></svg>Copy link</button>
+ <a id="waAgain" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#chat"/></svg>WhatsApp</a></div>
+ <p id="copied" role="status"></p>
+ <textarea aria-label="Copy your challenge" rows="4" id="copyFallback" hidden readonly></textarea>
+</dialog>
+<dialog id="cardDialog">
+ <button class="close" aria-label="Close">×</button>
+ <h3>Your scorecard</h3>
+ <img alt="Your Kai Tak challenge card with a scannable challenge link" id="picture">
+ <a id="download" download="27-LEFT-Kai-Tak.png">Download PNG</a>
+ <p>On iPhone, press and hold the image to save it to Photos.</p>
+</dialog>
+</body></html>
