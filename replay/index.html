@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08131e">
+<meta property="og:title" content="27 LEFT | Can you beat this landing?">
+<meta property="og:description" content="Watch the flight path, then take the same approach in 27 LEFT.">
+<meta property="og:image" content="https://wudwerd.github.io/27-left/icon.png">
+<title>27 LEFT | Landing replay</title>
+<link rel="icon" href="../icon.png"><link rel="stylesheet" href="replay.css">
+<script defer src="replay.js"></script>
+</head>
+<body>
+<header><a href="../"><i></i>27 LEFT</a><span>FLIGHT CLUB &nbsp; / &nbsp; REPLAY</span></header>
+<main>
+<section id="notice" role="status"><h1 id="status">Loading flight path…</h1><p id="why"></p><button id="retry" hidden>Try again</button></section>
+<section hidden id="replay">
+<div class="route"><div><div id="plane"></div><h1 id="runway"></h1></div><strong><span id="score"></span><small> / 100</small></strong></div>
+<div class="chart">
+<div class="hud"><span>HEIGHT <b id="height"></b> FT</span><span id="phase">APPROACH</span></div>
+<canvas id="map" role="img" aria-label="Overhead animated track of the approach and landing"></canvas>
+<div class="controls"><button id="play" type="button">Play</button><span id="time"></span><input id="scrub" type="range" min="0" step="0.01" value="0" aria-label="Replay time"><button type="button" id="speed">4×</button></div>
+</div>
+<div class="cta"><button id="copy">Copy race code</button><button id="share">Share replay</button></div>
+<p id="help" aria-live="polite">Copy the code. Open 27 LEFT, choose Flight club, then Paste challenge to race the same approach.</p>
+<p class="meta"><code id="code"></code><span id="expiry"></span></p>
+</section>
+</main>
+<footer><a href="https://apps.apple.com/app/id6847284000" rel="noreferrer">Get 27 LEFT free for iPhone ↗</a><a href="../privacy.html">Privacy</a></footer>
+</body></html>
