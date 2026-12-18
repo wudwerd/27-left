@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08131e">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'self' 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://club-27-left.onrender.com/v1/spot/; style-src 'self' 'unsafe-inline'">
 <title>Spot the runway | The Kai Tak challenge · 27 LEFT</title>
 <meta name="description" content="A 747 over Hong Kong. One tap. How quickly can you find the runway at Kai Tak? Play free in your browser and challenge a mate.">
 <link rel="canonical" href="https://wudwerd.github.io/27-left/spot/">
@@ -21,10 +21,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="spot.css">
+<link rel="stylesheet" href="spot.css?v=stats1">
 <script defer src="../campaign.js?v=spot1"></script>
 <script defer src="strip.js"></script>
-<script defer src="spot.js"></script>
+<script defer src="counts.js?v=1"></script>
+<script defer src="spot.js?v=stats1"></script>
 <script defer src="qr.js"></script>
 </head>
 <body>
@@ -90,7 +91,7 @@
 </main>
 <footer>
  <span>27 LEFT &nbsp; / &nbsp; Hong Kong</span>
- <nav><button class="plain" id="how">How it works</button><a href="../privacy.html">Privacy</a><a href="../iphone/">iPhone game ↗</a></nav>
+ <nav><button class="plain" id="how">How it works</button><a href="../privacy.html#spot">Privacy</a><button id="counts" class="plain" aria-label="Anonymous play and share counts" aria-pressed="false" hidden>Stats off</button><a href="../iphone/">iPhone game ↗</a></nav>
 </footer>
 </div>
 <section id="stage" aria-label="Tap the runway" hidden>
@@ -107,6 +108,7 @@
  <button class="close" aria-label="Close">×</button><h3>One tap over Kowloon</h3>
  <p>Turn your phone sideways for a bigger view. Tap the runway as soon as you spot it. A miss ends the run. Tap “Try again” to restart the clock. On a keyboard, move the crosshair with the arrows and press space.</p>
  <p>Your time starts with the film. The game checks your tap against the visible runway in that frame, with a little room for your fingertip. Lower times win. The first go and retries are marked separately.</p>
+ <p>We count plays and sharing actions to improve the challenge. Turn off Stats below the game to opt out. <a href="../privacy.html#spot">How it works</a></p>
  <p>Your score stays in this tab. If you share, the link carries your time or a miss and whether you retried. No name or account needed. It’s a friendly challenge, with no verified leaderboard.</p>
  <p><a href="../kai-tak/">Try the 747 landing challenge →</a></p>
  <details><summary>Footage and credits</summary>
