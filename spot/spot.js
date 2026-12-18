@@ -17,7 +17,22 @@
   const still = document.createElement('canvas');
   still.width = W; still.height = H;
   let state = 'intro', generation = 0, frameCallback, timeout, latestFrame, aim;
-  let result = null, showingEnd = false, played = false;
+  let result = null, showingEnd = false, played = false, started = false;
+  const count = window.countSpot || (()=>{});
+  const invited = goal !== null || theirMiss ||
+    (params.getAll('ct').length === 1 && params.get('ct') === 'mate-spot');
+  if (valid && invited) {
+    // Ignore background previews. Count a visible invitation once per page load.
+    const opened = () => {
+      if (document.visibilityState !== 'visible' || document.prerendering) return;
+      document.removeEventListener('visibilitychange', opened);
+      document.removeEventListener('prerenderingchange', opened);
+      count('open');
+    };
+    document.addEventListener('visibilitychange', opened);
+    document.addEventListener('prerenderingchange', opened);
+    opened();
+  }
   const setText = (id, value) => { $(id).textContent = value; };
   const toggle = (id, visible) => { $(id).hidden = !visible; };
   const say = text => { setText('feedback', text); toggle('feedback', !!text); };
@@ -102,6 +117,7 @@
     const g = ++generation;
     state = 'loading';
     result = null;
+    started = false;
     aim = null; latestFrame = null;
     say('');
     for (const id of ['home','result','install','manual','error','shell']) toggle(id, false);
@@ -126,6 +142,10 @@
       stop('The film has changed. Refresh to get the latest challenge.'); return;
     }
     state = 'playing';
+    if (!started) {
+      started = true;
+      count(played ? 'retry' : 'start', invited);
+    }
     clearTimeout(timeout);
     toggle('wait', false);
   };
@@ -182,6 +202,7 @@
     const ok = hit(frame, point);
     result = {point, frame, ok, retry:played};
     played = true;
+    count(ok ? 'hit' : point ? 'miss' : 'timeout');
     still.getContext('2d').drawImage(film, 0, 0, W, H);
     leave();
     toggle('result', true);
@@ -288,9 +309,9 @@
     return canvas;
   }
   async function send() {
-    const data = invite();
+    const data = invite(), hasResult = !!result;
     if (navigator.share) {
-      try { await navigator.share(data); return; }
+      try { await navigator.share(data); count('native',hasResult); return; }
       catch(e) { if (e.name === 'AbortError') return; }
     }
     setText('copied','');
@@ -299,10 +320,11 @@
     $('sendOptions').showModal();
   }
   async function copy() {
-    const modal = $('sendOptions').open, url = invite().url;
+    const modal = $('sendOptions').open, url = invite().url, hasResult = !!result;
     const feedback = message => modal ? setText('copied',message) : say(message);
     try {
       await navigator.clipboard.writeText(url);
+      count('copy',hasResult);
       feedback('Challenge link copied.');
     } catch {
       const input = $(modal ? 'copyFallback' : 'manualText');
@@ -344,6 +366,10 @@
     $('picture').src = $('download').href = canvas.toDataURL('image/png');
     $('cardDialog').showModal();
   }
+  for (const link of [$('whatsapp'),$('waAgain')]) {
+    link.addEventListener('click',()=>count('whatsapp',!!result));
+  }
+  $('download').addEventListener('click',()=>count('card'));
   $('save').onclick = card;
   $('challenge').onclick = $('sendTop').onclick = send;
   $('copy').onclick = $('copyAgain').onclick = copy;
