@@ -7,6 +7,7 @@ I started it so I could fly Concorde with my son, and got a bit carried away.
 ![Concorde over the Thames at sunset in 27 LEFT](iphone/sunset.jpg)
 
 - [Download 27 LEFT free on the App Store](https://apps.apple.com/app/27-left/id6847284000)
+- [Three landings. Can you get 280?](https://wudwerd.github.io/27-left/280/)
 - [Beat 93 in Dubai](https://wudwerd.github.io/27-left/dubai/)
 - [Fly Concorde from Heathrow](https://wudwerd.github.io/27-left/concorde/)
 - [27 LEFT for iPhone](https://wudwerd.github.io/27-left/iphone/)
