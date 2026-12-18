@@ -1,12 +1,13 @@
 # 27 LEFT
 
-27 LEFT is a free flight simulator for iPhone with Concorde, the 747-400 and the F/A-18 Super Hornet. Take Concorde out of Heathrow and climb to Mach 2, fly over Manhattan at night from the window seat, or try landing a 747 on Heathrow's runway 27L in the rain.
+27 LEFT is a free flight simulator for iPhone with the A380, Concorde, the 747-400 and the F/A-18 Super Hornet. Take Concorde out of Heathrow and climb to Mach 2, fly over Manhattan at night from the window seat, or try landing a 747 on Heathrow's runway 27L in the rain.
 
 I started it so I could fly Concorde with my son, and got a bit carried away.
 
 ![Concorde over the Thames at sunset in 27 LEFT](iphone/sunset.jpg)
 
 - [Download 27 LEFT free on the App Store](https://apps.apple.com/app/27-left/id6847284000)
+- [Beat 93 in Dubai](https://wudwerd.github.io/27-left/dubai/)
 - [Fly Concorde from Heathrow](https://wudwerd.github.io/27-left/concorde/)
 - [27 LEFT for iPhone](https://wudwerd.github.io/27-left/iphone/)
 - [Is there a Concorde flight simulator?](https://wudwerd.github.io/27-left/concorde-flight-simulator/)

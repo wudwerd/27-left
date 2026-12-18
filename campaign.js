@@ -1,6 +1,6 @@
 // Preserve only approved campaign names. No storage or visitor IDs.
 (() => {
-  const approved = new Set('tt-261214-trailer ig-261214-trailer yt-261214-trailer tt-261215-footage tt-261215-rain747 tt-261215-rain747-ad ig-261215-rain747 yt-261215-rain747 tt-261215-live tt-261215-live-ad tt-261215-score95 tt-261215-score95-ad ig-261215-score95 yt-261215-score95 tt-261216-kaitak ig-261216-kaitak yt-261216-kaitak tt-261216-lonnyc ig-261216-lonnyc yt-261216-lonnyc tt-261216-go ig-261216-go yt-261217-barbados tt-profile ig-profile yt-profile rd-261216-kai-flightsim rd-261216-kai-gamedevscreens rd-261216-kai-iosgaming rd-261216-kai-mobilegaming 27mates 27pub concorde-london 747-heathrow concorde-guide web-iphone web-kaitak tt-web ig-web yt-web rd-web'.split(' '));
+  const approved = new Set('tt-261214-trailer ig-261214-trailer yt-261214-trailer tt-261215-footage tt-261215-rain747 tt-261215-rain747-ad ig-261215-rain747 yt-261215-rain747 tt-261215-live tt-261215-live-ad tt-261215-score95 tt-261215-score95-ad ig-261215-score95 yt-261215-score95 tt-261216-kaitak ig-261216-kaitak yt-261216-kaitak tt-261216-lonnyc ig-261216-lonnyc yt-261216-lonnyc tt-261216-go ig-261216-go yt-261217-barbados tt-profile ig-profile yt-profile rd-261216-kai-flightsim rd-261216-kai-gamedevscreens rd-261216-kai-iosgaming rd-261216-kai-mobilegaming 27mates 27pub concorde-london 747-heathrow concorde-guide web-iphone web-kaitak tt-web ig-web yt-web rd-web web-dxb93 mate-dxb93 qr-dxb93 yt-261218-dxb93 yt-post-dxb93 ig-dxb93 tt-dxb93 rd-dxb93 kit-dxb93'.split(' '));
   const current = new URL(location.href);
   const tags = current.searchParams.getAll('ct');
   let tag = tags.length === 1 && approved.has(tags[0]) ? tags[0] : '';
@@ -12,7 +12,7 @@
     if (host) tag = sources[host];
   }
   if (!tag) return;
-  const pages = ['','iphone/','concorde/','concorde-flight-simulator/','kai-tak/'].map(p=>'/27-left/'+p);
+  const pages = ['','iphone/','concorde/','concorde-flight-simulator/','kai-tak/','dubai/'].map(p=>'/27-left/'+p);
   for (const a of document.querySelectorAll('a[href]')) {
     if (a.getAttribute('href').startsWith('#')) continue;
     const link = new URL(a.href);
