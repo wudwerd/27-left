@@ -333,7 +333,15 @@ h1{font-size:clamp(25px,4.7vw,40px)}
 <p>Availability depends on your Apple Account country or region. &nbsp; <a href="../privacy.html">Privacy</a> &nbsp; <a href="../#support">Support</a></p></footer>
 <script>
 (() => {
-  const market = new URL(location.href).searchParams.get('country')?.toLowerCase();
+  const query = new URL(location.href).searchParams;
+  const market = query.get('country')?.toLowerCase();
+  const scores = query.getAll('beat');
+  if (scores.length === 1 && /^(?:100|[1-9]?\d)$/.test(scores[0])) {
+    const points = scores[0];
+    const goal = points === '100' ? 'match' : 'beat';
+    document.querySelector('main h1').textContent = 'Can you ' + goal + ' ' + points + ' in the rain?';
+    document.querySelector('#heathrow .lead').textContent = 'Your mate entered ' + points + '/100. Can you ' + goal + ' it? On level points, the landing closest to the centreline takes it.';
+  }
   const store = document.getElementById('store');
   const lookup = document.getElementById('find-market');
   const empty = document.querySelector('.regions [role="status"]');
