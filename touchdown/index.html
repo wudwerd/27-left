@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1522">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://club-27-left.onrender.com/v1/touchdown/">
+<title>Call the touchdown | 27 LEFT · Free 747 landing game</title>
+<meta name="description" content="Watch four seconds of a Boeing 747 landing at Heathrow. Tap the instant the wheels touch. How many frames off were you? Play in your browser and challenge a mate.">
+<link rel="canonical" href="https://wudwerd.github.io/27-left/touchdown/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="27 LEFT">
+<meta property="og:title" content="Can you call the exact frame this 747 touches down?">
+<meta property="og:description" content="Four seconds at Heathrow. One tap. Play free in your browser.">
+<meta property="og:image" content="https://wudwerd.github.io/27-left/touchdown/hero.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="The 747’s wheels just above the runway at Heathrow in 27 LEFT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="../spot/headline.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="touch.css">
+<script src="../campaign.js?v=td1" defer></script>
+<script src="stats.js" defer></script>
+<script src="touch.js" defer></script>
+<script src="../spot/qr.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="../"><img src="../icon.png" width="34" height="34" alt="">27 LEFT</a>
+<button id="rules">How to play</button></header>
+<main>
+<section id="challenge" aria-label="Call the touchdown">
+<div class="visual">
+<button id="screen" aria-label="Start the landing">
+<img id="cover" width="1280" height="720" src="hero.jpg" fetchpriority="high" alt="">
+<video id="video" muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata" src="landing.mp4" aria-hidden="true" hidden></video>
+<canvas id="freeze" width="1280" height="720" hidden></canvas>
+<span id="tag">LHR &nbsp; / &nbsp; 27L</span><span id="counter">747-400</span>
+</button>
+<div class="review" id="review" hidden>
+<div class="track" aria-hidden="true"><span id="pin"></span><i></i></div>
+<button id="swap">Show touchdown</button>
+</div>
+</div>
+<div class="brief">
+<div class="kicker" id="kicker">Heathrow &nbsp; / &nbsp; 4 seconds</div>
+<h1 id="heading">Call the<br><em>touchdown</em></h1>
+<p id="instruction">Tap the instant the 747’s wheels touch the runway. Closest frame wins.</p>
+<div id="rival" hidden></div>
+<div id="controls">
+<button id="primary" class="btn"><span id="label">Play now</span><span aria-hidden="true" id="symbol">▶</span></button>
+<button class="outline" id="retry" hidden>Try again</button>
+</div>
+<p id="hint">Free in your browser &nbsp; · &nbsp; No sign-up</p>
+<output id="note" role="status"></output>
+<div id="results" hidden>
+<div class="tools"><button id="copy">Copy link</button><a id="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a><button id="save">Save card</button></div>
+<button class="pass" id="pass">Pass this phone to a mate →</button>
+</div>
+<textarea id="fallback" readonly aria-label="Copy your result and challenge link" hidden rows="4"></textarea>
+<noscript>Turn on JavaScript to play.</noscript>
+</div>
+</section>
+<section id="download" aria-label="Download the full game">
+<div><span class="small">27 LEFT &nbsp; / &nbsp; Flight simulator</span><h2>Now land it yourself</h2><p>Fly the 747 into Heathrow. Aim for gold on <strong>After the rain</strong>.</p>
+<div class="handoff"><a id="fly" hidden href="left27://challenge/27L1-03-00000-090-80">Installed? Open the flight ↗</a><button id="flight">Copy flight code</button><a href="../#daily">Today’s flight →</a></div>
+<p id="flyNote" role="status"></p><textarea id="manual" aria-label="Flight code" readonly rows="1" hidden>27L1-03-00000-090-80</textarea></div>
+<nav><a id="iphone" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-touchdown&amp;mt=8">Free on iPhone ↗</a><a id="mac" href="https://github.com/wudwerd/27-left/releases/download/mac-1.4-96/27-LEFT-Mac-1.4-96.zip">Free Mac preview ↓</a>
+<small>iPhone 15 Pro, 15 Pro Max or newer · iOS 26+<br>Mac ZIP · 1.33 GB · <a href="../#ipad">iPad compatibility</a></small></nav>
+</section>
+</main>
+<footer><a href="../spot/">Play Spot the Runway →</a><button id="counts" hidden aria-label="Anonymous counts" aria-pressed="false">Stats off</button><a href="../privacy.html#touchdown">Privacy</a><button id="credits">Credits</button></footer>
+<dialog id="help"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2>One tap at Heathrow</h2>
+<p>Start the replay. Watch the main wheels and tap the film or the button at touchdown. On a keyboard, use Space. A tap ends the attempt. You can always try again.</p>
+<p>We use the first frame of tyre smoke as the marker. The film has 60 frames per second. We compare your tap with the frame shown by your browser, or its playback clock where frame information is unavailable. Within three frames either way counts as on target. Screens and input lag vary. It’s a friendly game.</p>
+<p>Send your result or pass the phone. The closest tap wins, early or late. The link includes your result and whether you retried. It carries no name. The displayed result is what you send. We keep your best score for the round in this tab.</p>
+<p>Anonymous play and share counts help us improve the game. Turn them off with Stats below. <a href="../privacy.html#touchdown">Privacy</a></p>
+<details id="sources"><summary>Footage and credits</summary><p>747 landing from 27 LEFT, edited game replay. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. © ESA WorldCover project 2021. Contains modified Copernicus Sentinel data 2024. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Terrain by Mapzen, NASA and USGS. Runways from OurAirports.</p>
+<p><a href="../notices.zip">Game credits</a> · <a href="../spot/Barlow-LICENSE.txt">Barlow</a> · <a href="../spot/BarlowCondensed-LICENSE.txt">Barlow Condensed</a> · <a href="../spot/QR-LICENSE.txt">QR code</a></p></details>
+</dialog>
+<dialog id="card"><form method="dialog"><button aria-label="Close">×</button></form><h2>Your challenge</h2><img alt="Your timing card with QR code" id="image"><a id="downloadCard" download="27-LEFT-Heathrow.png">Download scorecard</a><p>On iPhone, hold the image to save it.</p></dialog>
+</body></html>
