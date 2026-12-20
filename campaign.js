@@ -12,7 +12,11 @@
     if (host) tag = sources[host];
   }
   if (!tag) return;
-  const pages = ['','iphone/','concorde/','concorde-flight-simulator/','kai-tak/','dubai/','280/','spot/','touchdown/','fly/'].map(p=>'/27-left/'+p);
+  const paths = ['','iphone/','concorde/','concorde-flight-simulator/','kai-tak/','dubai/','280/','spot/','touchdown/','fly/'];
+  const isRender = current.hostname === 'two7-left.onrender.com';
+  const pages = paths.map(p=>(isRender ? '/' : '/27-left/')+p);
+  if (isRender) pages.push('/support.html', '/support');
+  const games = new Set(['/27-left/touchdown/', '/27-left/spot/']);
   for (const a of document.querySelectorAll('a[href]')) {
     if (a.getAttribute('href').startsWith('#')) continue;
     const link = new URL(a.href);
@@ -20,7 +24,8 @@
       link.searchParams.set('pt','120290037');
       link.searchParams.set('ct',tag);
       link.searchParams.set('mt','8');
-    } else if (link.origin === current.origin && pages.includes(link.pathname)) {
+    } else if ((link.origin === current.origin && pages.includes(link.pathname)) ||
+               (isRender && link.origin === 'https://wudwerd.github.io' && games.has(link.pathname))) {
       link.searchParams.set('ct',tag);
     } else continue;
     a.href = link.href;
