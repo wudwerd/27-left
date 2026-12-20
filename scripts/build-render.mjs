@@ -18,7 +18,7 @@ const write = (name, data) => {
 };
 
 // Copy public resources only. Skip build scripts, local settings and repository metadata.
-const folders = new Set(['iphone','spot','kai-tak','280','concorde','concorde-flight-simulator','dubai','fly','touchdown','replay']);
+const folders = new Set(['iphone','spot','kai-tak','280','concorde','concorde-flight-simulator','dubai','fly','touchdown','replay','christmas']);
 const types = new Set(['.png','.webp','.jpg','.woff2','.css','.js','.mp4','.vtt','.zip']);
 const files = new Set();
 function collect(dir = '') {

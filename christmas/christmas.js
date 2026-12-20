@@ -1,0 +1,161 @@
+'use strict';
+(() => {
+  // Flight club job IDs from 1.4 (96). Dates use the same UTC boundary as Daily landing.
+  const schedule = [
+    [21,'Saturday service','Barbados','09','Concorde','../fly/card3.jpg','Cross the reef and line up with runway 09.'],
+    [6,'Night freight','Heathrow','27L','747-400','../touchdown/hero.jpg','It’s dark and raining. Pick out the touchdown bars on 27L.'],
+    [11,'Kowloon roofs','Kai Tak','13','747-400','../fly/card1.jpg','Beat the Pilot. You’re on short final over Kowloon. Follow the lights and keep your first score.'],
+    [23,'Trade winds','Barbados','09','Concorde','../fly/card3.jpg','Christmas Eve. The crosswind is pushing you sideways. Touch down within 6 metres of the centreline.'],
+    [18,'Lagoon wind','St Maarten','10','747-400','../fly/card2.jpg','Christmas Day. Pass the phone round after lunch. There’s a crosswind over Maho Beach. Land within 6 metres of the centreline.'],
+    [4,'Last slot','Heathrow','27L','Concorde','../iphone/sunset.jpg','Boxing Day. Follow the centre lights and bring Concorde home to 27L at night.']
+  ];
+  const $ = name => document.getElementById(name);
+  const root = 'https://wudwerd.github.io/27-left/';
+  const dayLength = 86400000, first = Date.UTC(2026,11,21);
+  const dayIndex = () => Math.floor((Date.now()-first)/dayLength);
+  const launch = new URL(location.href).searchParams.get('ct');
+  const days = [...document.querySelectorAll('#calendar a')];
+  const inviteToPilots = $('ask').textContent;
+  const meetup = $('meet').textContent;
+  let selected, current, picked = null, timer, invitation;
+  // Undated invites replay the same job without impersonating a world entry.
+  function code(job,score) {
+    const pad = n => String(n).padStart(2,'0');
+    return '27L1-'+pad(job)+'-00000-'+String(score).padStart(3,'0')+'-'+pad((job*43+score*7)%97);
+  }
+  function prepare() {
+    $('notice').textContent='';
+    $('fallback').hidden=true;
+    $('fallback').value='';
+    const raw=$('score').value.trim();
+    const [job,title,place,,plane]=schedule[selected];
+    const date=selected+21, mode=$('mode').value;
+    const action = $('share');
+    const valid = raw==='' || /^(?:[1-9][0-9]?|100)$/.test(raw);
+    $('score').setAttribute('aria-invalid',String(!valid));
+    action.disabled=$('copy').disabled=!valid;
+    $('whatsapp').hidden=!valid;
+    if (!valid) {
+      invitation=null;
+      $('whatsapp').removeAttribute('href');
+      $('explain').textContent='Enter a whole number from 1 to 100, or leave it blank to invite a mate.';
+      $('notice').textContent='Check your score.';
+      return;
+    }
+    const who = plane==='Concorde' ? plane : 'the '+plane;
+    const label = title+' at '+place;
+    if (raw) {
+      const question = raw==='100'?'Can you match it?':'Can you beat it?';
+      const url = root+'fly/?ct=xmas'+date+'#'+code(job,Number(raw));
+      const text = 'I scored '+raw+'/100 on '+label+' in 27 LEFT. '+question+' Fly '+who+' on '+mode+'. This is my own score and a practice link.';
+      invitation={text,url};
+      $('explain').textContent='You entered '+raw+'/100 for '+title+'. This sends a practice link with your own score. It won’t post to the world board.';
+    } else {
+      const pilot = selected===2 && mode==='Assisted' && current<=2;
+      const what = pilot?'Beat the Pilot at Kai Tak on 23 December. Fly any time that day. The group slot is 19:00 GMT.':'Fancy a go at '+label+'?';
+      const when = current>selected ? 'Use the practice link.' : 'Choose Daily landing on '+date+' December (GMT).';
+      const url = root+'christmas/?ct='+(pilot?'pilot26#pilot':'xmas'+date+'#day'+date);
+      const text=what+' Fly '+who+' in 27 LEFT on '+mode+'. '+when+' One go each. What did you score?';
+      invitation={text,url};
+      $('explain').textContent='Send the flight and your choice of controls. Add your own score to send a practice challenge instead. Compare first attempts in the same mode.';
+    }
+    action.textContent=raw?'Share score ↗':'Share invite ↗';
+    $('whatsapp').href='https://wa.me/?text='+encodeURIComponent(invitation.text+'\n'+invitation.url);
+  }
+  function draw() {
+    const previous=selected;
+    current=dayIndex();
+    selected=picked ?? Math.max(0,Math.min(5,current));
+    const [job,title,place,runway,plane,picture,brief]=schedule[selected];
+    const date=selected+21;
+    const live=current===selected;
+    const past=current>selected;
+    if (previous!==selected) {
+      $('score').value='';
+      $('mode').value='Assisted';
+    }
+    $('season').textContent=current<0?'Starts 21 Dec · 00:00 GMT':current>5?'Practice flights only':'Today · '+(21+current)+' Dec GMT';
+    days.forEach((a,i)=>{
+      a.classList.toggle('today',i===current);
+      if (i===selected) a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+      a.setAttribute('aria-label', (i+21)+' December, '+schedule[i][2]+', '+schedule[i][4]+(i===current?', today':''));
+    });
+    $('when').textContent=date+' Dec 2026   /   RWY '+runway;
+    $('port').textContent=place;
+    $('plane').textContent=plane;
+    $('aircraft').src=picture;
+    $('status').textContent=live?'Today · ends 00:00 GMT':past?'Practice only':'Opens '+date+' Dec · 00:00 GMT';
+    $('title').textContent=title;
+    $('brief').textContent=brief;
+    $('how').textContent=past?'The daily board has closed. Fly this approach for practice or challenge a mate.':
+      (live?'In':'On '+date+' December, in')+' 27 LEFT 1.4 choose Home → Daily landing → Fly now. After a successful landing, choose Post score to join the world board. It keeps your best posted score.';
+    $('rules').hidden=selected!==2 || current>2;
+    $('practise').href='../fly/?ct=xmas'+date+'#'+code(job,90);
+    $('chosen').textContent=date+' Dec · '+title+' · '+place;
+    $('meet').textContent=current>2?'The 23 December board has closed. You can still fly Kowloon roofs for practice.':meetup;
+    $('pilot-steps').hidden=current>2;
+    $('pilot-invite').hidden=current>2;
+    $('ask').textContent=current>2?'Share your recording with a mate.':inviteToPilots;
+    $('selected').hidden=false;
+    prepare();
+  }
+  function sync() {
+    const today=dayIndex();
+    if (today!==current) {
+      // Keep an unfinished invitation tied to its original flight at midnight.
+      if ($('score').value || $('mode').value!=='Assisted') picked=selected;
+      draw();
+    }
+    clearTimeout(timer);
+    timer=setTimeout(sync, dayLength-Date.now()%dayLength+50);
+  }
+  function navigate(initial) {
+    const hash=location.hash;
+    if (/^#day2[1-6]$/.test(hash)) picked=Number(hash.slice(4))-21;
+    else if (hash==='#pilot') picked=2;
+    else if (!hash || initial) picked=/^xmas2[1-6]$/.test(launch)?Number(launch.slice(4))-21:launch==='pilot26'?2:null;
+    if (hash==='#pilot' && $('mode').value!=='Assisted') {
+      $('score').value='';
+      $('mode').value='Assisted';
+    }
+    draw();
+  }
+  $('pilot-invite').onclick=()=>{
+    picked=2;
+    $('score').value='';
+    $('mode').value='Assisted';
+    draw();
+  };
+  $('score').addEventListener('input',prepare);
+  $('mode').addEventListener('change',prepare);
+  async function copy(item) {
+    const value=item.text+'\n'+item.url;
+    try {
+      await navigator.clipboard.writeText(value);
+      if (item===invitation) $('notice').textContent='Copied. Send the invitation to a mate.';
+    } catch {
+      if (item!==invitation) return;
+      $('fallback').value=value;
+      $('fallback').hidden=false;
+      $('fallback').select();
+      $('notice').textContent='Copy the selected invitation.';
+    }
+  }
+  $('copy').onclick=()=>{sync();if(invitation) copy(invitation);};
+  $('share').onclick=async ()=>{
+    sync();
+    const item=invitation;
+    if (!item) return;
+    if (navigator.share) {
+      try { await navigator.share({title:'27 LEFT | Christmas landings',...item}); return; }
+      catch(e) { if(e.name==='AbortError') return; }
+    }
+    await copy(item);
+  };
+  window.addEventListener('hashchange',()=>navigate(false));
+  window.addEventListener('pageshow',sync);
+  document.addEventListener('visibilitychange',sync);
+  navigate(true);
+  sync();
+})();

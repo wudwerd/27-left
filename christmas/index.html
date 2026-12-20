@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1825">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Christmas landing challenge | Beat the Pilot in 27 LEFT</title>
+<meta name="description" content="One go each. Six Christmas landings from 21 to 26 December 2026. Take a 747 into Kai Tak for Beat the Pilot, then fly over Maho Beach on Christmas Day.">
+<meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=christmas26&amp;mt=8">
+<link rel="canonical" href="https://wudwerd.github.io/27-left/christmas/">
+<meta property="og:url" content="https://wudwerd.github.io/27-left/christmas/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="27 LEFT">
+<meta property="og:title" content="Six Christmas landings. Who gets closest to the centreline?">
+<meta property="og:description" content="Beat the Pilot at Kai Tak on 23 December. Pass the phone round on Christmas Day. One go each. Free on compatible iPhones, iPads and Macs.">
+<meta property="og:image" content="https://wudwerd.github.io/27-left/fly/card1.jpg">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="736">
+<meta property="og:image:alt" content="A 747 on final over the rooftops of Kowloon in 27 LEFT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="../spot/headline.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../spot/body.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../landing.css">
+<link rel="stylesheet" href="christmas.css">
+<script defer src="../campaign.js?v=xmas26"></script>
+<script defer src="christmas.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="Main">
+<a href="../" class="logo"><img src="../icon.png" alt="" width="40" height="40">27 LEFT</a>
+<a href="#flights">Flights</a><a href="#pilot">Beat the Pilot</a>
+</nav>
+<main>
+<section class="cover" id="get">
+<img src="../fly/card1.jpg" alt="A 747 over Kowloon on the approach to Kai Tak" width="1500" height="736" fetchpriority="high">
+<div>
+<p class="mark">21 to 26 December 2026</p>
+<h1>Six Christmas<br><span>landings</span></h1>
+<p class="lede">One go each. Highest score wins. On Christmas Day, last place does the washing up.</p>
+<div class="actions">
+<a id="store" class="btn" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=christmas26&amp;mt=8">Free on iPhone &amp; iPad ↗</a>
+<a id="mac" class="outline" href="https://github.com/wudwerd/27-left/releases/download/mac-1.4-96/27-LEFT-Mac-1.4-96.zip">Mac preview ↓</a>
+</div>
+<small>Compatible devices with iOS or iPadOS 26 or later.<br>Mac download 1.33 GB. <a href="../#mac">Mac instructions</a></small>
+</div>
+</section>
+<section id="flights" aria-labelledby="board">
+<div class="rowtitle"><h2 id="board">Pick a flight</h2><span class="stamp" id="season">December 2026 · UTC</span></div>
+<div id="calendar" role="group" aria-label="Six December landings">
+<a href="#day21" id="day21"><span>Mon 21</span>Barbados</a>
+<a href="#day22" id="day22"><span>Tue 22</span>Heathrow</a>
+<a href="#day23" id="day23"><span>Wed 23</span>Kai Tak</a>
+<a href="#day24" id="day24"><span>Thu 24</span>Barbados</a>
+<a href="#day25" id="day25"><span>Fri 25</span>St Maarten</a>
+<a href="#day26" id="day26"><span>Sat 26</span>Heathrow</a>
+</div>
+<noscript><p>Open 27 LEFT 1.4 and choose Daily landing on Home. Turn on JavaScript for the flight briefs and score links.</p></noscript>
+<div id="selected" hidden>
+<div class="ticket">
+<div class="flight" aria-live="polite" aria-atomic="true">
+<img id="aircraft" alt="" width="1500" height="736">
+<div class="route"><p id="when" class="stamp"></p><h3 id="port"></h3><p id="plane"></p></div>
+</div>
+<div class="instructions">
+<p id="status" class="mark"></p>
+<h3 id="title"></h3>
+<p id="brief"></p>
+<p id="how"></p>
+<div class="options">
+<a id="practise">Practise for gold ↗</a>
+<a id="rules" hidden href="#pilot">Beat the Pilot rules ↓</a>
+<a href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=christmas26&amp;mt=8">Free on iPhone &amp; iPad ↗</a>
+<a href="#get">Mac ↑</a>
+</div>
+<small>Gold is 90/100. Practice flights stay off the world board.</small>
+</div>
+</div>
+<div class="invite" id="invite">
+<div class="entry">
+<h3>Challenge a mate</h3>
+<p id="chosen"></p>
+<div class="fields">
+<label for="score">Your score (optional)<input id="score" type="text" inputmode="numeric" autocomplete="off" placeholder="1 to 100" aria-describedby="explain"></label>
+<label for="mode">Controls<select id="mode"><option>Assisted</option><option>Simulation</option></select></label>
+</div>
+</div>
+<div class="dispatch">
+<p id="explain"></p>
+<div class="actions">
+<button id="share" type="button" class="btn">Share invite ↗</button>
+<a id="whatsapp" class="outline" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+<button id="copy" type="button" class="plain">Copy invite</button>
+</div>
+<output role="status" id="notice"></output>
+<textarea id="fallback" aria-label="Copy this invitation" rows="4" readonly hidden></textarea>
+</div>
+</div>
+</div>
+</section>
+<section id="pilot" aria-labelledby="pilot-title">
+<div class="pilot-title">
+<p class="mark">Wednesday 23 December 2026</p>
+<h2 id="pilot-title">Beat the Pilot</h2>
+<p class="lede">Would you back yourself against a pilot at Kai Tak? One 747, the same short final and just one attempt.</p>
+<p id="meet">Fly any time that day, midnight to midnight GMT. Joining the group? Aim for 19:00 GMT.</p>
+<div class="actions"><a id="join" class="btn" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=pilot26&amp;mt=8">Free on iPhone &amp; iPad ↗</a><a class="outline" href="#get">Mac ↑</a></div>
+<div class="options"><a id="pilot-invite" href="#invite">Invite a mate ↑</a><a href="#day23">See the flight ↑</a></div>
+</div>
+<div>
+<ol id="pilot-steps">
+<li>On Home in 27 LEFT 1.4, set <strong>Controls</strong> to <strong>Assisted</strong>. Find <strong>Kai Tak</strong> and <strong>Kowloon roofs</strong> under Daily landing. Start your screen recording, then tap <strong>Fly now</strong>.</li>
+<li> Keep the first result, even if you miss. If scores tie, closest to the centreline wins.</li>
+<li>Want to join the world board? After a successful landing, choose <strong>Post score</strong>. It keeps your best posted result. Your recording shows the first try.</li>
+</ol>
+<p class="submission"><span id="ask">Pilots, fancy setting a score? Share your first attempt and nominate a mate.</span> Only post footage you have permission to share. Tag <a href="https://www.instagram.com/fly27left/" target="_blank" rel="noopener noreferrer">@fly27left</a> on Instagram. We’ll ask before we use your clip or name.</p>
+</div>
+</section>
+</main>
+<footer>
+<a href="../touchdown/">Play four seconds at Heathrow in your browser →</a>
+<a href="../#support">Help</a><a href="../privacy.html">Privacy</a><a href="../notices.zip">Credits</a>
+</footer>
+</div>
+</body>
+</html>

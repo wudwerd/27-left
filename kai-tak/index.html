@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beat 91 at Kai Tak | 27 LEFT flight simulator</title>
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="One attempt to land a 747 at Kai Tak. Challenge a mate and share your scorecard. Free on iPhone and Mac.">
+<meta name="description" content="One attempt to land a 747 at Kai Tak. Challenge a mate and share your scorecard. Free on iPhone, iPad and Mac.">
 <meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=web-kaitak&amp;mt=8">
 <meta property="og:title" content="One go at Kai Tak | 27 LEFT">
-<meta property="og:description" content="One attempt to land a 747 at Kai Tak. Challenge a mate and share your scorecard. Free on iPhone and Mac.">
+<meta property="og:description" content="One attempt to land a 747 at Kai Tak. Challenge a mate and share your scorecard. Free on iPhone, iPad and Mac.">
 <meta property="og:image" content="https://wudwerd.github.io/27-left/spot/approach.jpg">
 <meta property="og:image:alt" content="A 747 banks over Kowloon on the way into Kai Tak in 27 LEFT">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://wudwerd.github.io/27-left/kai-tak/">
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../landing.css">
-<script defer src="../campaign.js?v=td1"></script>
+<script defer src="../campaign.js?v=xmas26"></script>
 <script defer src="../challenge.js?v=legs1"></script>
 </head>
 <body>
@@ -33,11 +33,12 @@
 <h1><span id="target">Beat 91</span><br>at Kai Tak</h1>
 <p class="lede" id="brief">One right turn over Kowloon. One attempt. How close can you get to the centreline?</p>
 <div class="actions">
-<a class="btn" id="app" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-kaitak&amp;mt=8"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 19h4"/></svg>Free on iPhone</a>
+<a class="btn" id="app" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-kaitak&amp;mt=8"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 19h4"/></svg>Free on iPhone &amp; iPad</a>
 <a class="outline" id="maczip" href="https://github.com/wudwerd/27-left/releases/download/mac-1.4-96/27-LEFT-Mac-1.4-96.zip" aria-label="Download the free Mac preview, version 1.4, 1.33 GB ZIP"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Download for Mac</a>
 </div>
-<small>iPhone 15 Pro, 15 Pro Max or newer · iOS 26+<br><a href="../#ipad">Check iPad compatibility</a> &nbsp; · &nbsp; <a href="../#mac">Mac preview 1.4, 1.33 GB</a></small>
+<small>Compatible iPhone or iPad · iOS or iPadOS 26+<br><a href="../#ipad">Check iPad compatibility</a> &nbsp; · &nbsp; <a href="../#mac">Mac preview 1.4, 1.33 GB</a></small>
 <div class="secondary">
+<a href="../christmas/">Six Christmas landings →</a>
 <button class="share" hidden id="flightCopy">Copy flight code</button>
 <button class="share" hidden id="send"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V2m-5 5 5-5 5 5M7 10H3v12h18V10h-4"/></svg>Challenge a mate</button>
 <a href="#make">Make a scorecard →</a>
@@ -48,7 +49,7 @@
 </div>
 <a id="watch" class="play" href="turn91.mp4">Watch 8s replay</a>
 </section>
-<div class="quick"><span>On Mac, choose <strong>Quick Flights → Kai Tak</strong>. On iPhone 1.3, choose <strong>Lost Legends → Kai Tak → 02 The checkerboard</strong>.</span><a href="../spot/">Play Spot the Runway in your browser →</a><a href="../touchdown/">4 seconds at Heathrow · Call the touchdown →</a></div>
+<div class="quick"><a href="../christmas/?ct=pilot26#pilot">23 Dec · Beat the Pilot at Kai Tak →</a><span>Choose <strong>Quick Flights → Kai Tak</strong> in 1.4 for The checkerboard.</span><a href="../spot/">Play Spot the Runway in your browser →</a><a href="../touchdown/">4 seconds at Heathrow · Call the touchdown →</a></div>
 <dialog id="player" aria-label="Assisted landing replay">
 <form method="dialog"><button class="close">Close ×</button></form>
 <video controls playsinline preload="none" id="film" poster="turn91.jpg" src="turn91.mp4" aria-label="A 747 turns over Kowloon and scores 91 out of 100 at Kai Tak, with music and effects."></video>
@@ -56,7 +57,7 @@
 </dialog>
 <section class="band" id="flight">
 <div><p class="mark">The checkerboard</p><h2>One go each</h2>
-<p>On Mac, Kai Tak opens The checkerboard. On iPhone 1.3, select it from the flight list. Use the same version and assists as your mate.</p>
+<p>Use the same version and assists as your mate.</p>
 <p>Take a screenshot after landing. Highest score wins. If you tie, closest to the centreline takes it.</p></div>
 <div><p class="mark">The reference flight</p><h2>0.6 m off centre</h2>
 <p>The 91 came from a scripted, assisted flight in Mac preview build 89. Scores can vary between versions.</p>
@@ -70,7 +71,7 @@
 <div class="actions"><button class="btn" disabled id="save">Save my prediction</button><button class="outline" disabled id="copy">Copy challenge</button></div>
 <textarea hidden readonly id="fallback" rows="7"></textarea>
 <output id="msg" aria-live="polite"></output>
-<small><a target="_blank" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-kaitak&amp;mt=8" rel="noopener">Free on iPhone</a> &nbsp; · &nbsp; <a href="../#ipad">iPad</a> &nbsp; · &nbsp; <a href="../#mac">Mac</a></small>
+<small><a target="_blank" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-kaitak&amp;mt=8" rel="noopener">Free on iPhone &amp; iPad</a> &nbsp; · &nbsp; <a href="../#ipad">iPad</a> &nbsp; · &nbsp; <a href="../#mac">Mac</a></small>
 <small>The card shows the score and nickname you enter. Only the score goes into the link. Nothing is posted automatically. Send your game screenshot with the result.</small>
 </div><canvas width="1080" height="1350" id="ticket" role="img" aria-label="Preview of shareable flight score"></canvas></section>
 
@@ -108,7 +109,7 @@ function render(){
  const punch=!gotResult?'What are you going for?':!valid(p)?'Can you '+(r==='100'?'match':'beat')+' that?':gap===0?'As advertised.':gap>0?'Overconfident by '+gap+'.':'Better than I thought by '+(-gap)+'.';
  box(62,848,955,132,red);line(punch,94,935,60,navy,895);
  line('Your go.',62,1113,99);
- line('27 LEFT    /    Free on iPhone and Mac',67,1207,37,navy,655);
+ line('27 LEFT    /    Free on iPhone, iPad and Mac',67,1207,37,navy,655);
  const score=gotResult?r:p;
  const code=good?kaiCode(Number(score)):'';
  line(code?'Flight club   /   '+code:'747   /   Kai Tak   /   The checkerboard',67,1270,30,'#405561',655);
@@ -123,7 +124,7 @@ function render(){
    line('SCAN TO PLAY',893,1293,23,navy,244,'center');
  }
  const lead=gotResult?(valid(p)?'I said '+p+'. ':'')+'I got '+r+'/100.':'I reckon I can get '+p+'/100.';
- caption=lead+' Can you '+(score==='100'?'match':'beat')+' it? One go in the 747 at Kai Tak. Free on iPhone and Mac.\n'+
+ caption=lead+' Can you '+(score==='100'?'match':'beat')+' it? One go in the 747 at Kai Tak. Free on iPhone, iPad and Mac.\n'+
  (code?'27 LEFT → Flight club → Paste challenge\n'+code:'Kai Tak → The checkerboard')+'\n'+url;
 }
 for(const k of ['name','pred','got'])el(k).addEventListener('input',render);

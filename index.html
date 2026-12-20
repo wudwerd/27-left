@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>27 LEFT | Free flight simulator for iPhone and Mac</title>
+<title>27 LEFT | Free flight simulator for iPhone, iPad and Mac</title>
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Fly a 747 over Kowloon, land Concorde at Heathrow or recover a Hornet on a carrier. Download 27 LEFT for iPhone or Mac. Check the iPad layout and get player support.">
+<meta name="description" content="Fly a 747 over Kowloon, land Concorde at Heathrow or recover a Hornet on a carrier. Download 27 LEFT for iPhone, iPad or Mac. Check the iPad layout and get player support.">
 <meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=web-home&amp;mt=8">
 <meta property="og:title" content="One go at Kai Tak | 27 LEFT">
-<meta property="og:description" content="Fly a 747 over Kowloon, land Concorde at Heathrow or recover a Hornet on a carrier. Download 27 LEFT for iPhone or Mac. Check the iPad layout and get player support.">
+<meta property="og:description" content="Fly a 747 over Kowloon, land Concorde at Heathrow or recover a Hornet on a carrier. Download 27 LEFT for iPhone, iPad or Mac. Check the iPad layout and get player support.">
 <meta property="og:image" content="https://wudwerd.github.io/27-left/spot/approach.jpg">
 <meta property="og:image:alt" content="A 747 banks over Kowloon on the way into Kai Tak in 27 LEFT">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 #daily h3{font:800 clamp(32px,3vw,40px)/1 var(--display);text-transform:uppercase;margin:12px 0}
 #daily .actions{margin-bottom:6px}#daily textarea{width:100%;color:white;background:#183248}
 </style>
-<script defer src="campaign.js?v=td1"></script>
+<script defer src="campaign.js?v=xmas26"></script>
 <script defer src="challenge.js?v=td1"></script>
 <script defer src="daily.js"></script>
 </head>
@@ -52,11 +52,12 @@
 <h1>Land a 747<br><span>at Kai Tak</span></h1>
 <p class="lede" id="brief">The runway is hidden behind the hill. Turn right over Kowloon and bring it home. Can you beat 91 out of 100?</p>
 <div class="actions">
-<a class="btn" id="app" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-home&amp;mt=8"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 19h4"/></svg>Free on iPhone</a>
+<a class="btn" id="app" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-home&amp;mt=8"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 19h4"/></svg>Free on iPhone &amp; iPad</a>
 <a class="outline" id="maczip" href="https://github.com/wudwerd/27-left/releases/download/mac-1.4-96/27-LEFT-Mac-1.4-96.zip" aria-label="Download the free Mac preview, version 1.4, 1.33 GB ZIP"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Download for Mac</a>
 </div>
-<small>iPhone 15 Pro, 15 Pro Max or newer · iOS 26+<br><a href="#ipad">Check iPad compatibility</a> &nbsp; · &nbsp; <a href="#mac">Mac preview 1.4, 1.33 GB</a></small>
+<small>Compatible iPhone or iPad · iOS or iPadOS 26+<br><a href="#ipad">Check iPad compatibility</a> &nbsp; · &nbsp; <a href="#mac">Mac preview 1.4, 1.33 GB</a></small>
 <div class="secondary">
+<a href="christmas/">Six Christmas landings →</a>
 <button class="share" hidden id="send"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V2m-5 5 5-5 5 5M7 10H3v12h18V10h-4"/></svg>Challenge a mate</button>
 <a href="kai-tak/#make">Share your score →</a>
 </div>
@@ -65,7 +66,7 @@
 </div>
 <a id="watch" class="play" href="kai-tak/turn91.mp4">Watch 8s replay</a>
 </section>
-<div class="quick"><span>Choose <strong>Quick Flights → Kai Tak</strong> on Mac. On iPhone 1.3, choose <strong>Lost Legends → Kai Tak → 02 The checkerboard</strong>.</span><a href="spot/">Play Spot the Runway in your browser →</a></div>
+<div class="quick"><a href="christmas/?ct=pilot26#pilot">23 Dec · Beat the Pilot at Kai Tak →</a><span>Choose <strong>Quick Flights → Kai Tak</strong> in 1.4 for The checkerboard.</span><a href="spot/">Play Spot the Runway in your browser →</a></div>
 <dialog id="player" aria-label="Assisted landing replay">
 <form method="dialog"><button class="close">Close ×</button></form>
 <video controls playsinline preload="none" id="film" poster="kai-tak/turn91.jpg" src="kai-tak/turn91.mp4" aria-label="A 747 turns over Kowloon and scores 91 out of 100 at Kai Tak, with music and effects."></video>
@@ -78,8 +79,8 @@
 <textarea id="daily-manual" aria-label="Daily challenge link" readonly hidden rows="3"></textarea>
 <output id="daily-status" role="status"></output></div>
 <div><p class="mark">World scores &nbsp; / &nbsp; Version 1.4</p><h3>A new flight every day</h3>
-<p>For a place on the board, choose <strong>Flight club → Daily landing</strong> in 27 LEFT 1.4. Assisted and Simulation have separate scores. Today’s flight changes at midnight UTC.</p>
-<p>The link opens a practice challenge. You can play it on 1.3 too.</p></div>
+<p>For a place on the board, choose <strong>Home → Daily landing → Fly now</strong> in 27 LEFT 1.4. Assisted and Simulation have separate scores. Today’s flight changes at midnight UTC.</p>
+<p>The link opens a practice flight. <a href="christmas/">See the six Christmas challenges</a>.</p></div>
 </section>
 <section class="band" id="mac">
 <div>
@@ -100,10 +101,10 @@
 <p>Go again <kbd>R</kbd></p>
 </div></section>
 <section class="band" id="ipad">
-<div><p class="mark">iPad &nbsp; / &nbsp; Layout preview</p>
+<div><p class="mark">iPad &nbsp; / &nbsp; Version 1.4</p>
 <h2>On final in the 747</h2>
-<p>Look for version 1.4 or later on the App Store for the full iPad layout. Version 1.3 uses the iPhone layout on compatible iPads. Check the listing on your device before downloading.</p>
-<div class="actions"><a class="btn" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-ipad&amp;mt=8">Check on the App Store</a></div>
+<p>The dedicated iPad layout is in 1.4. You’ll need iPadOS 26 or later and a supported model, including iPad Air with M1 or later. The App Store lists compatible devices.</p>
+<div class="actions"><a class="btn" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-ipad&amp;mt=8">Get 27 LEFT free on iPad</a></div>
 <small>Preview captured on Mac at iPad proportions. <a href="kowloon.jpg">See the outside view</a>.</small></div>
 <figure><img loading="lazy" src="ipad-cockpit.jpg" width="1366" height="1024" alt="The 747 flight deck with runway 13 ahead in the iPad layout preview"></figure>
 </section>
@@ -116,9 +117,9 @@
 <figure><img loading="lazy" src="dubai/night.jpg" alt="Dubai at night in 27 LEFT"></figure>
 </section>
 <section class="support" id="support"><p class="mark">Player support</p><h2>First flight</h2>
-<p>Turn your iPhone sideways. From the original hangar, choose <strong>Learn</strong>, then <strong>Start on runway</strong> for the short 747 lesson.</p>
-<p><a href="spot/">Spot the runway at Kai Tak</a> &nbsp; / &nbsp; <a href="dubai/">Land the A380 in Dubai</a> &nbsp; / &nbsp; <a href="concorde/">Fly Concorde from Heathrow</a> &nbsp; / &nbsp; <a href="iphone/">27 LEFT for iPhone</a></p>
-<article><h3>Which iPhones can play?</h3><p>You’ll need an iPhone 15 Pro, 15 Pro Max or a newer iPhone with an A17 Pro chip or later, running iOS 26 or later. The game is free. There are no ads or in-app purchases.</p>
+<p>Turn your iPhone or iPad sideways. From the original hangar, choose <strong>Learn</strong>, then <strong>Start on runway</strong> for the short 747 lesson.</p>
+<p><a href="spot/">Spot the runway at Kai Tak</a> &nbsp; / &nbsp; <a href="dubai/">Land the A380 in Dubai</a> &nbsp; / &nbsp; <a href="concorde/">Fly Concorde from Heathrow</a> &nbsp; / &nbsp; <a href="iphone/">27 LEFT for iPhone and iPad</a></p>
+<article><h3>Which iPhones and iPads can play?</h3><p>You’ll need an iPhone 15 Pro, 15 Pro Max or a newer iPhone with an A17 Pro chip or later, running iOS 26 or later. For iPadOS 26 or later, <a href="#ipad">check your iPad model</a>. The game is free. There are no ads or in-app purchases.</p>
 <h3>Getting airborne</h3><p>Slide the power lever on the right up to full. When you see <strong>ROTATE</strong>, pull down gently on the left control. Once you’re climbing, tap <strong>Gear</strong> to raise the wheels.</p>
 <h3>Flying from a window seat</h3><p>Choose an airliner, open <strong>Options</strong> and tap <strong>Window seat</strong> for a guided circuit of London. Drag to look around. Double-tap to centre your view. In free flight you stay in control, even when you change seats.</p>
 <h3>Slow to load or stuck?</h3><p>The first flight prepares local scenery. If the loading bar stops moving for several minutes, close the game, check your free storage and reopen it. Please keep the app installed while we investigate. Deleting it can remove your progress.</p>

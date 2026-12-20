@@ -28,6 +28,8 @@ test('Render publishes both landing URLs and validates links before replacing th
       assert.ok(read('dist/support.html').includes('id="'+id+'"'));
     }
     assert.ok(html.includes('href="https://wudwerd.github.io/27-left/touchdown/'));
+    assert.ok(html.includes('href="/christmas/?ct=pilot26#pilot"'));
+    assert.ok(html.includes('Free on iPhone &amp; iPad'));
     assert.ok(html.includes('href="/privacy.html"'));
     assert.ok(html.includes('rel="canonical" href="https://test-landing.onrender.com/"'));
     assert.ok(html.includes('content="https://test-landing.onrender.com/iphone/'));

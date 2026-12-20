@@ -1,0 +1,99 @@
+/* Use the same Barlow faces, cockpit palette and controls as the main site. */
+.wrap{max-width:1140px}
+.top{height:66px}
+.cover,.ticket,.invite,#pilot{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.cover,.ticket{position:relative;overflow:hidden;border-radius:16px;background:#10283c}
+.cover{grid-template-columns:54% 46%;isolation:isolate}
+.cover img{position:absolute;inset:0 0 0 auto;height:100%;width:67%;object-fit:cover;object-position:61% 50%;z-index:-2}
+.cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0e2336 35%,#0e2336db 44%,transparent 66%)}
+.cover>div,.instructions{padding:clamp(22px,3.2vw,42px)}
+.cover h1{font-size:clamp(56px,6.2vw,80px);margin:14px 0}
+.cover .lede{max-width:390px}
+.actions{margin:18px 0 10px}
+.actions .btn,.actions .outline{padding:14px 16px}
+h2{font-size:clamp(34px,4.2vw,54px);margin:0}
+h3{font:800 clamp(31px,3.3vw,45px)/1 var(--display);text-transform:uppercase}
+#flights,#pilot{scroll-margin-top:16px;padding-block:clamp(26px,3.7vw,46px)}
+.rowtitle,.options{display:flex;align-items:center;justify-content:space-between;gap:7px 18px;flex-wrap:wrap}
+.stamp,#calendar span{font:700 13px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.055em;color:var(--ice)}
+#calendar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:18px 0 10px}
+#calendar a{display:block;padding:14px 5px;text-align:center;text-decoration:none;border-radius:8px;border:1px solid var(--line);font:600 19px/1.12 Barlow,sans-serif;background:#10283c;color:var(--paper);scroll-margin-top:150px}
+#calendar span{display:block;margin-bottom:5px;font-size:12px}
+#calendar a:hover{background:#183a55}
+#calendar a.today span::after{content:" •";color:var(--orange)}
+#calendar a[aria-current],#calendar a[aria-current] span,#calendar a[aria-current] span::after{background:var(--mint);color:var(--sky)}
+.flight{align-self:stretch;position:relative;isolation:isolate;min-height:290px;display:flex;align-items:end}
+.flight img,.flight::before{inset:0;position:absolute;width:100%;height:100%;object-fit:cover;object-position:63% 48%;z-index:-2}
+.flight::before{content:"";z-index:-1;background:linear-gradient(transparent 39%,#05101db8 68%,#05101dfc)}
+.route{padding:24px clamp(20px,2.5vw,32px);font:600 18px/1.2 Barlow,sans-serif}
+.route h3{font-size:clamp(38px,4.4vw,63px);margin:5px 0}
+.route .stamp{color:var(--mint)}
+.instructions h3,#pilot h2{margin:10px 0}
+.instructions p+p,#pilot #meet{margin-top:13px}
+.options{justify-content:flex-start;font:600 17px/1.25 Barlow,sans-serif;margin-top:8px}
+.options a,.plain{display:inline-flex;align-items:center;min-height:44px}
+.invite,#pilot{gap:clamp(20px,5vw,74px)}
+.invite{margin:27px 0 0;padding-inline:clamp(6px,2.5vw,32px)}
+.invite p,#pilot #meet,.submission{color:var(--ice);font-size:16px}
+#chosen{margin:5px 0 16px}
+.fields{display:flex;gap:10px}
+.fields label{flex:1}
+select,input{display:block;width:100%;border:1px solid #65869a;background:#10283c;color:white;font:600 18px/1.25 Barlow,sans-serif;margin:7px 0 0;border-radius:6px;min-height:46px;padding:10px}
+input::placeholder{color:var(--ice)}
+[aria-invalid=true]{border-color:var(--orange)}
+.plain{font:600 17px/1.3 Barlow,sans-serif;border:0;background:none;color:var(--mint);text-decoration:underline;text-underline-offset:4px}
+.plain:hover{color:white}
+.dispatch output{color:var(--orange)}
+.dispatch .actions{align-items:center}
+#pilot{border-top:1px solid var(--line)}
+ol{margin:0;padding-left:25px}
+li{padding:0 0 13px 5px}
+li::marker{color:var(--mint);font:700 18px var(--mono)}
+.submission{border-left:3px solid var(--orange);padding-left:18px;margin:6px 0}
+@media(min-width:761px) and (max-width:947px){
+ .actions .btn,.actions .outline{padding:13px 10px;font-size:16px}
+ .flight{align-self:center;min-height:265px}
+ #calendar a{font-size:17px}
+}
+@media(max-width:760px){
+ .top{height:58px;gap:16px}
+ .cover,.ticket,.invite,#pilot{grid-template-columns:100%}
+ .cover img{position:static;display:block;width:100%;height:clamp(130px,39vw,212px);object-position:62% 47%}
+ .cover::before{height:clamp(130px,39vw,212px);background:linear-gradient(transparent 57%,#10283c)}
+ .cover>div{padding:0 18px 20px}
+ .cover h1{font-size:clamp(36px,11.6vw,59px);margin:8px 0}
+ .cover h1 br{display:none}
+ .cover h1 span::before{content:" "}
+ .actions{margin:14px 0 8px}
+ .actions .btn,.actions .outline{font-size:16px;padding:14px 9px}
+ #calendar{grid-template-columns:repeat(3,1fr);margin-top:13px}
+ #calendar a{padding:10px 2px;font-size:17px}
+ #calendar span{font-size:11px}
+ .stamp{font-size:11px}
+ .flight{min-height:clamp(184px,52vw,264px)}
+ .route{display:grid;grid-template-columns:auto auto;gap:3px 10px;align-items:end;width:100%;padding:14px 18px}
+ .route h3{font-size:34px;margin:0}
+ .route .stamp{grid-column:1/-1}
+ .route #plane{padding-bottom:3px;text-align:right;font-size:16px}
+ .instructions{padding:17px 18px;font-size:16px}
+ .invite{gap:13px;margin:22px 0 0}
+ .fields label{font-size:15px}
+ .dispatch .actions{margin-bottom:0}
+ .options{font-size:16px}
+ #pilot{font-size:16px;margin:0 6px}
+ footer{gap:14px}
+}
+@media(max-width:386px){
+ .top,.actions .outline,.actions .btn,#calendar a,.plain{font-size:15px}
+ .top .logo{font-size:20px;gap:5px}
+ .top{gap:10px}
+ .fields label{font-size:13px}
+ .plain{padding-inline:0}
+ .actions .btn,.actions .outline{padding:13px 6px}
+}
+@media(max-width:340px){
+ .cover>div{padding-inline:12px}
+ .top .logo img{width:25px;height:25px}
+ .actions .btn,.actions .outline{font-size:14px}
+ .fields{display:grid;grid-template-columns:1fr}
+}
