@@ -8,13 +8,13 @@
 <script defer src="../campaign.js"></script>
 <title>27 LEFT | A380, Concorde and 747 flight simulator for iPhone</title>
 <meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=web-iphone&amp;mt=8">
-<meta name="description" content="Fly an A380 into Dubai, take Concorde over London, bring a 747 into Heathrow or land a Super Hornet on a carrier. Free on iPhone, with no ads or in-app purchases.">
+<meta name="description" content="Can you score 95 landing a 747 at Heathrow in the rain? Fly Concorde, the A380 and the Super Hornet too. Free on iPhone, with no ads or in-app purchases.">
 <link rel="canonical" href="https://wudwerd.github.io/27-left/iphone/">
 <meta property="og:title" content="27 LEFT for iPhone">
 <meta property="og:description" content="Can you land a 747 on Heathrow’s runway 27L?">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://wudwerd.github.io/27-left/iphone/new-york.jpg">
-<meta property="og:image:alt" content="Concorde over Manhattan at night in 27 LEFT">
+<meta property="og:image" content="https://wudwerd.github.io/27-left/iphone/heathrow-day.webp">
+<meta property="og:image:alt" content="The 747 on final approach to Heathrow in the rain in 27 LEFT">
 <meta property="og:url" content="https://wudwerd.github.io/27-left/iphone/">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
@@ -22,26 +22,26 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark;--paper:#f7f9fc;--muted:#beccdc;--tint:#ff926f;--ink:#081421}
 body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-main,footer{max-width:1256px;margin:auto;padding:0 clamp(20px,5vw,58px)}
-header{position:relative;isolation:isolate;margin:0 auto;max-width:1660px;height:clamp(336px,38vw,600px);background:#172536}
-header:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,12,29,.48),transparent 32%,transparent 59%,#081421 100%)}
-.hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 49%;z-index:-2}
-nav{max-width:1256px;margin:auto;padding:calc(25px + env(safe-area-inset-top)) clamp(20px,5vw,58px) 0;display:flex;align-items:center;gap:12px}
+main,footer,nav{max-width:1256px;margin:auto;padding-inline:max(clamp(20px,5vw,58px),env(safe-area-inset-left)) max(clamp(20px,5vw,58px),env(safe-area-inset-right))}
+header{margin:0 auto;max-width:1640px}
+.hero{display:block;width:100%;height:auto;max-height:42vh;max-height:42svh;object-fit:cover;object-position:50% 47%;background:#172536}
+nav{padding-block:calc(10px + env(safe-area-inset-top)) 10px;display:flex;align-items:center;gap:10px}
 nav img{border-radius:11px}nav b{font:italic 950 24px/1 system-ui,sans-serif;letter-spacing:-1.2px;text-shadow:0 1px 9px #16202b66}
-nav a{margin-left:auto;font-size:15px;text-shadow:0 1px 5px #101a2c}
+nav a{margin-left:auto;font-size:15px;display:flex;align-items:center;min-height:44px}
 a{color:inherit;text-underline-offset:.23em;text-decoration-thickness:1px}a:focus-visible{outline:3px solid #80e4e6;outline-offset:5px}
-.intro{position:relative;margin-top:-66px;display:grid;grid-template-columns:1fr minmax(330px,33%);align-items:end;gap:20px 5vw;padding-bottom:42px}
-h1,h2,p,figure{margin:0}h1{font-size:clamp(50px,7vw,92px);font-style:italic;letter-spacing:-.065em;font-weight:950;line-height:.99;margin:10px 0 14px}
-h1 small{font-size:.4em;font-weight:500;letter-spacing:-.045em;font-style:normal;white-space:nowrap}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,36%);align-items:start;gap:20px 4vw;padding-block:clamp(22px,3vw,38px)}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(40px,5.1vw,68px);letter-spacing:-.055em;font-weight:800;line-height:1.03;margin:10px 0 14px;text-wrap:balance}
 .kicker{font:700 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--tint);text-transform:uppercase}
 .lead{font-size:clamp(18px,1.65vw,23px);letter-spacing:-.02em;color:#e5ebf4;max-width:610px;line-height:1.44}
-.action{display:flex;flex-direction:column;gap:10px;text-align:center;margin-bottom:2px}
-.action a{display:flex;align-items:center;justify-content:center;min-height:52px;font-weight:700;text-decoration:none;padding:12px 14px;border-radius:12px;gap:10px;background:var(--paper);color:var(--ink);font-size:16px}
-.action a:hover{background:#ffd5c6}
-.action .small{background:none;color:#fff;text-decoration:underline;padding:0;min-height:38px}
-.action .small:hover{background:none;color:var(--tint)}
-.action p{color:var(--muted);font-size:14px}
-.market{flex-wrap:wrap}
+.action{display:flex;flex-direction:column;gap:10px;text-align:center;min-width:0;scroll-margin-top:16px}
+#store{display:flex;align-items:center;justify-content:center;min-height:54px;font-weight:750;text-decoration:none;padding:12px;border-radius:12px;gap:8px;background:var(--paper);color:var(--ink);font-size:17px}
+#store:hover{background:#ffd5c6}
+.action p,.platforms p{color:var(--muted);font-size:15px;line-height:1.4}
+.platforms{border-top:1px solid #324051;display:flex;align-items:center;justify-content:space-between;gap:10px 22px;padding:16px 0;flex-wrap:wrap}
+.platforms div{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap}
+.platforms a,.market a{display:flex;align-items:center;min-height:44px;font-weight:650}
+.platforms a{color:var(--tint)}
+.platforms p{flex:1 1 270px;text-align:right}
 .shortcuts{width:100%;text-align:left;min-width:0}
 .shortcuts summary{cursor:pointer;min-height:44px;text-align:center;line-height:44px;color:var(--paper);font-weight:700}
 .shortcuts summary:focus-visible{outline:3px solid #80e4e6}
@@ -53,29 +53,39 @@ h1 small{font-size:.4em;font-weight:500;letter-spacing:-.045em;font-style:normal
 .market input:focus-visible{outline:2px solid var(--tint)}
 .market input::placeholder{color:var(--muted)}
 .market .regions p{grid-column:1/-1;padding:12px}
-.market{display:flex;align-items:center;justify-content:space-between;gap:3px;color:var(--muted);font-size:clamp(13px,1.1vw,15px)}
-.market a{white-space:normal;overflow-wrap:anywhere;min-height:44px;gap:4px;background:none;padding:0 1px;color:var(--paper);font-size:inherit;text-underline-offset:4px}
+.market{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px;color:var(--muted);font-size:14px}
+.market a{overflow-wrap:anywhere;color:var(--paper);text-decoration:none}
 .market a:hover,.market a:focus-visible{background:none;color:var(--tint);text-decoration:underline}
-@media(max-width:375px){.market{font-size:12px;gap:2px}.market a{gap:2px}}
 
 section{padding:29px 0 33px;border-top:1px solid #324051}
 h2{font-size:clamp(23px,2.9vw,34px);letter-spacing:-.045em;line-height:1.2;margin-bottom:19px}
 .strip{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
-figure img{display:block;width:100%;height:auto;border-radius:10px;aspect-ratio:2868/1320}
+figure img{display:block;width:100%;height:auto;border-radius:10px}
 figcaption{margin-top:10px;color:#dbe7f3;font-size:15px}
 footer{padding-bottom:calc(28px + env(safe-area-inset-bottom));font-size:13px;line-height:1.55;color:#a4b7cc}
 footer p{padding-top:9px}footer a{color:#cee0ef}
 [hidden]{display:none!important}
 @media(max-width:760px){
-header{height:clamp(285px,74vw,395px)}nav{padding-top:calc(19px + env(safe-area-inset-top))}nav b{font-size:21px}nav img{width:37px;height:37px}
-.intro{display:block;margin-top:-35px;padding-bottom:28px}
-h1{font-size:clamp(43px,11.9vw,68px);margin:9px 0 12px}
-.action{margin:21px auto 0;gap:8px}
+nav{padding-block:calc(5px + env(safe-area-inset-top)) 5px}nav b{font-size:21px}nav img{width:36px;height:36px}
+.intro{display:block;padding-block:20px 10px}
+h1{font-size:clamp(34px,9.7vw,52px);margin:8px 0 10px}
+.action{margin:17px auto 0;gap:8px}
+.platforms{display:block;padding:9px 0 18px}
+.platforms div{justify-content:space-evenly;gap:0 14px}
+.platforms p{text-align:center;text-wrap:balance}
 .strip{grid-template-columns:1fr;gap:23px}
 section{padding:22px 0 30px}
 }
+@media(max-height:500px) and (orientation:landscape){
+nav{padding-block:env(safe-area-inset-top) 0}nav img{width:32px;height:32px}
+.hero{max-height:28vh;max-height:28svh;object-position:50% 37%}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,42%);padding-block:15px;gap:14px}
+h1{font-size:clamp(25px,4.7vw,40px)}
+.action{margin:0}
+#store{font-size:16px}
+}
 #heathrow{scroll-margin-top:8px}
-#heathrow .brief{display:grid;grid-template-columns:1.25fr 1fr;gap:25px 5vw;align-items:center}
+#heathrow .brief{display:flex;align-items:center;justify-content:space-between;gap:12px 30px;flex-wrap:wrap}
 #heathrow h2{font-size:clamp(30px,3.75vw,48px);line-height:1.03;margin:12px 0 16px;text-wrap:balance}
 #heathrow ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 4%;list-style:none;counter-reset:landing;padding:0;margin:25px 0 18px}
 #heathrow li{border-top:1px solid #435264;padding-top:17px;color:#cfdbe8;font-size:16px;counter-increment:landing}
@@ -83,25 +93,26 @@ section{padding:22px 0 30px}
 #heathrow li b:before{content:counter(landing,decimal-leading-zero);font:600 14px/1 ui-monospace,monospace;color:var(--tint);margin-right:11px}
 #heathrow strong{font-weight:600;color:var(--paper)}
 .challenge-foot{display:flex;align-items:center;flex-wrap:wrap;gap:4px 30px;justify-content:space-between;font-size:16px}
-.challenge-foot a,.enter{color:var(--tint);font-weight:600;display:inline-block;padding:12px 0}
+.challenge-foot a,#film{color:var(--tint);font-weight:600;display:inline-block;padding:12px 0}
 #market{scroll-margin-top:50px}
-@media(max-width:760px){#heathrow .brief,#heathrow ol{grid-template-columns:minmax(0,1fr);gap:15px}#heathrow ol{margin:19px 0 8px}#heathrow li{padding-top:14px}.challenge-foot{display:block}.challenge-foot span{display:block}}
+@media(max-width:760px){#heathrow ol{grid-template-columns:minmax(0,1fr);gap:15px;margin:19px 0 8px}#heathrow li{padding-top:14px}.challenge-foot{display:flex;flex-direction:column;align-items:start}}
 
 </style>
 
 </head>
 <body>
 <header>
-<picture><img class="hero" src="new-york.webp" width="2622" height="1206" fetchpriority="high" alt="Concorde over Manhattan at night in 27 LEFT on iPhone"></picture>
-<nav><img src="../icon.png" alt="" width="44" height="44"><b>27 LEFT</b><a href="../">Player support</a></nav>
+<nav><img src="../icon.png" alt="" width="44" height="44"><b>27 LEFT</b><a href="../#support">Player support</a></nav>
+<img class="hero" src="heathrow-day.webp" width="1640" height="754" fetchpriority="high" alt="Heathrow’s runway straight ahead through the 747’s rain-covered windscreen in 27 LEFT">
 </header>
 <main>
 <div class="intro">
-<div><p class="kicker" id="status" role="status">Dubai · London · New York · Pacific</p>
-<h1>27 LEFT <small>for iPhone</small></h1>
-<p class="lead">Land an A380 in Dubai at night. All eight Dubai flights are free. Or fly Concorde over Manhattan, land a 747 at Heathrow or bring a Super Hornet back to a carrier.</p><a class="enter" href="../dubai/">Can you beat 93 in Dubai? →</a> &nbsp; <a class="enter" href="#heathrow">Try Heathrow ↓</a> &nbsp; <a class="enter" href="../280/">Three landings. Can you get 280? →</a></div>
+<div><p class="kicker" id="status">Heathrow 27L / Boeing 747-400</p>
+<h1>Can you score 95 in the rain?</h1>
+<p class="lead">Land the 747. Share your replay and see if a mate can beat your score.</p></div>
 <div class="action" id="download">
-<a id="store" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Download free on the App Store <span aria-hidden="true">↗</span></a>
+<a id="store" aria-describedby="details" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Get 27 LEFT free on iPhone <span aria-hidden="true">↗</span></a>
+<p id="details">iPhone 15 Pro, 15 Pro Max or newer with iOS 26 or later. No ads or in-app purchases.</p>
 <details class="shortcuts"><summary>Choose a country or region</summary><div class="market" id="market" role="group" aria-label="App Store links">
 <input type="search" id="find-market" hidden aria-label="Find a country or region" placeholder="Find a country or region" autocomplete="off" spellcheck="false">
 <div class="regions">
@@ -279,17 +290,18 @@ section{padding:22px 0 30px}
 <a lang="en" href="https://apps.apple.com/zw/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Zimbabwe</a>
 <p hidden role="status">No matching country or region.</p>
 </div></div></details>
-<a class="small" id="film" href="https://youtube.com/shorts/5aw7556JXWs"><span aria-hidden="true">▶</span> Watch the 15-second film</a>
-<p id="details" aria-live="polite">Free to fly. No ads, accounts or in-app purchases.<br>Requires iPhone 15 Pro, 15 Pro Max or a newer iPhone with an A17 Pro chip or later. iOS 26 or later.</p>
 </div>
 </div>
-<div class="challenge-foot" style="padding:18px 0;flex-wrap:wrap;gap:14px"><span>747 &nbsp; / &nbsp; Kai Tak</span><a href="../spot/">Spot the runway in your browser →</a><a href="../kai-tak/">Land it on iPhone →</a></div>
+<div class="platforms">
+  <div><a href="../#mac">Free Mac preview →</a><a href="../#ipad">iPad details →</a></div>
+  <p>1.3 uses the iPhone layout. 1.4 adds a dedicated iPad layout.</p>
+</div>
 <section id="heathrow" aria-labelledby="question">
   <div class="brief">
     <div><p class="kicker">Heathrow landing challenge &nbsp; / &nbsp; 27L</p>
-    <h2 id="question">Can you score 95 in the rain?</h2>
-    <p class="lead">Bring the 747 into Heathrow. Aim for 95 out of 100 or better. On level points, the landing closest to the centreline takes it.</p></div>
-    <figure><img src="heathrow-day.webp" width="1640" height="754" alt="Daytime approach to Heathrow through the 747’s rain-covered windscreen"></figure>
+    <h2 id="question">How to fly the challenge</h2>
+    <p class="lead">Aim for 95 out of 100 or better. On level points, the landing closest to the centreline takes it.</p></div>
+    <a id="film" href="https://youtube.com/shorts/5aw7556JXWs"><span aria-hidden="true">▶</span> Watch the 15-second film</a>
   </div>
   <ol>
     <li><b>Set up the approach</b>Pick the <strong>747-400</strong> in the hangar. Open <strong>Options</strong> and choose <strong>Final</strong>, <strong>Day</strong> and <strong>Rain</strong>. Use <strong>Airline</strong> handling and tap <strong>Fly 747-400</strong>.</li>
@@ -298,18 +310,22 @@ section{padding:22px 0 30px}
   </ol>
   <div class="challenge-foot"><span>Tag 27 LEFT on <a href="https://www.instagram.com/fly27left/">Instagram</a> or <a href="https://www.tiktok.com/@27.left">TikTok</a>.</span><a href="#download">Get the game free on iPhone ↑</a></div>
 </section>
+<section><h2>More landing challenges</h2>
+<div class="challenge-foot"><a href="../dubai/">Beat 93 in the A380 at Dubai →</a><a href="../kai-tak/">Land at Kai Tak →</a><a href="../280/">Three landings. Can you get 280? →</a></div>
+<div class="challenge-foot"><a href="../spot/">Spot the Kai Tak runway in your browser →</a></div>
+</section>
 <section><h2>On the iPhone 17 Pro Max</h2>
 <div class="strip">
-<figure><img loading="lazy" src="new-york.webp" alt="Concorde over Manhattan after dark"><figcaption><a href="../concorde/">Fly Concorde over Manhattan</a></figcaption></figure>
-<figure><img loading="lazy" src="cockpit.webp" alt="The runway lights on final approach"><figcaption>Heathrow at night</figcaption></figure>
-<figure><img loading="lazy" src="harbour.webp" alt="A 747 passing the Statue of Liberty"><figcaption>New York Harbour</figcaption></figure>
+<figure><img loading="lazy" src="new-york.webp" width="2622" height="1206" alt="Concorde over Manhattan after dark"><figcaption><a href="../concorde/">Fly Concorde over Manhattan</a></figcaption></figure>
+<figure><img loading="lazy" src="cockpit.webp" width="1060" height="488" alt="The runway lights on final approach"><figcaption>Heathrow at night</figcaption></figure>
+<figure><img loading="lazy" src="harbour.webp" width="2622" height="1206" alt="A 747 passing the Statue of Liberty"><figcaption>New York Harbour</figcaption></figure>
 </div>
 </section>
 <section><h2>Flying Concorde</h2><p class="lead"><a href="../concorde/#mach-2">How to reach Mach 2 in 27 LEFT</a> · <a href="../concorde-flight-simulator/">Concorde simulators for iPhone, PC and Mac</a></p></section>
 </main>
-<footer><p>27 LEFT is an independent flight game. The cover and gallery were captured on iPhone. The daytime approach was captured on Mac using the iPhone game package. The film was recorded on Mac with a separate sound mix.</p>
+<footer><p>27 LEFT is an independent flight game. The gallery was captured on iPhone. The daytime Heathrow approach was captured on Mac using the iPhone game package. The film was recorded on Mac with a separate sound mix.</p>
 <p>Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Contains modified Copernicus Sentinel data 2024. New York aerial imagery © <a href="https://github.com/CityOfNewYork/nyc-geo-metadata/blob/main/Metadata/Metadata_AerialImagery.md">City of New York 2024</a>, adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="../notices.zip">Full credits</a>.</p>
-<p>Availability depends on your Apple Account country or region. &nbsp; <a href="../privacy.html">Privacy</a> &nbsp; <a href="../">Support</a></p></footer>
+<p>Availability depends on your Apple Account country or region. &nbsp; <a href="../privacy.html">Privacy</a> &nbsp; <a href="../#support">Support</a></p></footer>
 <script>
 (() => {
   const market = new URL(location.href).searchParams.get('country')?.toLowerCase();

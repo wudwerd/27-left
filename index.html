@@ -1,17 +1,111 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><script defer src="campaign.js"></script>
-<title>27 LEFT player support | Concorde and 747 flight simulator for iPhone</title><meta name="description" content="Help with 27 LEFT, the free Concorde and 747 flight simulator for iPhone. Which iPhones can play, how to take off, window seat views, saved films and contact details."><link rel="canonical" href="https://wudwerd.github.io/27-left/"><meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=web-support&amp;mt=8"><link rel="icon" href="icon.png"><link rel="stylesheet" href="flight.css"></head>
-<body><header><nav><a class="name" href="./"><img src="icon.png" alt="" width="48" height="48">27 LEFT</a><a href="privacy.html">Privacy</a></nav></header>
-<main><p class="tag">IPHONE &nbsp; / &nbsp; PLAYER SUPPORT</p><h1>First flight</h1>
-<p class="intro">Turn your iPhone sideways. In the hangar, choose <strong>Learn</strong>, then <strong>Start on runway</strong> for the short 747 lesson.</p>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27 LEFT | Free flight simulator for iPhone and Mac</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Fly a 747 over Kowloon, land Concorde at Heathrow or recover a Hornet on a carrier. Download 27 LEFT for iPhone or Mac. Check the iPad layout and get player support.">
+<meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=web-home&amp;mt=8">
+<meta property="og:title" content="One go at Kai Tak | 27 LEFT">
+<meta property="og:description" content="Fly a 747 over Kowloon, land Concorde at Heathrow or recover a Hornet on a carrier. Download 27 LEFT for iPhone or Mac. Check the iPad layout and get player support.">
+<meta property="og:image" content="https://wudwerd.github.io/27-left/spot/approach.jpg">
+<meta property="og:image:alt" content="A 747 banks over Kowloon on the way into Kai Tak in 27 LEFT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wudwerd.github.io/27-left/">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="landing.css">
+<script defer src="campaign.js"></script>
+<script defer src="challenge.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="27 LEFT">
+<a class="logo" href="./"><img src="icon.png" width="40" height="40" alt="">27 LEFT</a>
+<a class="extra" href="iphone/">iPhone</a>
+<a href="#ipad">iPad</a><a href="#mac">Mac</a><a href="#support">Support</a>
+</nav>
+<main>
+<section class="hero">
+<img class="picture" src="spot/approach.jpg" alt="The 747 banking between Kowloon's hillside and tower blocks in 27 LEFT" width="1080" height="1920" fetchpriority="high">
+<div class="intro">
+<p class="mark">Hong Kong &nbsp; / &nbsp; Runway 13</p>
+<h1>Land a 747<br><span>at Kai Tak</span></h1>
+<p class="lede" id="brief">The runway is hidden behind the hill. Turn right over Kowloon and bring it home. Can you beat 91 out of 100?</p>
+<div class="actions">
+<a class="btn" id="app" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-home&amp;mt=8"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 19h4"/></svg>Free on iPhone</a>
+<a class="outline" id="maczip" href="https://github.com/wudwerd/27-left/releases/download/mac-1.1-68/27-LEFT-Mac-1.1-68.zip" aria-label="Download the free Mac preview, version 1.1, 1.44 GB ZIP"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Download for Mac</a>
+</div>
+<small>iPhone 15 Pro, 15 Pro Max or newer · iOS 26+<br><a href="#ipad">Check iPad compatibility</a> &nbsp; · &nbsp; <a href="#mac">Mac preview 1.1, 1.44 GB</a></small>
+<div class="secondary">
+<button class="share" hidden id="send"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V2m-5 5 5-5 5 5M7 10H3v12h18V10h-4"/></svg>Challenge a mate</button>
+<a href="kai-tak/#make">Share your score →</a>
+</div>
+<textarea id="manual" readonly hidden aria-label="Challenge to copy" rows="4"></textarea>
+<output id="status" aria-live="polite"></output>
+</div>
+<a id="watch" class="play" href="kai-tak/turn91.mp4">Watch 8s replay</a>
+</section>
+<div class="quick"><span>In the game, choose <strong>Kai Tak</strong> then <strong>02 The checkerboard</strong>.</span><a href="spot/">Play Spot the Runway in your browser →</a></div>
+<dialog id="player" aria-label="Assisted landing replay">
+<form method="dialog"><button class="close">Close ×</button></form>
+<video controls playsinline preload="none" id="film" poster="kai-tak/turn91.jpg" src="kai-tak/turn91.mp4" aria-label="A 747 turns over Kowloon and scores 91 out of 100 at Kai Tak, with music and effects."></video>
+<p>91/100, 0.6 m off centre. Scripted, assisted flight in Mac build 89. The public Mac preview is an earlier build.</p>
+</dialog>
+<section class="band" id="mac">
+<div>
+<p class="mark">Mac &nbsp; / &nbsp; Free preview</p>
+<h2>Fly with the keys</h2>
+<p>Take the 747 into Kai Tak or try Concorde at Heathrow. This earlier edition runs on Intel and Apple silicon Macs. It includes 15 Lost Legends flights. Dubai is on the App Store edition.</p>
+<div class="actions"><a class="btn" href="https://github.com/wudwerd/27-left/releases/download/mac-1.1-68/27-LEFT-Mac-1.1-68.zip">Download for Mac</a><a class="outline" href="https://github.com/wudwerd/27-left/releases/tag/mac-1.1-68">Release notes</a></div>
+<small>Version 1.1 (68) · 1.44 GB ZIP · Notarised by Apple</small>
+<p>Unzip the download. Drag 27 LEFT into Applications and open it. In Lost Legends, choose Kai Tak and fly The checkerboard.</p>
+</div>
+<div class="keys" aria-label="Mac controls">
+<p>Bank left or right <span><kbd>A</kbd> <kbd>D</kbd></span></p>
+<p>Nose up or down <span><kbd>S</kbd> <kbd>W</kbd></span></p>
+<p>Power up or down <span><kbd>Shift</kbd> <kbd>Ctrl</kbd></span></p>
+<p>Landing gear <kbd>G</kbd></p>
+<p>Brake <kbd>Space</kbd></p>
+<p>Change view <kbd>C</kbd></p>
+<p>Go again <kbd>R</kbd></p>
+</div></section>
+<section class="band" id="ipad">
+<div><p class="mark">iPad &nbsp; / &nbsp; Layout preview</p>
+<h2>On final in the 747</h2>
+<p>Look for version 1.4 or later on the App Store for the full iPad layout. Version 1.3 uses the iPhone layout on compatible iPads. Check the listing on your device before downloading.</p>
+<div class="actions"><a class="btn" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-ipad&amp;mt=8">Check on the App Store</a></div>
+<small>Preview captured on Mac at iPad proportions. <a href="kowloon.jpg">See the outside view</a>.</small></div>
+<figure><img loading="lazy" src="ipad-cockpit.jpg" width="1366" height="1024" alt="The 747 flight deck with runway 13 ahead in the iPad layout preview"></figure>
+</section>
+<section class="band" id="iphone">
+<div><p class="mark">iPhone &nbsp; / &nbsp; Free to play</p>
+<h2>One more landing</h2>
+<p>Try the <a href="kai-tak/">747 at Kai Tak</a> or take the <a href="dubai/">A380 into Dubai</a>. Compare scores on the same flight and the same settings. If you tie, closest to the centreline wins.</p>
+<div class="actions"><a class="btn" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-home&amp;mt=8">Get 27 LEFT free</a><a class="outline" href="iphone/">See all flights</a></div>
+<small>No ads or in-app purchases. Requires iOS 26 or later and A17 Pro or newer.</small></div>
+<figure><img loading="lazy" src="dubai/night.jpg" alt="Dubai at night in 27 LEFT"></figure>
+</section>
+<section class="support" id="support"><p class="mark">Player support</p><h2>First flight</h2>
+<p>Turn your iPhone sideways. From the original hangar, choose <strong>Learn</strong>, then <strong>Start on runway</strong> for the short 747 lesson.</p>
 <p><a href="spot/">Spot the runway at Kai Tak</a> &nbsp; / &nbsp; <a href="dubai/">Land the A380 in Dubai</a> &nbsp; / &nbsp; <a href="concorde/">Fly Concorde from Heathrow</a> &nbsp; / &nbsp; <a href="iphone/">27 LEFT for iPhone</a></p>
-<article><h2>Which iPhones can play?</h2><p>You’ll need an iPhone 15 Pro, 15 Pro Max or a newer iPhone with an A17 Pro chip or later, running iOS 26 or later. All aircraft and flights are free. There are no ads or in-app purchases.</p>
-<h2>Getting airborne</h2><p>Slide the power lever on the right up to full. When you see <strong>ROTATE</strong>, pull down gently on the left control. Once you’re climbing, tap <strong>Gear</strong> to raise the wheels.</p>
-<h2>Flying from a window seat</h2><p>Choose an airliner, open <strong>Options</strong> and tap <strong>Window seat</strong> for a guided circuit of London. Drag to look around. Double-tap to centre your view. In free flight you stay in control, even when you change seats.</p>
-<h2>Slow to load or stuck?</h2><p>The first flight prepares local scenery. If the loading bar stops moving for several minutes, close the game, check your free storage and reopen it. Please keep the app installed while we investigate. Deleting it can remove your progress.</p>
-<h2>Where are my films?</h2><p>After landing, choose <strong>Share 9:16</strong> and keep the game open while the film is prepared. In Files, open <strong>On My iPhone</strong> and look under <strong>27 LEFT</strong>. Sharing is optional.</p></article>
-<section><h2>Flight club</h2><p>For an offline flight, choose Lost Legends and pick an airport. For weather, open Flight club and choose Live flights. Traffic is simulated using recent airport activity. Reports expire after two hours. Kai Tak uses weather from today’s Hong Kong airport. Ordinary flights still work without a connection.</p><p>After an eligible landing, you can choose Ghost, then Share ghost. Copy the code and give it to a friend. They can use Paste challenge in Flight club for seven days. Keep the code private if you only want your friend to see the flight. For an offline challenge use the score code instead.</p>
-<h2>How do I get Concorde to Mach 2?</h2><p>Choose Airline handling, raise the gear once you’re airborne and tap Climb. See the <a href="concorde/#mach-2">Concorde flight guide</a> for the controls. For other devices and the original crew simulator, see <a href="concorde-flight-simulator/">where to fly Concorde</a>.</p>
-<h2>Get in touch</h2><p>For help, email Chris Woodward at <a href="mailto:chris@kw-pr.com">chris@kw-pr.com</a>. Please include your iPhone model, iOS version and what happened just before the issue. Leave out passwords, codes and personal details.</p></section>
+<article><h3>Which iPhones can play?</h3><p>You’ll need an iPhone 15 Pro, 15 Pro Max or a newer iPhone with an A17 Pro chip or later, running iOS 26 or later. The game is free. There are no ads or in-app purchases.</p>
+<h3>Getting airborne</h3><p>Slide the power lever on the right up to full. When you see <strong>ROTATE</strong>, pull down gently on the left control. Once you’re climbing, tap <strong>Gear</strong> to raise the wheels.</p>
+<h3>Flying from a window seat</h3><p>Choose an airliner, open <strong>Options</strong> and tap <strong>Window seat</strong> for a guided circuit of London. Drag to look around. Double-tap to centre your view. In free flight you stay in control, even when you change seats.</p>
+<h3>Slow to load or stuck?</h3><p>The first flight prepares local scenery. If the loading bar stops moving for several minutes, close the game, check your free storage and reopen it. Please keep the app installed while we investigate. Deleting it can remove your progress.</p>
+<h3>Where are my films?</h3><p>After landing, choose <strong>Share 9:16</strong> and keep the game open while the film is prepared. In Files, open <strong>On My iPhone</strong> and look under <strong>27 LEFT</strong>. Sharing is optional.</p></article>
+<section><h3>Flight club</h3><p>For an offline flight, choose Lost Legends and pick an airport. For weather, open Flight club and choose Live flights. Traffic is simulated using recent airport activity. Reports expire after two hours. Kai Tak uses weather from today’s Hong Kong airport. Ordinary flights still work without a connection.</p><p>After an eligible landing, you can choose Ghost, then Share ghost. Copy the code and give it to a friend. They can use Paste challenge in Flight club for seven days. Keep the code private if you only want your friend to see the flight. For an offline challenge use the score code instead.</p>
+<h3>How do I get Concorde to Mach 2?</h3><p>Choose Airline handling, raise the gear once you’re airborne and tap Climb. See the <a href="concorde/#mach-2">Concorde flight guide</a> for the controls. For other devices and the original crew simulator, see <a href="concorde-flight-simulator/">where to fly Concorde</a>.</p>
+<h3>Get in touch</h3><p>For help, email Chris Woodward at <a href="mailto:chris@kw-pr.com">chris@kw-pr.com</a>. Please include your device model, software version and what happened just before the issue. Leave out passwords, codes and personal details.</p></section>
 <p>For map sources and licences, open <strong>Credits</strong> in the hangar. You can also download the <a href="map-data.zip">adapted map data</a> and <a href="notices.zip">licence notices</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, adapted under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence</a>.</p>
-</main><footer>© 2026 Chris Woodward &nbsp; / &nbsp; <a href="privacy.html">Privacy policy</a></footer></body></html>
+
+</section>
+</main>
+<footer>
+<span>© 2026 Chris Woodward</span><a href="iphone/">iPhone</a><a href="#ipad">iPad</a><a href="#mac">Mac</a><a href="#support">Player support</a><a href="privacy.html">Privacy</a>
+<details><summary>Gameplay and map credits</summary>
+<p>27 LEFT. Edited, assisted gameplay and soundtrack. The 91 was a scripted run on Mac build 89. Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. © <a href="https://doi.org/10.5281/zenodo.7254221">ESA WorldCover project 2021</a>. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Terrain by Mapzen, NASA and USGS. Runways from OurAirports.</p></details>
+</footer>
+</div>
+</body>
+</html>

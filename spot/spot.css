@@ -51,7 +51,11 @@ body.flying{overflow:hidden;background:#000;overscroll-behavior:none}#stage{posi
 #retry{margin:6px auto 0;display:flex;color:var(--dim);font-size:16px}
 #install{background:#112433;border:1px solid var(--line);padding:22px 25px;border-radius:14px;gap:16px;margin:14px auto}
 h3{font-size:25px;line-height:1.14;letter-spacing:-.02em}#install p{font-size:15px;color:var(--dim);margin-top:4px}
-#install a,#download{color:var(--orange);white-space:nowrap}#install a:hover,#download:hover{text-decoration:underline}
+.platforms{width:auto;flex-wrap:wrap;justify-content:center;gap:0 6px;white-space:nowrap}
+.brief .platforms{font-size:15px;margin-top:7px;color:var(--dim)}
+.platforms a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding-inline:5px}
+.platforms a,#download{color:var(--orange);white-space:nowrap}.platforms a:hover,#download:hover{text-decoration:underline;text-underline-offset:3px}
+#install .platforms{flex:none;justify-content:flex-start}
 dialog{width:min(425px,93vw);max-height:90dvh;padding:28px;border:1px solid #536575;border-radius:18px;background:#102232;color:white}
 dialog::backdrop{background:#020810d9}dialog .close{position:absolute;top:8px;right:8px;width:44px;font-size:29px}
 dialog h3{margin-right:15px}dialog p,details{font-size:16px;line-height:1.4;color:#c6d4de;margin:14px 0 0}dialog a:not(.row a),summary{color:var(--orange);cursor:pointer}
@@ -67,7 +71,8 @@ dialog h3{margin-right:15px}dialog p,details{font-size:16px;line-height:1.4;colo
  .primary{min-height:54px;padding:14px 16px;font-size:19px}footer{min-height:54px;padding:5px 0}nav{gap:0;width:100%;font-size:13px}
  #result{display:flex;flex-direction:column;gap:12px;margin:7px 0}.review,.verdict{width:100%}.still{margin:9px 0 0}#score{font-size:clamp(56px,8.8svh,74px);margin:5px 0}
  #comment{min-height:0;max-width:100%;font-size:16px}#challenge{margin:13px 0 8px}#install{display:block;padding:15px 18px;margin:8px 0 10px}
- #install p{font-size:14px}#install h3{font-size:21px}#retry{margin:0 auto}.row{gap:5px}.row>*{font-size:13px}#install a{min-height:36px;margin-top:4px}
+ #install p{font-size:14px}#install h3{font-size:21px}#retry{margin:0 auto}.row{gap:5px}.row>*{font-size:13px}
+ .brief .platforms{font-size:14px;margin:2px 0 -9px}#install .platforms{font-size:16px;margin:4px 0 -5px -5px}
 }
 @media(max-width:360px){#shell{padding-inline:11px}.brief{padding-inline:16px}.row>*{font-size:12px}.row svg{width:14px}.legend{font-size:12px}}
 @media(orientation:landscape) and (max-height:600px){
@@ -76,6 +81,7 @@ dialog h3{margin-right:15px}dialog p,details{font-size:16px;line-height:1.4;colo
  h1{font-size:clamp(41px,8.6vw,72px);margin:9px 0 12px}h1 br{display:none}h1 br+em:before{content:" "}
  #invitation{font-size:17px;margin-bottom:6px}#explain{font-size:16px}.eyebrow,.location,.camera{font-size:10px}
  #start{margin-top:12px}.primary{min-height:47px;padding:10px 16px;font-size:18px}#hint{font-size:12px;margin-top:6px}
+ .brief .platforms{font-size:14px;margin:0 0 -8px}#install .platforms{font-size:15px}
  footer{padding:2px 0;min-height:46px}footer>span{display:none}nav{width:100%;gap:8px}#result{grid-template-columns:1.38fr minmax(295px,1fr);gap:16px;margin:5px 0}
  #challenge{margin:8px 0}#retry{margin:0 auto;font-size:14px}#score{font-size:52px;margin:5px 0}#comment{font-size:15px;min-height:0}.row{gap:5px}.row>*{font-size:12px}.row svg{width:14px;height:14px}
  .still{margin:7px 0 0}.legend{font-size:12px;gap:8px}#install{padding:12px 16px}#install h3{font-size:20px}#install p{font-size:14px}

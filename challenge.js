@@ -1,0 +1,42 @@
+// A shared link carries only the target, never a name or the sender's campaign.
+(() => {
+  const byId = id => document.getElementById(id);
+  const values = new URL(location.href).searchParams.getAll('beat');
+  const fromMate = byId('target') && values.length === 1 && /^(0|[1-9][0-9]?|100)$/.test(values[0]);
+  const score = fromMate ? Number(values[0]) : 91;
+  const ask = score === 100 ? 'Match 100' : 'Beat ' + score;
+  if (fromMate) {
+    byId('target').textContent = ask;
+    byId('brief').textContent = 'Your mate set the target. Take one go at the right turn over Kowloon. Send back your score out of 100.';
+    document.title = ask + ' at Kai Tak | 27 LEFT';
+  }
+  const player = byId('player'), film = byId('film');
+  const open = byId('watch');
+  if (typeof player.showModal === 'function') {
+    open.addEventListener('click', event => {
+      event.preventDefault();
+      player.showModal();
+      film.play().catch(() => {}); // Native controls remain available in low power mode.
+    });
+    player.addEventListener('close', () => film.pause());
+    player.addEventListener('click', event => {
+      if (event.target === player && (event.clientX < player.getBoundingClientRect().left ||
+        event.clientX > player.getBoundingClientRect().right)) player.close();
+    });
+  }
+  const share = byId('send'), fallback = byId('manual'), status = byId('status');
+  share.hidden = false;
+  share.addEventListener('click', async () => {
+    const url = 'https://wudwerd.github.io/27-left/kai-tak/?ct=27mates' + (fromMate ? '&beat='+score : '');
+    const text = 'One go. A 747 into Kai Tak. Can you ' + ask.toLowerCase() + ' out of 100?';
+    status.textContent = '';
+    fallback.hidden = true;
+    if (navigator.share) {
+      try { await navigator.share({title:'27 LEFT | Kai Tak',text,url}); return; }
+      catch (e) { if (e.name === 'AbortError') return; }
+    }
+    const message = text+'\n'+url;
+    try { await navigator.clipboard.writeText(message); status.textContent = 'Challenge copied. Paste it into your group chat.'; }
+    catch { fallback.value = message; fallback.hidden = false; fallback.select(); status.textContent = 'Copy the challenge above.'; }
+  });
+})();

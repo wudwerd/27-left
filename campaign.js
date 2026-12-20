@@ -1,13 +1,13 @@
 // Preserve only approved campaign names. No storage or visitor IDs.
 (() => {
-  const approved = new Set('tt-261214-trailer ig-261214-trailer yt-261214-trailer tt-261215-footage tt-261215-rain747 tt-261215-rain747-ad ig-261215-rain747 yt-261215-rain747 tt-261215-live tt-261215-live-ad tt-261215-score95 tt-261215-score95-ad ig-261215-score95 yt-261215-score95 tt-261216-kaitak ig-261216-kaitak yt-261216-kaitak tt-261216-lonnyc ig-261216-lonnyc yt-261216-lonnyc tt-261216-go ig-261216-go yt-261217-barbados tt-profile ig-profile yt-profile rd-261216-kai-flightsim rd-261216-kai-gamedevscreens rd-261216-kai-iosgaming rd-261216-kai-mobilegaming 27mates 27pub concorde-london 747-heathrow concorde-guide web-iphone web-kaitak tt-web ig-web yt-web rd-web web-dxb93 mate-dxb93 qr-dxb93 yt-261218-dxb93 yt-post-dxb93 ig-dxb93 tt-dxb93 rd-dxb93 kit-dxb93 web-280 mate-280 yt-poll-280 qr-280 kit-280 web-spot mate-spot qr-spot ig-spot yt-spot tt-spot rd-spot'.split(' '));
+  const approved = new Set('tt-261214-trailer ig-261214-trailer yt-261214-trailer tt-261215-footage tt-261215-rain747 tt-261215-rain747-ad ig-261215-rain747 yt-261215-rain747 tt-261215-live tt-261215-live-ad tt-261215-score95 tt-261215-score95-ad ig-261215-score95 yt-261215-score95 tt-261216-kaitak ig-261216-kaitak yt-261216-kaitak tt-261216-lonnyc ig-261216-lonnyc yt-261216-lonnyc tt-261216-go ig-261216-go yt-261217-barbados tt-profile ig-profile yt-profile rd-261216-kai-flightsim rd-261216-kai-gamedevscreens rd-261216-kai-iosgaming rd-261216-kai-mobilegaming 27mates 27pub concorde-london 747-heathrow concorde-guide web-iphone web-kaitak tt-web ig-web yt-web rd-web web-dxb93 mate-dxb93 qr-dxb93 yt-261218-dxb93 yt-post-dxb93 ig-dxb93 tt-dxb93 rd-dxb93 kit-dxb93 web-280 mate-280 yt-poll-280 qr-280 kit-280 web-spot mate-spot qr-spot ig-spot yt-spot tt-spot rd-spot web-home web-ipad web-replay web-support gh-home fb-web yt-261218-carrier yt-261219-maho yt-261220-jfk tt-261220-bank91 tt-261220-wheels91 ig-261220-bank91 ig-261220-wheels91 yt-261220-bank91 yt-261220-wheels91 fb-261220-bank91 fb-261220-wheels91'.split(' '));
   const current = new URL(location.href);
   const tags = current.searchParams.getAll('ct');
   let tag = tags.length === 1 && approved.has(tags[0]) ? tags[0] : '';
   // Referrers can suggest a platform, never an individual video.
   if (!tag && !tags.length && document.referrer) {
     const from = new URL(document.referrer);
-    const sources = {'tiktok.com':'tt-web','instagram.com':'ig-web','youtube.com':'yt-web','youtu.be':'yt-web','reddit.com':'rd-web','redd.it':'rd-web'};
+    const sources = {'tiktok.com':'tt-web','instagram.com':'ig-web','youtube.com':'yt-web','youtu.be':'yt-web','reddit.com':'rd-web','redd.it':'rd-web','facebook.com':'fb-web'};
     const host = Object.keys(sources).find(h => from.hostname === h || from.hostname.endsWith('.'+h));
     if (host) tag = sources[host];
   }
