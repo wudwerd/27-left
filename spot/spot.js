@@ -171,6 +171,11 @@
     const a = area(), x = (event.clientX - a.x) / a.scale, y = (event.clientY - a.y) / a.scale;
     if (x >= 0 && x <= W && y >= 0 && y <= H) finish({x,y}, frameIndex());
   });
+  // The film disappears on pointerdown. Don't let the same tap activate
+  // a share button or store link that has just appeared under the finger.
+  $('touch').addEventListener('touchend', event => {
+    if (state === 'result' && event.cancelable) event.preventDefault();
+  }, {passive:false});
   function moveCross() {
     if (!aim) return;
     const a = area(), box = $('view').getBoundingClientRect();
