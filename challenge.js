@@ -24,7 +24,7 @@
   const ask = score === 100 ? 'Match 100' : 'Beat ' + score;
   if (fromMate) {
     byId('target').textContent = ask;
-    byId('brief').textContent = 'Your mate set the target. Take one go at the right turn over Kowloon. Send back your score out of 100.';
+    byId('brief').textContent = 'Your mate set the target by hand. Take one go at the right turn over Kowloon. Send back your score out of 100.';
     document.title = ask + ' at Kai Tak | 27 LEFT';
   }
   const player = byId('player'), film = byId('film');
@@ -42,10 +42,28 @@
     });
   }
   const share = byId('send'), fallback = byId('manual'), status = byId('status');
+  const copyFlight = byId('flightCopy');
+  const code = copyFlight && typeof kaiCode === 'function' ? kaiCode(score) : '';
+  if (code) {
+    copyFlight.hidden = byId('pasteHint').hidden = false;
+    copyFlight.addEventListener('click', async () => {
+      fallback.hidden = true;
+      try {
+        await navigator.clipboard.writeText(code);
+        status.textContent = 'Copied ' + code + '. Open 27 LEFT to fly.';
+      } catch {
+        fallback.value = code;
+        fallback.hidden = false;
+        fallback.select();
+        status.textContent = 'Copy the selected flight code above.';
+      }
+    });
+  }
   share.hidden = false;
   share.addEventListener('click', async () => {
     const url = 'https://wudwerd.github.io/27-left/kai-tak/?ct=27mates' + (fromMate ? '&beat='+score : '');
-    const text = 'One go. A 747 into Kai Tak. Can you ' + ask.toLowerCase() + ' out of 100?';
+    const text = 'One go. A 747 into Kai Tak. Can you ' + ask.toLowerCase() + ' out of 100?' +
+      (code ? '\n27 LEFT → Flight club → Paste challenge\n' + code : '');
     status.textContent = '';
     fallback.hidden = true;
     if (navigator.share) {

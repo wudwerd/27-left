@@ -38,15 +38,17 @@
 </div>
 <small>iPhone 15 Pro, 15 Pro Max or newer · iOS 26+<br><a href="../#ipad">Check iPad compatibility</a> &nbsp; · &nbsp; <a href="../#mac">Mac preview 1.1, 1.44 GB</a></small>
 <div class="secondary">
+<button class="share" hidden id="flightCopy">Copy flight code</button>
 <button class="share" hidden id="send"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V2m-5 5 5-5 5 5M7 10H3v12h18V10h-4"/></svg>Challenge a mate</button>
 <a href="#make">Make a scorecard →</a>
 </div>
+<small id="pasteHint" hidden>In 27 LEFT, choose Flight club → Paste challenge → Fly the challenge.</small>
 <textarea id="manual" readonly hidden aria-label="Challenge to copy" rows="4"></textarea>
 <output id="status" aria-live="polite"></output>
 </div>
 <a id="watch" class="play" href="turn91.mp4">Watch 8s replay</a>
 </section>
-<div class="quick"><span>In the game, choose <strong>Kai Tak</strong> then <strong>02 The checkerboard</strong>.</span><a href="../spot/">Play Spot the Runway in your browser →</a></div>
+<div class="quick"><span>Without a code, choose <strong>Lost Legends → Kai Tak → 02 The checkerboard</strong>.</span><a href="../spot/">Play Spot the Runway in your browser →</a></div>
 <dialog id="player" aria-label="Assisted landing replay">
 <form method="dialog"><button class="close">Close ×</button></form>
 <video controls playsinline preload="none" id="film" poster="turn91.jpg" src="turn91.mp4" aria-label="A 747 turns over Kowloon and scores 91 out of 100 at Kai Tak, with music and effects."></video>
@@ -61,7 +63,7 @@
 <p><a href="../#mac">See the Mac controls</a> &nbsp; · &nbsp; <a href="../#ipad">View the iPad layout</a></p></div>
 </section>
 <section id="make" class="band"><div><div class="mark">27 LEFT &nbsp; / &nbsp; KAI TAK</div>
-<h2>Call your score</h2><p>Enter a prediction, a result or both. Save the card or send the challenge link. Your mate can scan the card to open your challenge.</p>
+<h2>Call your score</h2><p>Enter a prediction, a result or both. Save the card or send the challenge link. Your mate can scan the card to open your challenge. Scores are self-reported.</p>
 <label>Nickname (optional)<input id="name" autocomplete="off" maxlength="18" placeholder="Pilot"></label>
 <div class="row"><label>I reckon &nbsp; /100<input id="pred" placeholder="Prediction" type="number" min="0" max="100" inputmode="numeric"></label>
 <label>I got &nbsp; /100<input id="got" placeholder="Result" type="number" min="0" max="100" inputmode="numeric"></label></div>
@@ -75,6 +77,11 @@
 <script src="../spot/qr.js"></script>
 <script>
 const el=id=>document.getElementById(id),cv=el('ticket'),ctx=cv.getContext('2d');
+// Lost Legends job 12 in friend mode. Zero is valid on a card only.
+function kaiCode(n){
+ if(!Number.isInteger(n)||n<1||n>100)return '';
+ return '27L1-12-00000-'+String(n).padStart(3,'0')+'-'+String((12*43+n*7)%97).padStart(2,'0');
+}
 const navy='#091927', white='#fbf8ef', red='#ff8354';
 if(navigator.share){const btn=document.createElement('button');btn.textContent='Share with a mate';btn.id='share';btn.className='outline';el('copy').before(btn);btn.onclick=async()=>{try{await navigator.share({text:caption})}catch(e){if(e.name!=='AbortError') el('copy').click()}}}
 let caption='',gotResult=false;
@@ -102,8 +109,9 @@ function render(){
  box(62,848,955,132,red);line(punch,94,935,60,navy,895);
  line('Your go.',62,1113,99);
  line('27 LEFT    /    Free on iPhone and Mac',67,1207,37,navy,655);
- line('747   /   Kai Tak   /   The checkerboard',67,1270,30,'#405561',655);
  const score=gotResult?r:p;
+ const code=good?kaiCode(Number(score)):'';
+ line(code?'Flight club   /   '+code:'747   /   Kai Tak   /   The checkerboard',67,1270,30,'#405561',655);
  const url='https://wudwerd.github.io/27-left/kai-tak/?ct=27mates&beat='+score;
  if(good && typeof qrcode==='function'){
    const qr=qrcode(0,'M');
@@ -115,7 +123,8 @@ function render(){
    line('SCAN TO PLAY',893,1293,23,navy,244,'center');
  }
  const lead=gotResult?(valid(p)?'I said '+p+'. ':'')+'I got '+r+'/100.':'I reckon I can get '+p+'/100.';
- caption=lead+' Can you '+(score==='100'?'match':'beat')+' it? One go in the 747 at Kai Tak. Choose The checkerboard in 27 LEFT. Free on iPhone and Mac.\n'+url;
+ caption=lead+' Can you '+(score==='100'?'match':'beat')+' it? One go in the 747 at Kai Tak. Free on iPhone and Mac.\n'+
+ (code?'27 LEFT → Flight club → Paste challenge\n'+code:'Lost Legends → Kai Tak → 02 The checkerboard')+'\n'+url;
 }
 for(const k of ['name','pred','got'])el(k).addEventListener('input',render);
 el('save').onclick=()=>{const a=document.createElement('a');a.download='27-LEFT-'+(gotResult?'result':'prediction')+'.png';a.href=cv.toDataURL('image/png');a.click();el('msg').textContent='If the picture opens in a tab, hold it to save it.'};
