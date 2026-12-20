@@ -21,11 +21,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="spot.css?v=devices1">
-<script defer src="../campaign.js?v=devices1"></script>
+<link rel="stylesheet" href="spot.css?v=landing1">
+<script defer src="../campaign.js?v=landing1"></script>
 <script defer src="strip.js"></script>
 <script defer src="counts.js?v=1"></script>
-<script defer src="spot.js?v=stats1"></script>
+<script defer src="spot.js?v=landing1"></script>
 <script defer src="qr.js"></script>
 </head>
 <body>
@@ -77,27 +77,34 @@
  </div>
  <div class="verdict">
   <p class="eyebrow" id="label"></p>
-  <h2 id="score" tabindex="-1"></h2>
+  <h2 id="score" tabindex="-1" aria-labelledby="label score" aria-describedby="comment"></h2>
   <p id="comment"></p>
-  <button class="primary" id="challenge"><svg aria-hidden="true"><use href="#send"/></svg><span id="shareText">Challenge a mate</span><svg aria-hidden="true"><use href="#chev"/></svg></button>
+  <div class="next-go">
+   <button class="primary" id="challenge"><svg aria-hidden="true"><use href="#send"/></svg><span id="shareText">Challenge a mate</span></button>
+   <button class="plain" id="retry"><svg aria-hidden="true"><use href="#again"/></svg>Try again</button>
+  </div>
   <div class="row">
    <a id="whatsapp" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#chat"/></svg>WhatsApp</a>
    <button id="copy"><svg aria-hidden="true"><use href="#links"/></svg>Copy link</button>
    <button id="save"><svg aria-hidden="true"><use href="#down"/></svg>Save card</button>
   </div>
-  <button class="plain" id="retry"><svg aria-hidden="true"><use href="#again"/></svg>Try again</button>
  </div>
 </section>
 <div id="feedback" role="status" aria-live="polite" hidden></div>
 <div id="manual" hidden><label for="manualText">Select and copy your challenge</label><textarea id="manualText" readonly rows="4"></textarea></div>
-<div id="install" hidden>
- <div><h3>Now try landing it in 27 LEFT.</h3><p>Lost Legends › Kai Tak › The checkerboard</p></div>
- <nav class="platforms" aria-label="Get 27 LEFT">
-  <a href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-spot&amp;mt=8" id="app">iPhone</a>
-  <a href="../#ipad">iPad</a>
-  <a href="../#mac">Mac preview</a>
+<section id="install" aria-labelledby="landing-title" hidden>
+ <div class="landing-copy">
+  <h3 id="landing-title"><a href="../kai-tak/?ct=web-spot-result">Now land the 747 <svg aria-hidden="true"><use href="#chev"/></svg></a></h3>
+  <p>In 27 LEFT, choose <strong>Kai Tak</strong> › <strong>The checkerboard</strong>.</p>
+ </div>
+ <nav class="downloads" aria-label="Get 27 LEFT">
+  <a href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-spot-result&amp;mt=8" id="app" aria-describedby="requirements">Free on iPhone</a>
+  <a href="https://github.com/wudwerd/27-left/releases/download/mac-1.1-68/27-LEFT-Mac-1.1-68.zip" id="maczip" aria-label="Download the free Mac preview, version 1.1, 1.44 GB ZIP"><svg aria-hidden="true"><use href="#down"/></svg>Mac preview</a>
+  <span id="requirements">15 Pro or newer · iOS 26+</span>
+  <span>Free · 1.1 ZIP · 1.44 GB</span>
+  <a href="../?ct=web-spot-result#ipad" id="ipad">Check iPad compatibility</a>
  </nav>
-</div>
+</section>
 </main>
 <footer>
  <span>27 LEFT &nbsp; / &nbsp; Hong Kong</span>

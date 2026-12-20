@@ -1,6 +1,23 @@
 // A shared link carries only the target, never a name or the sender's campaign.
 (() => {
   const byId = id => document.getElementById(id);
+  // Put something playable first, without redirecting or hiding either edition.
+  const phone = byId('app'), mac = byId('maczip');
+  const spot = document.querySelector('.quick a[href*="spot/"]');
+  const ua = navigator.userAgent;
+  if (phone && mac && spot && /Android|Windows NT|CrOS|Linux/i.test(ua)) {
+    const play = spot.cloneNode(false);
+    play.className = 'btn';
+    play.textContent = 'Spot the runway in 25 seconds';
+    play.style.flexBasis = '100%';
+    phone.className = 'outline';
+    phone.before(play);
+    spot.textContent = 'Play free in your browser. No download needed.';
+  } else if (phone && mac && /Macintosh/i.test(ua) && !navigator.maxTouchPoints) {
+    mac.className = 'btn';
+    phone.className = 'outline';
+    phone.before(mac);
+  }
   const values = new URL(location.href).searchParams.getAll('beat');
   const fromMate = byId('target') && values.length === 1 && /^(0|[1-9][0-9]?|100)$/.test(values[0]);
   const score = fromMate ? Number(values[0]) : 91;

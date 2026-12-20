@@ -225,7 +225,8 @@
       !runwayFrames[frame][2] ? 'Too early. The runway wasn’t visible yet.' :
       'You tapped at ' + seconds(frame) + ' s. The green ring shows the runway.';
     setText('comment', verdict);
-    setText('shareText', goal !== null || theirMiss ? 'Send result back' : 'Challenge a mate');
+    setText('shareText', ok ? 'Share ' + seconds(frame) + ' s' :
+      goal !== null || theirMiss ? 'Send result back' : 'Challenge a mate');
     toggle('tapKey', !!point);
     toggle('switchFrame', !!point && frame !== LAST);
     showingEnd = false;
@@ -263,6 +264,9 @@
     });
     if (r>l) ring(ctx,(l+r)/2,(t+b)/2,Math.max(38,Math.hypot(r-l,b-t)/2+15),'#84ffd1');
     setText('runwayKey', r>l ? 'Runway' : 'Not visible yet');
+    $('reveal').setAttribute('aria-label', (showingEnd ? 'Final frame.' : 'Paused at ' + seconds(frame) + ' seconds.') +
+      (r>l ? ' Runway 13 marked in green.' : ' The runway is still hidden.') +
+      (!showingEnd && point ? ' Your tap is marked in orange.' : ''));
     if (!showingEnd && point) {
       ring(ctx,point.x,point.y,19,'#ff8752');
       ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(point.x,point.y,6,0,Math.PI*2);ctx.fill();
@@ -325,7 +329,7 @@
     try {
       await navigator.clipboard.writeText(url);
       count('copy',hasResult);
-      feedback('Challenge link copied.');
+      feedback(result?.ok ? 'Link copied with your time of ' + seconds(result.frame) + ' s.' : 'Challenge link copied.');
     } catch {
       const input = $(modal ? 'copyFallback' : 'manualText');
       toggle(modal ? 'copyFallback' : 'manual',true);
