@@ -104,7 +104,7 @@ dialog h3{margin-right:15px}dialog p,details{font-size:16px;line-height:1.4;colo
  .brief .platforms{font-size:14px;margin:0 0 -8px}
  footer{padding:2px 0;min-height:46px}footer>span{display:none}nav{width:100%;gap:8px}#result{grid-template-columns:1.38fr minmax(295px,1fr);gap:16px;margin:5px 0}
  .next-go{margin:8px 0}#retry{padding-inline:10px;font-size:14px}#score{font-size:52px;margin:5px 0}#comment{font-size:15px;min-height:0}.row{gap:5px}.row>*{font-size:12px}.row svg{width:14px;height:14px}
- .still{margin:7px 0 0}.legend{font-size:12px;gap:8px}#install{padding:10px 16px;margin:6px auto}#install p{font-size:14px;margin-top:0}
+ .still{margin:7px 0 0}.legend{font-size:12px;gap:8px}#install{padding:6px 16px;margin:2px auto 6px}#install p{font-size:14px;margin-top:0}
  #landing-title{font-size:32px}
  .downloads{width:48%;gap:4px 8px}.downloads a:not(#ipad){font-size:15px;padding-inline:4px}.downloads span{font-size:12px}
  #ipad{font-size:13px;margin:-5px 0 -9px}
