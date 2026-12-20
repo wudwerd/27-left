@@ -44,6 +44,13 @@
   const share = byId('send'), fallback = byId('manual'), status = byId('status');
   const copyFlight = byId('flightCopy');
   const code = copyFlight && typeof kaiCode === 'function' ? kaiCode(score) : '';
+  // An explicit tap, never a redirect. Keep copy available if an app browser blocks the scheme.
+  if (code && (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1))) {
+    const direct = document.createElement('a');
+    direct.href = 'left27://challenge/' + code;
+    direct.textContent = 'Installed? Open this flight ↗';
+    copyFlight.before(direct);
+  }
   if (code) {
     copyFlight.hidden = byId('pasteHint').hidden = false;
     copyFlight.addEventListener('click', async () => {

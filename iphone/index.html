@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#081421">
 <meta name="referrer" content="no-referrer">
-<script defer src="../campaign.js"></script>
+<script defer src="../campaign.js?v=td1"></script>
 <title>27 LEFT | A380, Concorde and 747 flight simulator for iPhone</title>
 <meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=web-iphone&amp;mt=8">
 <meta name="description" content="Can you score 95 landing a 747 at Heathrow in the rain? Fly Concorde, the A380 and the Super Hornet too. Free on iPhone, with no ads or in-app purchases.">
@@ -97,12 +97,17 @@ h1{font-size:clamp(25px,4.7vw,40px)}
 #market{scroll-margin-top:50px}
 @media(max-width:760px){#heathrow ol{grid-template-columns:minmax(0,1fr);gap:15px;margin:19px 0 8px}#heathrow li{padding-top:14px}.challenge-foot{display:flex;flex-direction:column;align-items:start}}
 
+.play-now{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 14px;background:#112b3a;color:#8af6ce;font-size:16px;padding:12px;line-height:1.45;text-align:center;text-decoration:none;font-weight:700}
+.play-now span{color:var(--paper)}
+.play-now:hover{text-decoration:underline}
+@media(max-width:600px){.hero{max-height:28svh}.play-now{font-size:15px;padding:7px}}
 </style>
 
 </head>
 <body>
 <header>
 <nav><img src="../icon.png" alt="" width="44" height="44"><b>27 LEFT</b><a href="../#support">Player support</a></nav>
+<a class="play-now" href="../touchdown/"><span>When do the wheels touch?</span> Play 4 seconds in your browser →</a>
 <img class="hero" src="heathrow-day.webp" width="1640" height="754" fetchpriority="high" alt="Heathrow’s runway straight ahead through the 747’s rain-covered windscreen in 27 LEFT">
 </header>
 <main>

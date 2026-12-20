@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081522">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
+<title>Flight club | 27 LEFT</title>
+<meta name="description" content="Take on a friend’s flight in 27 LEFT. Fly the same aircraft and try to beat their score.">
+<meta property="og:title" content="Can you beat my score in 27 LEFT?">
+<meta property="og:description" content="Open my flight, take the controls and see how close you get.">
+<meta property="og:image" content="https://wudwerd.github.io/27-left/fly/card1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="../spot/headline.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../spot/body.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fly.css">
+<script defer src="../campaign.js?v=td1"></script>
+<script defer src="fly.js"></script>
+</head>
+<body>
+<header><a class="brand" href="../"><img src="../icon.png" alt="" width="34" height="34">27 LEFT</a><span class="label">Flight club</span></header>
+<main>
+<section id="flight" hidden aria-labelledby="title">
+<div class="scene">
+<img id="shot" alt="">
+<span class="label" id="plane"></span>
+<div class="route"><p id="airport"></p><h1 id="title"></h1></div>
+</div>
+<div class="entry">
+<p class="label" id="goal">Score to beat</p>
+<div class="score"><strong id="points"></strong><span>/ 100</span></div>
+<p id="tip"></p>
+<p id="dated" hidden></p>
+<p class="note" id="older" hidden>On version 1.3? <a id="practice">Open the same flight without the date</a>.</p>
+<div class="actions">
+<a id="open" hidden>Open in 27 LEFT <span>If already installed</span></a>
+<button id="copy" type="button">Copy flight code</button>
+</div>
+<input id="code" aria-label="Flight code" readonly autocomplete="off" spellcheck="false">
+<output id="notice" role="status"></output>
+<p class="note">On Mac, or if the app doesn’t open, copy the code. In 27 LEFT, choose <strong>Flight club → Paste challenge → Fly the challenge</strong>.</p>
+</div>
+</section>
+<section id="invalid">
+<h2>Open a flight invitation</h2>
+<p>Ask a mate to send the full challenge link, including the code starting with 27L1 after the #.</p>
+<noscript>Turn on JavaScript to check your invitation, or paste the code directly into Flight club in 27 LEFT.</noscript>
+</section>
+<a class="browser" href="../touchdown/?ct=mate-flight">
+<img width="1280" height="720" src="../touchdown/hero.jpg" alt="">
+<span><b>Call the touchdown</b>4 seconds · Free in your browser</span><span aria-hidden="true">→</span>
+</a>
+<section id="get">
+<h2>Get 27 LEFT</h2>
+<div class="stores">
+<div><a id="iphone" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=mate-flight&amp;mt=8">Free on iPhone ↗</a><small>iPhone 15 Pro, 15 Pro Max or newer · iOS 26+</small></div>
+<div><a id="mac" href="https://github.com/wudwerd/27-left/releases/download/mac-1.4-96/27-LEFT-Mac-1.4-96.zip">Free Mac preview ↓</a><small>1.4 (96) · 1.33 GB ZIP</small></div>
+</div>
+</section>
+</main>
+<footer><a href="../#ipad">iPad compatibility</a><a href="../#support">Help</a><a href="../privacy.html">Privacy</a><a href="../notices.zip">Credits</a></footer>
+</body>
+</html>

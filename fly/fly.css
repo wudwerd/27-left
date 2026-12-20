@@ -1,0 +1,77 @@
+@font-face{font-family:Flight;src:url(../spot/headline.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Barlow;src:url(../spot/body.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:dark;--sky:#081522;--paper:#fffdf6;--ice:#bfd0dc;--mint:#8af6ce;--orange:#ff9765;--line:#354655;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0 auto;width:min(94%,1070px);background:var(--sky);color:var(--paper);font:600 18px/1.35 Barlow,system-ui,sans-serif;padding:env(safe-area-inset-top) max(env(safe-area-inset-left),env(safe-area-inset-right)) env(safe-area-inset-bottom)}
+h1,h2,p{margin:0}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button{background:none}
+a:hover,button:hover{color:var(--mint)}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+header,footer,.brand,.actions,.browser,.score,#get{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;min-height:78px;padding:0 4px}
+.brand{font:italic 900 23px/1 Arial,sans-serif;letter-spacing:-1px}
+.brand img{border-radius:9px}
+.label,#airport{font:700 13px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--orange)}
+header .label:before{content:"";display:inline-block;margin-right:9px;width:17px;height:10px;transform:skew(-25deg);background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 7px)}
+#flight,#invalid{display:grid;grid-template-columns:1.2fr minmax(380px,1fr);background:#132739;border-radius:17px;overflow:hidden}
+.scene{position:relative;min-height:240px;isolation:isolate;display:flex;align-items:flex-end;padding:clamp(20px,3vw,38px)}
+#shot,.scene:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:61% 48%;z-index:-2}
+.scene:after{content:"";z-index:-1;background:linear-gradient(0deg,#041322 0%,#041322d9 15%,transparent 57%)}
+#plane{background:#081522e8;border-radius:6px;padding:8px 11px;position:absolute;top:20px;left:20px;color:white}
+#airport{color:var(--mint);font-size:16px}
+h1,h2,.browser b,.score{font:800 clamp(42px,5vw,68px)/.96 Flight,Impact,sans-serif;letter-spacing:-.015em;text-transform:uppercase}
+h1{margin-top:9px;text-shadow:0 1px 7px #03101f}
+.entry{padding:clamp(22px,3vw,42px);min-width:0}
+.score{font-size:36px;align-items:baseline;color:var(--ice);margin:4px 0 11px}
+.score strong{font-size:clamp(88px,9vw,114px);color:var(--paper)}
+#tip{color:#e6eef4}
+#practice{text-decoration:underline;color:var(--mint);text-underline-offset:3px}
+#dated{color:var(--orange);font-size:15px;margin-top:8px}
+.actions{margin:20px 0 8px;gap:8px;flex-wrap:wrap}
+.actions>*,.stores a{padding:14px 10px;border:1px solid #7190a6;border-radius:8px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.2;font-size:17px;flex:auto}
+.actions .primary{background:var(--mint);color:var(--sky);border-color:transparent}
+.actions .primary:hover{background:#b9ffe7}
+#open{flex-direction:column;gap:2px;padding-block:8px}
+#open span{font-size:12px}
+.browser.featured{margin-top:0;border:1px solid var(--mint)}
+#code{background:#0b1d2d;border:none;display:block;color:#f9fcff;user-select:all;-webkit-user-select:all;width:100%;text-align:center;font:600 16px/1.4 var(--mono);letter-spacing:.07em;padding:11px 2px;border-radius:6px}
+.note,output,small,footer{color:var(--ice);font:500 14px/1.45 system-ui,sans-serif}
+.note{margin-top:10px}
+.note strong{color:var(--paper)}
+output{display:block;color:var(--mint);margin:9px 0}
+output:empty{display:none}
+.browser{background:#162d42;margin:16px auto;overflow:hidden;border-radius:12px;color:var(--ice);font-size:16px;gap:18px}
+.browser b{display:block;font-size:28px;color:var(--paper)}
+.browser:hover b,.browser span:last-child{color:var(--mint)}
+.browser span:last-child{margin-left:auto;padding-right:20px;font-size:28px}
+.browser img{width:150px;height:82px;object-fit:cover;object-position:44% 55%}
+h2{font-size:38px}
+#get{justify-content:space-between;padding:15px 6px 24px}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stores a{font-size:17px}
+small{display:block;margin-top:7px;font-size:13px;text-align:center}
+#invalid{display:block;padding:clamp(26px,5vw,60px)}
+#invalid p{margin-top:12px;color:var(--ice);max-width:46ch}
+footer{gap:18px;border-top:1px solid var(--line);padding:6px 0 14px;flex-wrap:wrap}
+footer a{display:flex;align-items:center;min-height:44px}
+footer a:first-child{margin-right:auto}
+@media(max-width:760px){
+ body{width:min(94%,520px)}header{min-height:56px}.brand{font-size:20px;gap:7px}.brand img{width:29px;height:29px}
+ #flight{display:block;border-radius:13px}.scene{min-height:clamp(168px,51vw,254px);padding:17px}#plane{top:12px;left:12px;padding:6px 8px}
+ #airport{font-size:13px}.label{font-size:11px}h1{font-size:clamp(32px,9vw,49px);margin-top:5px}
+ .entry{padding:17px}.score{font-size:29px;gap:8px;margin:0 0 8px}.score strong{font-size:72px}
+ .actions{margin-top:13px}.actions>*,.stores a{font-size:16px;padding:12px 9px}
+ .browser{margin:12px 0;gap:11px;font-size:14px}.browser img{width:21vw;height:72px}.browser b{font-size:23px}.browser span:last-child{padding-right:12px}
+ #get{display:block;padding:12px 2px 20px}h2{font-size:30px;margin-bottom:12px}
+ .stores{gap:8px}small,footer{font-size:12px}footer{gap:12px}
+}
+@media(max-width:370px){
+ .entry{padding:14px}.actions>*{padding:10px 5px;font-size:15px}.browser{font-size:13px;gap:7px}.browser b{font-size:20px}.browser span:last-child{padding-right:8px}.note{font-size:13px}footer{gap:8px}
+}
+@media(orientation:landscape) and (min-width:650px) and (max-height:510px){
+ body{width:97%}header{min-height:45px}#flight{display:grid;grid-template-columns:1fr minmax(325px,1.15fr)}.entry{padding:14px}.score strong{font-size:56px}.score{font-size:24px;margin:2px 0 4px}.actions{margin:8px 0;gap:6px}.actions>*{font-size:15px;padding:9px 7px;min-height:44px}#tip{font-size:16px}.note{font-size:13px}h1{font-size:38px}
+}
+#tip{text-wrap:pretty}
+@media(min-width:761px) and (max-width:905px) and (min-height:511px){.scene{padding:18px}h1{font-size:35px}#shot{object-position:66% 50%}}
