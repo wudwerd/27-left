@@ -43,7 +43,8 @@
     $('heading').innerHTML = motion;
     $('instruction').textContent = instruction;
     $('kicker').textContent = 'Heathrow  /  4 seconds';
-    $('review').hidden = $('results').hidden = $('retry').hidden = $('fallback').hidden = true;
+    $('review').hidden = $('results').hidden = $('sharing').hidden = $('retry').hidden = $('fallback').hidden = true;
+    $('sharing').open = false;
     $('rival').hidden = !rival;
     if (rival) $('rival').textContent = (invited ? 'Your mate' : 'Last player') + '  ·  ' + call(rival.delta) + (rival.first ? ' on the first go' : ' on a retry');
     $('hint').textContent = 'Free in your browser  ·  No sign-up';
@@ -149,12 +150,12 @@
     if (best==null || Math.abs(result)<Math.abs(best)) best = result;
     const diff = rival && Math.abs(rival.delta)-Math.abs(result);
     $('kicker').textContent = (round===1 ? 'First go' : 'Go '+round)+'  /  '+(rival ? (diff===0 ? 'Draw' : diff>0 ? 'You won' : 'You lost') : Math.abs(result)<=3 ? 'On target' : 'Heathrow');
-    $('heading').innerHTML = (result ? frames(result) : 'Dead')+'<br><em>'+(result ? (result<0 ? 'early' : 'late') : 'on')+'</em>';
+    $('heading').innerHTML = (result ? frames(result) : 'Dead')+' <br><em>'+(result ? (result<0 ? 'early' : 'late') : 'on')+'</em>';
     $('instruction').textContent = rival ? (diff===0 ? 'Level. Time for a rematch?' : (diff>0 ? 'You were closer by ' : 'They were closer by ')+frames(diff)+'.') :
       (result===0 ? 'You caught the first puff of tyre smoke. Can a mate match it?' : 'That’s '+Math.round(Math.abs(result)*1000/fps)+' ms from touchdown. Can a mate get closer?');
     $('hint').textContent = 'Best this round  ·  '+call(best);
     $('pass').textContent = navigator.maxTouchPoints ? 'Pass to a mate →' : 'Let a mate try here →';
-    $('review').hidden = $('results').hidden = $('retry').hidden = false;
+    $('review').hidden = $('results').hidden = $('sharing').hidden = $('retry').hidden = false;
     $('pin').style.left = (50+48*result/Math.max(12,Math.abs(result)))+'%';
     button('Challenge a mate','↗');
     review(false);
@@ -177,6 +178,11 @@
       e.preventDefault();
       tap(e);
     });
+    // A scoring touch changes the layout before release. Stop its synthetic
+    // click landing on a newly exposed action under the player's finger.
+    el.addEventListener('touchend',e=>{
+      if (blockClick && e.cancelable) e.preventDefault();
+    },{passive:false});
     el.addEventListener('click',e=>{
       if (e.detail && blockClick) { blockClick = false; return; }
       if (phase==='live') tap(e);
@@ -229,8 +235,19 @@
   $('copy').onclick = copy;
   $('whatsapp').onclick = ()=>track('whatsapp',true);
   $('downloadCard').onclick = ()=>track('card');
-  for(const id of ['mac','iphone']) $(id).onclick = ()=>track(id);
-  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints>1)) $('fly').hidden=false;
+  // campaign.js has already applied the incoming tag to the original store link.
+  // Use the same destinations and anonymous tap events on the score itself.
+  for(const [id,shortcut] of [['mac','resultMac'],['iphone','resultStore']]) {
+    $(shortcut).href = $(id).href;
+    $(shortcut).onclick = $(id).onclick = ()=>track(id);
+  }
+  $('openFlight').href = $('fly').href;
+  const mac = /Macintosh/.test(navigator.userAgent);
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (mac && navigator.maxTouchPoints>1)) {
+    $('fly').hidden = $('installed').hidden = false;
+  } else if (mac) {
+    $('resultMac').hidden = false;
+  }
   $('flight').onclick = async ()=>{
     const guide='In 27 LEFT, choose Flight club → Paste challenge → Fly the challenge. The gold target is 90/100.';
     const code=$('manual');

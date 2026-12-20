@@ -20,10 +20,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../spot/headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="touch.css">
-<script src="../campaign.js?v=td1" defer></script>
+<link rel="stylesheet" href="touch.css?v=3">
+<script src="../campaign.js?v=xmas26" defer></script>
 <script src="stats.js?v=2" defer></script>
-<script src="touch.js?v=2" defer></script>
+<script src="touch.js?v=3" defer></script>
 <script src="../spot/qr.js" defer></script>
 </head>
 <body>
@@ -52,25 +52,32 @@
 <button id="primary" class="btn"><span id="label">Play now</span><span aria-hidden="true" id="symbol">▶</span></button>
 <button class="outline" id="retry" hidden>Try again</button>
 </div>
+<div id="results" hidden>
+<a class="takeoff" id="resultStore" aria-describedby="compatibility"><span>Fly this 747 free</span><span>iPhone &amp; iPad ↗</span></a>
+<a class="takeoff" id="resultMac" hidden><span>Free Mac preview</span><span>1.33 GB ZIP ↓</span></a>
+<small id="installed" hidden>After installing, return here to <a id="openFlight">Open flight ↗</a></small>
+</div>
 <p id="hint">Free in your browser &nbsp; · &nbsp; No sign-up</p>
 <output id="note" role="status"></output>
-<div id="results" hidden>
+<details id="sharing" hidden>
+<summary>More ways to share</summary>
 <div class="tools"><button id="copy">Copy link</button><a id="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a><button id="save">Save card</button></div>
 <button class="pass" id="pass">Pass this phone to a mate →</button>
-</div>
+</details>
 <textarea id="fallback" readonly aria-label="Copy your result and challenge link" hidden rows="4"></textarea>
 <noscript>Turn on JavaScript to play.</noscript>
 </div>
 </section>
 <section id="download" aria-label="Download the full game">
-<div><span class="small">27 LEFT &nbsp; / &nbsp; Flight simulator</span><h2>Now land it yourself</h2><p>Fly the 747 into Heathrow. Aim for gold on <strong>After the rain</strong>.</p>
+<div><span class="small">27 LEFT &nbsp; / &nbsp; Flight simulator</span><h2>Now land it yourself</h2><p>Fly the 747 into Heathrow on <strong>After the rain</strong>. Score <strong>90/100</strong> for gold.</p>
+<p class="guide">Once you’ve installed 27 LEFT, copy the flight code here. In the game, choose <strong>Flight club → Paste challenge → Fly the challenge</strong>.</p>
 <div class="handoff"><a id="fly" hidden href="left27://challenge/27L1-03-00000-090-80">Installed? Open the flight ↗</a><button id="flight">Copy flight code</button><a href="../#daily">Today’s flight →</a></div>
 <p id="flyNote" role="status"></p><textarea id="manual" aria-label="Flight code" readonly rows="1" hidden>27L1-03-00000-090-80</textarea></div>
-<nav><a id="iphone" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-touchdown&amp;mt=8">Free on iPhone ↗</a><a id="mac" href="https://github.com/wudwerd/27-left/releases/download/mac-1.4-96/27-LEFT-Mac-1.4-96.zip">Free Mac preview ↓</a>
-<small>iPhone 15 Pro, 15 Pro Max or newer · iOS 26+<br>Mac ZIP · 1.33 GB · <a href="../#ipad">iPad compatibility</a></small></nav>
+<nav><a id="iphone" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-touchdown&amp;mt=8">Free on iPhone &amp; iPad ↗</a><a id="mac" href="https://github.com/wudwerd/27-left/releases/download/mac-1.4-96/27-LEFT-Mac-1.4-96.zip">Free Mac preview ↓</a>
+<small id="compatibility">Compatible iPhones and iPads with iOS or iPadOS 26 or later.<br><a href="../#ipad">Check compatibility</a> &nbsp; · &nbsp; Mac ZIP, 1.33 GB</small></nav>
 </section>
 </main>
-<footer><a href="../spot/">Play Spot the Runway →</a><button id="counts" hidden aria-label="Anonymous counts" aria-pressed="false">Stats off</button><a href="../privacy.html#touchdown">Privacy</a><button id="credits">Credits</button></footer>
+<footer><a href="../spot/">Play Spot the Runway →</a><a href="../christmas/">Six Christmas landings →</a><button id="counts" hidden aria-label="Anonymous counts" aria-pressed="false">Stats off</button><a href="../privacy.html#touchdown">Privacy</a><button id="credits">Credits</button></footer>
 <dialog id="help"><form method="dialog"><button aria-label="Close">×</button></form>
 <h2>One tap at Heathrow</h2>
 <p>Start the replay. Watch the main wheels and tap the film or the button at touchdown. On a keyboard, use Space. A tap ends the attempt. You can always try again.</p>
