@@ -15,13 +15,15 @@
   let invited = !!rival, opened = false;
   window.addEventListener('hashchange',()=>location.reload());
   let phase, round = 0, best, result, target, sentence, showedMarker;
-  let history = [], handle, timer, blockClick = 0;
+  let history = [], handle, timer, blockClick = false;
   const frames = n => Math.abs(n) + (Math.abs(n) === 1 ? ' frame' : ' frames');
   const call = n => n === 0 ? 'Dead on' : frames(n) + (n < 0 ? ' early' : ' late');
+  const loading = () => phase === 'loading' || phase === 'buffering';
+  const inFlight = () => phase === 'live' || loading();
   const setPhase = value => {
     phase = value;
     $('challenge').dataset.phase = value;
-    document.body.classList.toggle('playing',value === 'live' || value === 'loading');
+    document.body.classList.toggle('playing',inFlight());
   };
   function button(label, symbol, action=label) {
     $('label').textContent = label;
@@ -55,7 +57,7 @@
     film.pause();
   }
   function cancel(reason) {
-    if (phase !== 'live' && phase !== 'loading') return;
+    if (!inFlight()) return;
     stop();
     ready(reason);
   }
@@ -69,37 +71,45 @@
   function watchFrame(_,info) {
     history.push([info.expectedDisplayTime, Math.round(info.mediaTime*fps)]);
     if (history.length > 10) history.shift();
-    if (phase === 'live' || phase === 'loading') handle = film.requestVideoFrameCallback(watchFrame);
+    if (inFlight()) handle = film.requestVideoFrameCallback(watchFrame);
+  }
+  function waitForFilm(state) {
+    setPhase(state);
+    button('Loading…','','Loading the landing');
+    $('counter').textContent = 'LOADING';
+    timer = setTimeout(()=>cancel('The film is taking a while. Check your connection and try again.'),15000);
   }
   function play() {
     if (phase !== 'ready') ready();
-    setPhase('loading');
     note();
-    button('Loading…','','Loading the landing');
+    waitForFilm('loading');
     history = [];
     if (film.error) film.load();
     film.muted = true;
-    film.currentTime = 0;
+    if (film.currentTime !== 0) film.currentTime = 0;
     display(film);
     if (film.requestVideoFrameCallback) handle = film.requestVideoFrameCallback(watchFrame);
-    timer = setTimeout(()=>cancel('The film is taking a while. Check your connection and try again.'),15000);
     film.play().catch(e => { if (e.name !== 'AbortError') cancel('Tap Play to try loading the landing again.'); });
   }
   film.addEventListener('playing',()=>{
-    if (phase !== 'loading') return;
+    if (!loading()) return;
+    const resumed = phase === 'buffering';
     clearTimeout(timer);
     setPhase('live');
-    track(round ? 'retry' : 'start',invited);
+    if (!resumed) track(round ? 'retry' : 'start',invited);
     button('Tap at touchdown','●');
     $('counter').textContent = 'PLAYING';
     $('hint').textContent = 'Tap anywhere on the film or press Space.';
   });
   film.addEventListener('waiting',()=>{
-    if (phase === 'live') cancel('The film buffered. Have another go.');
+    // Leave playback running so the browser can resume the same attempt.
+    if (phase !== 'live' || film.ended || film.readyState >= film.HAVE_FUTURE_DATA) return;
+    history = [];
+    waitForFilm('buffering');
   });
   film.addEventListener('error',()=>cancel('Couldn’t load the flight. Try again.'));
   film.addEventListener('ended',()=>{
-    if (phase !== 'live') return;
+    if (phase !== 'live' && phase !== 'buffering') return;
     stop();
     track('timeout',invited);
     round++;
@@ -155,19 +165,20 @@
   }
   function tap(e) {
     if (phase !== 'live') return;
-    blockClick = performance.now()+650;
+    blockClick = true;
     finish(e);
   }
   for (const el of [screen,main]) {
     el.addEventListener('pointerdown',e=>{
       if (!e.isPrimary || e.button!==0) return;
-      // Suppress the synthetic click for the scoring tap only, never the next gesture.
-      if (phase!=='live') { blockClick = 0; return; }
+      // Releasing a tap that began on a frozen frame must not score after resume.
+      blockClick = loading();
+      if (phase!=='live') return;
       e.preventDefault();
       tap(e);
     });
     el.addEventListener('click',e=>{
-      if (e.detail && performance.now()<blockClick) return;
+      if (e.detail && blockClick) { blockClick = false; return; }
       if (phase==='live') tap(e);
       else if (phase==='ready') play();
       else if (phase==='result') el===main ? share() : review(!showedMarker);
@@ -180,7 +191,7 @@
     e.preventDefault();
     if (e.repeat) return;
     if (phase==='live') tap(e);
-    else if (phase!=='loading') play();
+    else if (!loading()) play();
   });
   $('retry').onclick = play;
   $('swap').onclick = ()=>review(!showedMarker);
