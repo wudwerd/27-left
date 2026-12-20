@@ -4,16 +4,19 @@
 
 I started it so I could fly Concorde with my son, and got a bit carried away.
 
+[Free Mac preview (Intel and Apple silicon)](https://github.com/wudwerd/27-left/releases/tag/mac-1.1-68) · [Mac controls](https://wudwerd.github.io/27-left/#mac) · [iPad compatibility](https://wudwerd.github.io/27-left/#ipad)
+
 ![Concorde over the Thames at sunset in 27 LEFT](iphone/sunset.jpg)
 
-- [Download 27 LEFT free on the App Store](https://apps.apple.com/app/27-left/id6847284000)
+- [Download 27 LEFT free on the App Store](https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&ct=gh-home&mt=8)
+- [Can you beat 91 at Kai Tak?](https://wudwerd.github.io/27-left/kai-tak/)
 - [Spot the runway at Kai Tak](https://wudwerd.github.io/27-left/spot/)
 - [Three landings. Can you get 280?](https://wudwerd.github.io/27-left/280/)
 - [Beat 93 in Dubai](https://wudwerd.github.io/27-left/dubai/)
 - [Fly Concorde from Heathrow](https://wudwerd.github.io/27-left/concorde/)
 - [27 LEFT for iPhone](https://wudwerd.github.io/27-left/iphone/)
 - [Is there a Concorde flight simulator?](https://wudwerd.github.io/27-left/concorde-flight-simulator/)
-- [Player support](https://wudwerd.github.io/27-left/)
+- [Player support](https://wudwerd.github.io/27-left/#support)
 
 It has no ads and no in-app purchases. You'll need an iPhone 15 Pro, 15 Pro Max or a newer iPhone with an A17 Pro chip or later, running iOS 26 or later.
 
