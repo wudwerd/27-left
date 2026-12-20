@@ -18,13 +18,18 @@
     phone.className = 'outline';
     phone.before(mac);
   }
-  const values = new URL(location.href).searchParams.getAll('beat');
+  const query = new URL(location.href).searchParams;
+  const values = query.getAll('beat');
+  // The second leg of the 280 challenge has a different benchmark from the solo film.
+  const secondLeg = !values.length && query.get('leg') === '280';
   const fromMate = byId('target') && values.length === 1 && /^(0|[1-9][0-9]?|100)$/.test(values[0]);
-  const score = fromMate ? Number(values[0]) : 91;
+  const score = fromMate ? Number(values[0]) : secondLeg ? 92 : 91;
   const ask = score === 100 ? 'Match 100' : 'Beat ' + score;
-  if (fromMate) {
+  if (fromMate || secondLeg) {
     byId('target').textContent = ask;
-    byId('brief').textContent = 'Your mate set the target by hand. Take one go at the right turn over Kowloon. Send back your score out of 100.';
+    byId('brief').textContent = secondLeg
+      ? 'Second landing of three. Aim for 92 at Kai Tak, then enter your score on the 280 card.'
+      : 'Your mate set the target by hand. Take one go at the right turn over Kowloon. Send back your score out of 100.';
     document.title = ask + ' at Kai Tak | 27 LEFT';
   }
   const player = byId('player'), film = byId('film');
@@ -68,7 +73,7 @@
   }
   share.hidden = false;
   share.addEventListener('click', async () => {
-    const url = 'https://wudwerd.github.io/27-left/kai-tak/?ct=27mates' + (fromMate ? '&beat='+score : '');
+    const url = 'https://wudwerd.github.io/27-left/kai-tak/?ct=27mates' + (fromMate || secondLeg ? '&beat='+score : '');
     const text = 'One go. A 747 into Kai Tak. Can you ' + ask.toLowerCase() + ' out of 100?' +
       (code ? '\n27 LEFT → Flight club → Paste challenge\n' + code : '');
     status.textContent = '';

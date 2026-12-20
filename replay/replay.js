@@ -45,10 +45,16 @@ function display({track,score,job,expires}) {
   $('notice').hidden=true;
   $('replay').hidden=false;
   const tip=$('help'), url=location.href;
-  const share={title:'27 LEFT | '+port, text:'Can you beat '+score+'/100 at '+port+' in 27 LEFT?',url};
+  const share={title:'27 LEFT | '+port, text:'Can you '+(score===100?'match':'beat')+' '+score+'/100 at '+port+' in 27 LEFT?',url};
   async function copy(item,success,fallback) {
     try {await navigator.clipboard.writeText(item); tip.textContent=success;}
-    catch {tip.textContent=fallback; const range=document.createRange();range.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(range);}
+    catch {
+      tip.textContent=fallback;
+      // Only select a code for Copy race code. Sharing needs the full URL.
+      const selection=getSelection();
+      selection.removeAllRanges();
+      if (item===code) selection.selectAllChildren($('code'));
+    }
   }
   $('copy').onclick=()=>copy(code,'Race code copied. Open 27 LEFT, select Flight club and tap Paste challenge.','Select and copy the code below. In Flight club, tap Paste challenge.');
   $('share').onclick=async()=>{

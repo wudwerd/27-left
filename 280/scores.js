@@ -17,7 +17,15 @@
     byId('target').textContent = 'Your mate’s three scores'
     byId('headline').firstChild.nodeValue = 'Can you ' + call + ' '
     byId('headline').lastElementChild.textContent = target + '?'
-    document.querySelectorAll('article .tag span').forEach((item,i) => item.textContent = goals[i])
+    // Keep each guide and Kai Tak flight code in step with the shared scorecard.
+    document.querySelectorAll('#legs article').forEach((leg, i) => {
+      leg.querySelector('.tag span').textContent = goals[i]
+      const guide = leg.querySelector('.task a')
+      const link = new URL(guide.href)
+      link.searchParams.delete('leg')
+      link.searchParams.set('beat', goals[i])
+      guide.href = link.href
+    })
   }
   function update() {
     byId('backup').hidden = true
