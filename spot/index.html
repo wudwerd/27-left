@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="spot.css?v=xmas26">
+<link rel="stylesheet" href="spot.css?v=area1">
 <style>
 .next-game{color:var(--mint);min-height:44px;display:flex;align-items:center}
 .next-game:hover{text-decoration:underline;text-underline-offset:3px}
@@ -30,7 +30,7 @@ main:has(#install:not([hidden]))+footer .next-game{display:none}
 <script defer src="../campaign.js?v=xmas26"></script>
 <script defer src="strip.js"></script>
 <script defer src="counts.js?v=2"></script>
-<script defer src="spot.js?v=landing2"></script>
+<script defer src="spot.js?v=area1"></script>
 <script defer src="qr.js"></script>
 </head>
 <body>
@@ -75,10 +75,10 @@ main:has(#install:not([hidden]))+footer .next-game{display:none}
  <div class="review">
   <div class="eyebrow"><span class="stripes"></span><span id="runType">Kai Tak · First go</span></div>
   <div class="still">
-   <canvas id="reveal" width="1564" height="720" role="img" aria-label="Your paused frame with the runway marked"></canvas>
+   <canvas id="reveal" width="1564" height="720" role="img" aria-label="Your paused frame with the hit area marked"></canvas>
    <div id="answerWait" hidden>Finding the runway…</div>
   </div>
-  <div class="legend"><span id="tapKey"><i></i>Your tap</span><span><i></i><b id="runwayKey">Runway</b></span><button id="switchFrame" class="plain">See final frame</button></div>
+  <div class="legend"><span id="tapKey"><i></i>Your tap</span><span><i id="hitKey"></i><b id="runwayKey">Hit area</b></span><button id="switchFrame" class="plain">See final frame</button></div>
  </div>
  <div class="verdict">
   <p class="eyebrow" id="label"></p>
@@ -130,7 +130,7 @@ main:has(#install:not([hidden]))+footer .next-game{display:none}
 <dialog id="about">
  <button class="close" aria-label="Close">×</button><h3>One tap over Kowloon</h3>
  <p>Turn your phone sideways for a bigger view. Tap the runway as soon as you spot it. A miss ends the run. Tap “Try again” to restart the clock. On a keyboard, move the crosshair with the arrows and press space.</p>
- <p>Your time starts with the film. The game checks your tap against the visible runway in that frame, with a little room for your fingertip. Lower times win. The first go and retries are marked separately.</p>
+ <p>Your time starts with the film. The white dot inside the orange ring marks where you tapped. It counts if the centre of the dot lands in the green area, which includes a little room around the visible runway for your fingertip. Lower times win. The first go and retries are marked separately.</p>
  <p>We count plays and sharing actions to improve the challenge. Turn off Stats below the game to opt out. <a href="../privacy.html#spot">How it works</a></p>
  <p>Your score stays in this tab. If you share, the link carries your time or a miss and whether you retried. No name or account needed. It’s a friendly challenge, with no verified leaderboard.</p>
  <p><a href="../kai-tak/">Try the 747 landing challenge →</a></p>
@@ -150,6 +150,7 @@ main:has(#install:not([hidden]))+footer .next-game{display:none}
 <dialog id="cardDialog">
  <button class="close" aria-label="Close">×</button>
  <h3>Your scorecard</h3>
+ <label class="card-option"><input type="checkbox" id="showAnswer"> Include the marked frame in the picture</label>
  <img alt="Your Kai Tak challenge card with a scannable challenge link" id="picture">
  <a id="download" download="27-LEFT-Kai-Tak.png">Download PNG</a>
  <p>On iPhone, press and hold the image to save it to Photos.</p>

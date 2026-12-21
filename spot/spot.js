@@ -56,6 +56,8 @@
       callback(left + s.charCodeAt(i + 1), top + s.charCodeAt(i), s.charCodeAt(i + 2));
     }
   }
+  // In source pixels, about eight CSS pixels on a phone held sideways.
+  const allowance = 16;
   function hit(frame, point) {
     if (!point) return false;
     let nearest = Infinity;
@@ -64,8 +66,7 @@
       const dy = point.y - limit(point.y, y, y + 1);
       nearest = Math.min(nearest, dx * dx + dy * dy);
     });
-    // Same allowance for every player, about eight CSS pixels on a phone held sideways.
-    return nearest <= 16 * 16;
+    return nearest <= allowance * allowance;
   }
   function area() {
     const bounds = film.getBoundingClientRect();
@@ -226,13 +227,13 @@
       verdict += ' Their time was ' + seconds(goal) + ' s.';
     } else if (theirMiss) verdict = ok ? 'You got it. Your mate missed. Send them the result.' : 'You both missed it. Fancy another go?';
     else verdict = ok ? 'You found runway 13. Reckon your mates can beat that?' :
-      !point ? 'No tap in 25 seconds. Look for the marked strip.' :
+      !point ? 'No tap in 25 seconds. The green area shows where a tap would count.' :
       !runwayFrames[frame][2] ? 'Too early. The runway wasn’t visible yet.' :
-      'You tapped at ' + seconds(frame) + ' s. The green ring shows the runway.';
+      'You tapped at ' + seconds(frame) + ' s. The centre of your tap fell outside the green area.';
     setText('comment', verdict);
     setText('shareText', ok ? 'Share ' + seconds(frame) + ' s' :
       goal !== null || theirMiss ? 'Send result back' : 'Challenge a mate');
-    toggle('tapKey', !!point);
+    $('showAnswer').checked = false;
     toggle('switchFrame', !!point && frame !== LAST);
     showingEnd = false;
     drawReveal();
@@ -240,10 +241,32 @@
     $('score').focus({preventScroll:true});
     window.scrollTo(0,0);
   }
-  function ring(ctx,x,y,r,colour) {
-    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
-    ctx.lineWidth = 10;ctx.strokeStyle = '#051420cc';ctx.stroke();
-    ctx.lineWidth = 6;ctx.strokeStyle = colour;ctx.stroke();
+  // Each span is a one-pixel-high rectangle. A round join extends its
+  // corners by the same Euclidean distance as hit(). Stroke the union in
+  // one pass so overlapping spans don't darken or obscure the runway.
+  function paintFrame(ctx, end) {
+    const frame = end ? LAST : result.frame;
+    const point = !end && result.point;
+    ctx.drawImage(end ? lastStill : still, 0, 0, W, H);
+    ctx.save();
+    ctx.beginPath();
+    spans(frame, (x,y,w) => ctx.rect(x,y,w,1));
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 2 * allowance;
+    ctx.strokeStyle = 'rgba(69,255,178,.62)';
+    ctx.stroke();
+    ctx.fillStyle = '#baffea';
+    ctx.fill();
+    if (point) {
+      // The centre dot is the scored coordinate, not the edge of the ring.
+      ctx.beginPath();ctx.arc(point.x,point.y,21,0,Math.PI*2);
+      ctx.lineWidth = 10;ctx.strokeStyle = '#051420cc';ctx.stroke();
+      ctx.lineWidth = 6;ctx.strokeStyle = '#ff8752';ctx.stroke();
+      ctx.beginPath();ctx.arc(point.x,point.y,5,0,Math.PI*2);
+      ctx.lineWidth = 3;ctx.strokeStyle = '#051420';ctx.stroke();
+      ctx.fillStyle = '#fff';ctx.fill();
+    }
+    ctx.restore();
   }
   function drawReveal() {
     if (!result) return;
@@ -260,22 +283,13 @@
       return;
     }
     toggle('answerWait', false);
-    ctx.drawImage(showingEnd ? lastStill : still, 0, 0, W, H);
-    let l=W, t=H, r=0, b=0;
-    ctx.fillStyle='rgba(101,255,191,.68)';
-    spans(n,(x,y,w)=>{
-      ctx.fillRect(x,y,w,1);
-      l=Math.min(l,x);t=Math.min(t,y);r=Math.max(r,x+w);b=Math.max(b,y+1);
-    });
-    if (r>l) ring(ctx,(l+r)/2,(t+b)/2,Math.max(38,Math.hypot(r-l,b-t)/2+15),'#84ffd1');
-    setText('runwayKey', r>l ? 'Runway' : 'Not visible yet');
+    paintFrame(ctx, showingEnd);
+    const visible = !!runwayFrames[n][2];
+    toggle('hitKey', visible);
+    setText('runwayKey', visible ? 'Hit area' : 'Not visible yet');
     $('reveal').setAttribute('aria-label', (showingEnd ? 'Final frame.' : 'Paused at ' + seconds(frame) + ' seconds.') +
-      (r>l ? ' Runway 13 marked in green.' : ' The runway is still hidden.') +
-      (!showingEnd && point ? ' Your tap is marked in orange.' : ''));
-    if (!showingEnd && point) {
-      ring(ctx,point.x,point.y,19,'#ff8752');
-      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(point.x,point.y,6,0,Math.PI*2);ctx.fill();
-    }
+      (visible ? ' Green shows the scoring area around runway 13.' : ' The runway is still hidden.') +
+      (!showingEnd && point ? ' Your tap is the white dot inside the orange ring.' : ''));
   }
   $('switchFrame').onclick = () => {showingEnd = !showingEnd;drawReveal();};
 
@@ -348,23 +362,38 @@
     canvas.width = 1080;canvas.height = 1350;
     const c = canvas.getContext('2d');
     c.fillStyle='#08131e';c.fillRect(0,0,1080,1350);
-    const photo = $('cover');
-    if (photo.naturalWidth) c.drawImage(photo,0,-555,1080,1920);
-    const shade = c.createLinearGradient(0,0,0,1350);
-    shade.addColorStop(0,'#08131ec7');shade.addColorStop(.19,'#08131e00');
-    shade.addColorStop(.34,'#08131e00');shade.addColorStop(.56,'#08131eea');shade.addColorStop(.74,'#08131e');
-    c.fillStyle=shade;c.fillRect(0,0,1080,1350);
     const line=(s,x,y,h,colour='#fff',body=false,max=952)=>{
       c.font = (body?'600 ':'800 ')+h+'px '+(body?'Barlow':'Display')+', sans-serif';
       c.fillStyle=colour;c.fillText(s,x,y,max);
     };
+    if ($('showAnswer').checked) {
+      // Keep the whole frame, including taps at the edges. Always use
+      // the scored frame, even if the player is viewing the final one.
+      c.save();
+      c.translate(0,132);c.scale(1080/W,1080/W);
+      c.beginPath();c.rect(0,0,W,H);c.clip();
+      paintFrame(c, false);
+      c.restore();
+      if (result.point) line('ORANGE   /   YOUR TAP',64,671,30,'#ff8752',true);
+      c.textAlign='right';
+      const visible = !!runwayFrames[result.frame][2];
+      line(visible ? 'GREEN   /   HIT AREA' : 'RUNWAY STILL HIDDEN',1016,671,30,visible?'#84ffd1':'#afc0cd',true);
+      c.textAlign='left';
+    } else {
+      const photo = $('cover');
+      if (photo.naturalWidth) c.drawImage(photo,0,-555,1080,1920);
+      const shade = c.createLinearGradient(0,0,0,1350);
+      shade.addColorStop(0,'#08131ec7');shade.addColorStop(.19,'#08131e00');
+      shade.addColorStop(.34,'#08131e00');shade.addColorStop(.56,'#08131eea');shade.addColorStop(.74,'#08131e');
+      c.fillStyle=shade;c.fillRect(0,0,1080,1350);
+    }
     line('27 LEFT',62,102,67);
     c.textAlign='right';line('HONG KONG   /   KAI TAK',1016,95,34,'#fff',true);
     c.textAlign='left';
     line('SPOT THE RUNWAY    /    '+(result.retry?'RETRY':'FIRST GO'),64,728,40,'#ff8559',true);
     line(result.ok ? seconds(result.frame)+' s' : 'MISSED IT',56,955,252);
     c.fillStyle='#395363';c.fillRect(64,1015,952,2);
-    line(result.ok?'CAN YOU BEAT ME?':'CAN YOU FIND IT?',62,1143,86,'#ff8054',false,644);
+    line(result.ok?'CAN YOU BEAT ME?':$('showAnswer').checked?'YOUR TURN':'CAN YOU FIND IT?',62,1143,86,'#ff8054',false,644);
     line('25 seconds. One tap.',64,1214,47,'#fff',true);
     line('wudwerd.github.io/27-left/spot/',64,1284,33,'#c1d1dc',true);
     if (typeof qrcode === 'function') {
@@ -373,8 +402,12 @@
       c.drawImage(qr,1016-size,1177-size/2,size,size);
     }
     $('picture').src = $('download').href = canvas.toDataURL('image/png');
-    $('cardDialog').showModal();
+    $('picture').alt = $('showAnswer').checked
+      ? 'Your scorecard with the marked frame and a scannable challenge link'
+      : 'Your Kai Tak challenge card with a scannable challenge link';
+    if (!$('cardDialog').open) $('cardDialog').showModal();
   }
+  $('showAnswer').onchange = card;
   for (const link of [$('whatsapp'),$('waAgain')]) {
     link.addEventListener('click',()=>count('whatsapp',!!result));
   }
