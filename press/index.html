@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27 LEFT press kit and Kai Tak challenge</title>
+<meta name="claude:search" content="Press kit and landing challenge page for 27 LEFT, a free iPhone and iPad flight simulator. Visitors watch clips of a 747 at Kai Tak and Heathrow, make a score card to send to a friend, and download screenshots, clips and GIFs. Dark page with large condensed headlines.">
+<meta name="description" content="Land a 747 at the old Kai Tak and beat 91 out of 100. Free on iPhone and iPad, with no ads and nothing to buy. Clips, GIFs and screenshots for press.">
+<meta property="og:title" content="Can you get 92 at Kai Tak?">
+<meta property="og:description" content="One right turn over Kowloon in a 747. The score to beat is 91. Free on iPhone and iPad.">
+<meta property="og:image" content="https://wudwerd.github.io/27-left/press/media/og.jpg">
+<meta property="og:url" content="https://wudwerd.github.io/27-left/press/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=press-kit26&amp;mt=8">
+<link rel="canonical" href="https://wudwerd.github.io/27-left/press/">
+<link rel="icon" href="media/icon.png">
+<link rel="stylesheet" href="press.css">
+</head>
+<body class="bg-night text-paper font-body text-[17px] leading-relaxed overflow-x-clip">
+
+<nav aria-label="27 LEFT" class="mx-auto flex h-[72px] max-w-6xl items-center gap-5 px-5 text-[16px] sm:gap-8">
+  <a href="https://wudwerd.github.io/27-left/" class="mr-auto flex items-center gap-3 font-display text-[26px] leading-none"><img src="media/icon.png" alt="" width="40" height="40" class="rounded-[10px]">27 LEFT</a>
+  <a href="#challenge" class="py-3 hover:text-mint">Challenge</a>
+  <a href="#downloads" class="py-3 hover:text-mint">Downloads</a>
+  <a href="#contact" class="hidden py-3 hover:text-mint sm:block">Contact</a>
+</nav>
+
+<main>
+<section class="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-14 md:grid-cols-[1.15fr_.85fr] md:gap-14">
+  <div class="pt-4 md:pt-0">
+    <h1 class="font-display text-[clamp(52px,8.4vw,104px)] leading-[.94] uppercase" id="headline">Can you get 92 at Kai&nbsp;Tak?</h1>
+    <p class="mt-5 max-w-[34ch] text-[20px] leading-snug text-ice" id="lede">One right turn over Kowloon in a 747, then runway 13. The score to beat is 91 out of 100.</p>
+    <div class="mt-7 flex flex-wrap items-center gap-4">
+      <a data-store href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=press-kit26&amp;mt=8" class="inline-flex min-h-[60px] items-center"><img data-badge src="https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/en-gb?size=250x83" alt="Download on the App Store" width="181" height="60"></a>
+      <a href="#challenge" class="inline-flex min-h-[56px] items-center rounded-xl border border-line px-6 text-[18px] hover:border-mint hover:text-mint">Challenge a mate</a>
+    </div>
+    <p class="mt-5 max-w-[46ch] text-[15px] text-ice">Free, with no ads, no in-app purchases and no account. You’ll need an iPhone 15 Pro or newer, or an <a class="text-mint underline underline-offset-4" href="https://wudwerd.github.io/27-left/#ipad">iPad that can run it</a>, on iOS or iPadOS 26.</p>
+    <p class="mt-3 text-[15px] text-ice">Different phone? <a class="text-mint underline underline-offset-4" href="https://wudwerd.github.io/27-left/spot/">Spot the runway at Kai Tak in your browser.</a></p>
+  </div>
+  <figure class="mx-auto w-full max-w-[330px] md:max-w-none">
+    <video data-loop class="mx-auto max-h-[72svh] w-auto max-w-full rounded-2xl bg-deck" width="540" height="960" poster="media/kai-tak-poster.jpg" src="media/kai-tak-loop.mp4" autoplay muted loop playsinline aria-label="A 747 turns right over Kowloon and lands on runway 13 at Kai Tak, scoring 91 out of 100"></video>
+    <figcaption class="mt-3 text-center text-[14px] text-ice">The 91. A scripted flight with landing assistance on, 0.6 m off the centreline.</figcaption>
+  </figure>
+</section>
+
+<section id="challenge" class="bg-deck">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-2 md:gap-16">
+    <div>
+      <h2 class="font-display text-[clamp(38px,5vw,60px)] leading-none uppercase">Send your score</h2>
+      <p class="mt-4 max-w-[48ch] text-ice">In the game, choose Quick Flights, then Kai Tak, then The checkerboard. Take one go, put your score in here and send it to someone who thinks they’d do better.</p>
+      <div class="mt-6 grid max-w-md grid-cols-[1fr_120px] gap-3">
+        <label class="text-[15px] text-ice" for="who">Name, if you like<input id="who" maxlength="16" autocomplete="off" class="mt-1 block h-[52px] w-full rounded-lg border border-line bg-night px-4 text-[17px] text-paper"></label>
+        <label class="text-[15px] text-ice" for="score">Your score<input id="score" type="number" min="0" max="100" inputmode="numeric" value="91" class="mt-1 block h-[52px] w-full rounded-lg border border-line bg-night px-4 text-[17px] text-paper"></label>
+      </div>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <button id="send" class="min-h-[52px] cursor-pointer rounded-xl bg-mint px-6 text-[18px] text-night hover:bg-paper">Send the challenge</button>
+        <button id="save" class="min-h-[52px] cursor-pointer rounded-xl border border-line px-6 text-[18px] hover:border-mint hover:text-mint">Save the card</button>
+      </div>
+      <output id="said" aria-live="polite" class="mt-3 block min-h-[1.6em] text-[15px] text-mint"></output>
+      <p class="text-[14px] text-ice">You type the score yourself, so send your screenshot with it. Only the score goes in the link.</p>
+    </div>
+    <canvas id="card" width="1080" height="1350" role="img" aria-label="Preview of your Kai Tak score card" class="mx-auto w-full max-w-[400px] rounded-2xl"></canvas>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-5 py-16">
+  <video data-loop class="w-full rounded-2xl bg-deck" width="960" height="540" poster="media/heathrow-poster.jpg" src="media/heathrow-loop.mp4" autoplay muted loop playsinline aria-label="A 747 lands on Heathrow’s runway 27L in the rain, seen from the cockpit, and scores 92 out of 100"></video>
+  <div class="mt-7 grid gap-6 md:grid-cols-2 md:gap-14">
+    <h2 class="font-display text-[clamp(38px,5vw,60px)] leading-none uppercase">Heathrow 27 left, in the rain</h2>
+    <div>
+      <p>Every landing gets a score out of 100. It shows how far you were off the centreline, how far down the runway the wheels touched and how hard they hit. This one got 92.</p>
+      <p class="mt-3 text-[15px] text-ice">Filmed on a newer Mac test build, with flare assistance on.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-paper text-night">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:gap-16">
+    <div>
+      <h2 class="font-display text-[clamp(38px,5vw,60px)] leading-none uppercase">I made it for my son</h2>
+      <p class="mt-5">My boy’s mad about Concorde, so I made a game where the two of us could fly her out of Heathrow. I filmed him having a go on Saturday 12 December 2026. It was on the App Store by Tuesday.</p>
+      <p class="mt-4">Then I got carried away and added a 747, an A380 and an F-18. I run a PR agency in London, and I built it with OpenAI’s Codex, Godot and Blender.</p>
+      <p class="mt-4">It’s all free, and you can fly all four from the start.</p>
+      <p class="mt-4">Chris Woodward</p>
+    </div>
+    <dl class="grid grid-cols-[auto_1fr] content-start text-[16px] [&>dt]:pr-6 [&>dd]:border-t [&>dd]:border-night/20 [&>dd]:py-2.5 [&>dt]:border-t [&>dt]:border-night/20 [&>dt]:py-2.5">
+      <dt>Price</dt><dd>Free. No ads, in-app purchases or account</dd>
+      <dt>Released</dt><dd>15 December 2026. Version 1.4 is live now</dd>
+      <dt>iPhone</dt><dd>15 Pro, 15 Pro Max or newer, iOS 26 or later</dd>
+      <dt>iPad</dt><dd>M-series or A17 Pro, iPadOS 26 or later</dd>
+      <dt>Mac</dt><dd><a class="underline underline-offset-4" href="https://two7-left-mac.onrender.com/">Separate free download</a>, not on the Mac App Store</dd>
+      <dt>Size</dt><dd>2.2 GB</dd>
+      <dt>Aircraft</dt><dd>Concorde, 747-400, A380 and F/A-18</dd>
+      <dt>Places</dt><dd>Heathrow, Kai Tak, Dubai, JFK, St Maarten, Barbados and a carrier in the Pacific</dd>
+      <dt>Also in it</dt><dd>30 career missions, a daily landing with a world board, and replays you can send</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="downloads" class="mx-auto max-w-6xl px-5 py-16">
+  <div class="flex flex-wrap items-end justify-between gap-5">
+    <h2 class="font-display text-[clamp(38px,5vw,60px)] leading-none uppercase">Screenshots and clips</h2>
+    <a download href="media/27-LEFT-press-screenshots.zip" class="inline-flex min-h-[52px] items-center rounded-xl bg-mint px-6 text-[18px] text-night hover:bg-paper">All 8 screenshots, 7.5 MB</a>
+  </div>
+  <p class="mt-4 max-w-[62ch] text-ice">For editorial use. Please credit 27 LEFT / Chris Woodward and leave the map and audio credits in the pictures. Screenshots are 2868 x 1320, from version 1.4 with the phone controls showing.</p>
+  <ul id="shots" class="mt-8 grid gap-6 sm:grid-cols-2">
+    <li><a download href="media/01-747-Kai-Tak-right-turn.jpg" class="group block"><img loading="lazy" src="media/thumb-01.jpg" width="1000" height="460" alt="747 banking right over Kowloon with runway 13 ahead" class="w-full rounded-xl"><span class="mt-2 flex justify-between gap-4 text-[15px]"><span>747, the right turn at Kai Tak</span><span class="text-mint underline-offset-4 group-hover:underline">Download</span></span></a></li>
+    <li><a download href="media/02-747-cockpit-Kai-Tak-runway-13.jpg" class="group block"><img loading="lazy" src="media/thumb-02.jpg" width="1000" height="460" alt="747 cockpit lined up with runway 13 at Kai Tak" class="w-full rounded-xl"><span class="mt-2 flex justify-between gap-4 text-[15px]"><span>747 cockpit, Kai Tak runway 13</span><span class="text-mint underline-offset-4 group-hover:underline">Download</span></span></a></li>
+    <li><a download href="media/03-747-Heathrow-27L-rain.jpg" class="group block"><img loading="lazy" src="media/thumb-03.jpg" width="1000" height="460" alt="747 on approach to Heathrow in the rain" class="w-full rounded-xl"><span class="mt-2 flex justify-between gap-4 text-[15px]"><span>747, Heathrow 27L in the rain</span><span class="text-mint underline-offset-4 group-hover:underline">Download</span></span></a></li>
+    <li><a download href="media/04-Concorde-Heathrow-27L.jpg" class="group block"><img loading="lazy" src="media/thumb-04.jpg" width="1000" height="460" alt="Concorde on approach to Heathrow at sunset" class="w-full rounded-xl"><span class="mt-2 flex justify-between gap-4 text-[15px]"><span>Concorde, Heathrow 27L</span><span class="text-mint underline-offset-4 group-hover:underline">Download</span></span></a></li>
+    <li><a download href="media/05-Concorde-cockpit-Heathrow.jpg" class="group block"><img loading="lazy" src="media/thumb-05.jpg" width="1000" height="460" alt="Concorde cockpit on approach to Heathrow" class="w-full rounded-xl"><span class="mt-2 flex justify-between gap-4 text-[15px]"><span>Concorde cockpit, Heathrow</span><span class="text-mint underline-offset-4 group-hover:underline">Download</span></span></a></li>
+    <li><a download href="media/06-A380-cockpit-Dubai.jpg" class="group block"><img loading="lazy" src="media/thumb-06.jpg" width="1000" height="460" alt="A380 cockpit on approach to Dubai" class="w-full rounded-xl"><span class="mt-2 flex justify-between gap-4 text-[15px]"><span>A380 cockpit, Dubai</span><span class="text-mint underline-offset-4 group-hover:underline">Download</span></span></a></li>
+    <li><a download href="media/07-F18-carrier-approach.jpg" class="group block"><img loading="lazy" src="media/thumb-07.jpg" width="1000" height="460" alt="F/A-18 on approach to an aircraft carrier" class="w-full rounded-xl"><span class="mt-2 flex justify-between gap-4 text-[15px]"><span>F/A-18, back to the carrier</span><span class="text-mint underline-offset-4 group-hover:underline">Download</span></span></a></li>
+    <li><a download href="media/08-747-St-Maarten-sunset.jpg" class="group block"><img loading="lazy" src="media/thumb-08.jpg" width="1000" height="460" alt="747 over the water at St Maarten" class="w-full rounded-xl"><span class="mt-2 flex justify-between gap-4 text-[15px]"><span>747, St Maarten</span><span class="text-mint underline-offset-4 group-hover:underline">Download</span></span></a></li>
+  </ul>
+  <div class="mt-12 grid items-start gap-8 border-t border-line pt-10 sm:grid-cols-[minmax(0,180px)_1fr] md:gap-12">
+    <img loading="lazy" src="media/kai-tak-747.gif" width="324" height="576" alt="GIF of the 747 turning over Kowloon and touching down" class="w-full max-w-[180px] rounded-xl">
+    <div class="grid gap-6 md:grid-cols-[420px_1fr] md:gap-12">
+      <img loading="lazy" src="media/heathrow-747-rain.gif" width="600" height="338" alt="GIF of a 747 landing at Heathrow in the rain and scoring 92" class="w-full max-w-[420px] rounded-xl">
+      <ul class="grid content-start gap-1 text-[17px] [&_a]:inline-flex [&_a]:min-h-[44px] [&_a]:items-center [&_a]:text-mint [&_a]:underline [&_a]:underline-offset-4">
+        <li><a download href="media/27-LEFT-Kai-Tak-10s.mp4">Kai Tak clip, 10 seconds, upright MP4</a></li>
+        <li><a download href="media/27-LEFT-Heathrow-27L-rain-10s.mp4">Heathrow clip, 10 seconds, wide MP4</a></li>
+        <li><a download href="media/kai-tak-747.gif">Kai Tak GIF, 4.2 MB</a></li>
+        <li><a download href="media/heathrow-747-rain.gif">Heathrow GIF, 1.8 MB</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="bg-deck">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-14">
+    <div>
+      <h2 class="font-display text-[clamp(38px,5vw,60px)] leading-none uppercase">Need something else?</h2>
+      <p class="mt-4">Email me and I’ll send it over. <a class="text-mint underline underline-offset-4" href="mailto:chris@kw-pr.com?subject=27%20LEFT">chris@kw-pr.com</a></p>
+    </div>
+    <a data-store href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=press-kit26&amp;mt=8" class="inline-flex min-h-[60px] items-center"><img data-badge loading="lazy" src="https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/en-gb?size=250x83" alt="Download on the App Store" width="181" height="60"></a>
+  </div>
+</section>
+</main>
+
+<footer class="mx-auto max-w-6xl px-5 py-10 text-[14px] text-ice [&_a]:underline [&_a]:underline-offset-4">
+  <p>27 LEFT is an independent flight game. No airline, airport or aircraft maker sponsors or endorses it.</p>
+  <p class="mt-2">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium. 747 audio adapted from hannagreen, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Apple, the Apple logo, iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+  <p class="mt-2">© 2026 Chris Woodward. <a href="https://wudwerd.github.io/27-left/privacy.html">Privacy</a></p>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const q = new URL(location.href).searchParams;
+
+  // Campaign tag for App Store Connect. Letters, digits and hyphens only.
+  const tag = /^[a-z0-9-]{1,40}$/.test(q.get('ct') || '') ? q.get('ct') : 'press-kit26';
+  for (const a of document.querySelectorAll('[data-store]')) {
+    const u = new URL(a.href); u.searchParams.set('ct', tag); a.href = u.href;
+  }
+
+  // Apple's own badge. If it can't load, show a plain button.
+  for (const img of document.querySelectorAll('[data-badge]')) {
+    const swap = () => {
+      const b = document.createElement('span');
+      b.textContent = 'Get it on the App Store';
+      b.className = 'inline-flex min-h-[56px] items-center rounded-xl bg-mint px-6 text-[18px] text-night';
+      img.replaceWith(b);
+    };
+    if (img.complete && !img.naturalWidth && img.loading !== 'lazy') swap(); else img.addEventListener('error', swap);
+  }
+
+  // A link such as ?beat=95 sets the target.
+  const beat = q.get('beat');
+  if (/^(\d|[1-9]\d|100)$/.test(beat || '')) {
+    $('headline').textContent = beat === '100' ? 'Can you match 100 at Kai Tak?' : `Can you beat ${beat} at Kai Tak?`;
+    $('lede').textContent = 'One right turn over Kowloon in a 747, then runway 13. Your mate set the score.';
+  }
+
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  for (const v of document.querySelectorAll('[data-loop]')) { if (still) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; } }
+
+  const card = $('card'), c = card.getContext('2d'), bg = new Image();
+  const value = () => { const n = $('score').value.trim(); return /^\d{1,3}$/.test(n) && +n <= 100 ? +n : null; };
+  const link = n => `https://wudwerd.github.io/27-left/kai-tak/?beat=${n}`;
+  const words = n => n === 100 ? 'I got 100 at Kai Tak. Match that.' : `I got ${n} at Kai Tak. Your go.`;
+
+  function draw() {
+    const n = value(), W = 1080, H = 1350;
+    c.fillStyle = '#0a1825'; c.fillRect(0, 0, W, H);
+    if (bg.naturalWidth) {
+      const s = Math.max(W / bg.naturalWidth, 760 / bg.naturalHeight), w = bg.naturalWidth * s, h = bg.naturalHeight * s;
+      c.save(); c.beginPath(); c.rect(0, 0, W, 760); c.clip(); c.drawImage(bg, (W - w) / 2, (760 - h) * .72, w, h); c.restore();
+      const g = c.createLinearGradient(0, 380, 0, 760); g.addColorStop(0, '#0a182500'); g.addColorStop(1, '#0a1825');
+      c.fillStyle = g; c.fillRect(0, 380, W, 380);
+    }
+    c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+    c.fillStyle = '#fffdf5'; c.font = '800 64px Flight, Impact, sans-serif';
+    const who = $('who').value.trim();
+    c.fillText((who ? who + ' got' : 'I got').toUpperCase(), 72, 790);
+    c.fillStyle = '#8af6ce'; c.font = '800 330px Flight, Impact, sans-serif';
+    const t = n === null ? '?' : String(n); c.fillText(t, 62, 1070);
+    const w = c.measureText(t).width;
+    c.fillStyle = '#b8ccda'; c.font = '800 84px Flight, Impact, sans-serif'; c.fillText('/ 100', 62 + w + 34, 1070);
+    c.fillStyle = '#fffdf5'; c.font = '800 88px Flight, Impact, sans-serif'; c.fillText('747 AT KAI TAK. YOUR GO.', 72, 1190);
+    c.fillStyle = '#ff925e'; c.fillRect(72, 1232, 936, 4);
+    c.fillStyle = '#b8ccda'; c.font = '600 34px Barlow, system-ui, sans-serif';
+    c.fillText('27 LEFT. Free on iPhone and iPad', 72, 1290);
+    c.textAlign = 'right'; c.font = '600 24px Barlow, system-ui, sans-serif'; c.fillText('Map © OpenStreetMap contributors', 1008, 1290);
+    card.setAttribute('aria-label', `Score card: ${n === null ? 'no score yet' : n + ' out of 100'} at Kai Tak`);
+    $('send').disabled = $('save').disabled = n === null;
+  }
+  const say = t => $('said').textContent = t;
+
+  $('who').addEventListener('input', draw);
+  $('score').addEventListener('input', () => { say(''); draw(); });
+  $('send').addEventListener('click', async () => {
+    const n = value(); if (n === null) return;
+    const text = `${words(n)} ${link(n)}`;
+    if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(text); say('Copied. Paste it to your mate.'); }
+    catch (e) { say(text); }
+  });
+  $('save').addEventListener('click', () => {
+    const n = value(); if (n === null) return;
+    card.toBlob(b => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `27-LEFT-Kai-Tak-${n}.png`;
+      document.body.append(a); a.click(); a.remove(); say('Card saved.');
+    }, 'image/png');
+  });
+
+  bg.onload = draw; bg.src = 'media/card.jpg';
+  document.fonts?.load('800 88px Flight').then(() => document.fonts.load('600 34px Barlow')).then(draw);
+  draw();
+}
+</script>
+</body>
+</html>
