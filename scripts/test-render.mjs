@@ -30,10 +30,22 @@ test('Render publishes both landing URLs and validates links before replacing th
     assert.ok(html.includes('href="https://wudwerd.github.io/27-left/touchdown/'));
     assert.ok(html.includes('href="/christmas/?ct=pilot26#pilot"'));
     assert.ok(html.includes('Free on iPhone &amp; iPad'));
+    assert.ok(html.includes('href="#cessna"') && html.includes('id="cessna"'));
+    assert.ok(html.includes('ct=web-cessna&amp;mt=8'));
+    assert.ok(html.includes('href="/press/"'));
+    assert.doesNotMatch(html, /1\.4 includes|on 23 Dec/);
     assert.ok(html.includes('href="/privacy.html"'));
     assert.ok(html.includes('rel="canonical" href="https://test-landing.onrender.com/"'));
     assert.ok(html.includes('content="https://test-landing.onrender.com/iphone/'));
     assert.ok(html.includes('src="/iphone/'));
+  }
+  const press = read('dist/press/index.html');
+  assert.match(press, /Cessna 172S over Bloxham/);
+  assert.ok(press.includes('href="/iphone/cessna-LICENSE.txt"'));
+  assert.ok(press.includes('href="/iphone/cessna-bloxham.jpg"'));
+  for (const asset of ['iphone/cessna-bloxham.jpg','iphone/cessna-LICENSE.txt',
+    'press/media/kai-tak-747.gif','press/media/27-LEFT-press-screenshots.zip']) {
+    assert.ok(existsSync(path('dist/'+asset)), asset);
   }
   assert.ok(read('dist/privacy.html').includes('https://render.com/privacy'));
   assert.ok(read('dist/replay/index.html').includes('location.replace("https://wudwerd.github.io/27-left/replay/"+location.hash)'));

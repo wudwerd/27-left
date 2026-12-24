@@ -1,6 +1,6 @@
 # 27 LEFT
 
-27 LEFT is a free flight simulator for iPhone and Mac with the A380, Concorde, the 747-400 and the F/A-18 Super Hornet. Take Concorde out of Heathrow and climb to Mach 2, fly over Manhattan at night from the window seat, or try landing a 747 on Heathrow's runway 27L in the rain.
+27 LEFT is a free flight simulator for iPhone and iPad. Version 2.0 adds the [Cessna 172S over Oxfordshire](https://wudwerd.github.io/27-left/#cessna) alongside the A380, Concorde, the 747-400 and the F/A-18 Super Hornet. The separate Mac preview has the original four aircraft. Take Concorde out of Heathrow and climb to Mach 2, fly over Manhattan at night from the window seat, or try landing a 747 on Heathrow's runway 27L in the rain.
 
 I started it so I could fly Concorde with my son, and got a bit carried away.
 
@@ -18,9 +18,10 @@ I started it so I could fly Concorde with my son, and got a bit carried away.
 - [Fly Concorde from Heathrow](https://wudwerd.github.io/27-left/concorde/)
 - [27 LEFT for iPhone](https://wudwerd.github.io/27-left/iphone/)
 - [Is there a Concorde flight simulator?](https://wudwerd.github.io/27-left/concorde-flight-simulator/)
+- [Press kit and Cessna screenshot](https://wudwerd.github.io/27-left/press/#cessna)
 - [Player support](https://wudwerd.github.io/27-left/#support)
 
-It has no ads and no in-app purchases. You'll need an iPhone 15 Pro, 15 Pro Max or a newer iPhone with an A17 Pro chip or later, running iOS 26 or later.
+It has no ads and no in-app purchases. You'll need an iPhone 15 Pro, 15 Pro Max or a newer iPhone with an A17 Pro chip or later, running iOS 26 or later. On iPad you’ll need an M-series or A17 Pro chip and iPadOS 26 or later.
 
 This repository holds the game's website, map data and licence notices. 27 LEFT is an independent flight game. No airline, airport or aircraft maker sponsors or endorses it.
 
