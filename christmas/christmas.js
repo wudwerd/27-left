@@ -89,7 +89,7 @@
     $('title').textContent=title;
     $('brief').textContent=brief;
     $('how').textContent=past?'The daily board has closed. Fly this approach for practice or challenge a mate.':
-      (live?'In':'On '+date+' December, in')+' 27 LEFT 1.4 choose Home → Daily landing → Fly now. After a successful landing, choose Post score to join the world board. It keeps your best posted score.';
+      (live?'In':'On '+date+' December, in')+' 27 LEFT choose Home → Daily landing → Fly now. After a successful landing, choose Post score to join the world board. It keeps your best posted score.';
     $('rules').hidden=selected!==2 || current>2;
     $('practise').href='../fly/?ct=xmas'+date+'#'+code(job,90);
     $('chosen').textContent=date+' Dec · '+title+' · '+place;
