@@ -117,3 +117,8 @@ summary{cursor:pointer;color:var(--mint)}
  #sharing summary{font-size:14px;padding:6px 0;min-height:34px}
 }
 @media(max-width:355px){.brief{padding:16px 12px}#controls button,.takeoff{font-size:15px}.tools{font-size:15px}#hint{font-size:11px}}
+#top{margin:18px 0 0;display:grid;gap:6px}
+#top .btn{background:var(--orange)}
+#top .btn:hover{background:#ffb491;color:var(--sky)}
+#top:not([hidden])~#controls{margin-top:14px}
+#top:not([hidden])~#controls #primary{background:none;border:1px solid #678496;color:var(--paper)}

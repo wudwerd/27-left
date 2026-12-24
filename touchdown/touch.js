@@ -244,6 +244,7 @@
   $('openFlight').href = $('fly').href;
   const mac = /Macintosh/.test(navigator.userAgent);
   if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (mac && navigator.maxTouchPoints>1)) {
+    document.getElementById('top').hidden=false;
     $('fly').hidden = $('installed').hidden = false;
   } else if (mac) {
     $('resultMac').hidden = false;
