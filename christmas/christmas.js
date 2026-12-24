@@ -7,13 +7,25 @@
     [11,'Kowloon roofs','Kai Tak','13','747-400','../fly/card1.jpg','Beat the Pilot. You’re on short final over Kowloon. Follow the lights and keep your first score.'],
     [23,'Trade winds','Barbados','09','Concorde','../fly/card3.jpg','Christmas Eve. The crosswind is pushing you sideways. Touch down within 6 metres of the centreline.'],
     [18,'Lagoon wind','St Maarten','10','747-400','../fly/card2.jpg','Christmas Day. Pass the phone round after lunch. There’s a crosswind over Maho Beach. Land within 6 metres of the centreline.'],
-    [4,'Last slot','Heathrow','27L','Concorde','../iphone/sunset.jpg','Boxing Day. Follow the centre lights and bring Concorde home to 27L at night.']
+    [4,'Last slot','Heathrow','27L','Concorde','../iphone/sunset.jpg','Boxing Day. Follow the centre lights and bring Concorde home to 27L at night.'],
+    [13,'Monsoon','Kai Tak','13','747-400','../fly/card1.jpg','The squall can push you off line over Kowloon. Can you score 90 at Kai Tak on your first go?'],
+    [16,'Over the fence','St Maarten','10','747-400','../fly/card2.jpg','The runway starts just beyond Maho Beach. Who can put the 747 down closest to the centreline?'],
+    [25,'Last light','Barbados','09','Concorde','../fly/card3.jpg','Bring Concorde in after dark. Aim to touch down within 160 metres of the aiming point.'],
+    [5,'Across the runway','Heathrow','27L','747-400','../touchdown/hero.jpg','The crosswind builds as you come in over London. Watch the centreline on 27L.'],
+    [14,'Neon right','Kai Tak','13','747-400','../fly/card1.jpg','Last landing of the year. Make the right turn over Kowloon at night and line up with runway 13.'],
+    [19,'Tropical squall','St Maarten','10','747-400','../fly/card2.jpg','First landing of the year. Try to score 90 in heavy rain over Maho Beach.']
   ];
   const $ = name => document.getElementById(name);
   const root = 'https://wudwerd.github.io/27-left/';
   const dayLength = 86400000, first = Date.UTC(2026,11,21);
   const dayIndex = () => Math.floor((Date.now()-first)/dayLength);
-  const launch = new URL(location.href).searchParams.get('ct');
+  const dates = schedule.map((_,i) => {
+    const date = new Date(first+i*dayLength);
+    const label = month => date.toLocaleDateString('en-GB',{day:'numeric',month,timeZone:'UTC'});
+    return {id:String(date.getUTCDate()).padStart(2,'0'), short:label('short'), full:label('long'), year:date.getUTCFullYear()};
+  });
+  const tags = new URL(location.href).searchParams.getAll('ct');
+  const launch = tags.length===1 ? tags[0] : '';
   const days = [...document.querySelectorAll('#calendar a')];
   const inviteToPilots = $('ask').textContent;
   const meetup = $('meet').textContent;
@@ -29,7 +41,7 @@
     $('fallback').value='';
     const raw=$('score').value.trim();
     const [job,title,place,,plane]=schedule[selected];
-    const date=selected+21, mode=$('mode').value;
+    const {id:date,full}=dates[selected], mode=$('mode').value;
     const action = $('share');
     const valid = raw==='' || /^(?:[1-9][0-9]?|100)$/.test(raw);
     $('score').setAttribute('aria-invalid',String(!valid));
@@ -53,9 +65,9 @@
     } else {
       const pilot = selected===2 && mode==='Assisted' && current<=2;
       const what = pilot?'Beat the Pilot at Kai Tak on 23 December. Fly any time that day. The group slot is 19:00 GMT.':'Fancy a go at '+label+'?';
-      const when = current>selected ? 'Use the practice link.' : 'Choose Daily landing on '+date+' December (GMT).';
+      const when = current>selected ? 'Use the practice link.' : 'Choose Daily landing on '+full+' (GMT).';
       const url = root+'christmas/?ct='+(pilot?'pilot26#pilot':'xmas'+date+'#day'+date);
-      const text=what+' Fly '+who+' in 27 LEFT on '+mode+'. '+when+' One go each. What did you score?';
+      const text=what+' Fly '+who+' in 27 LEFT on '+mode+'. '+when+' One go each. Download 27 LEFT free on the App Store.';
       invitation={text,url};
       $('explain').textContent='Send the flight and your choice of controls. Add your own score to send a practice challenge instead. Compare first attempts in the same mode.';
     }
@@ -65,34 +77,42 @@
   function draw() {
     const previous=selected;
     current=dayIndex();
-    selected=picked ?? Math.max(0,Math.min(5,current));
+    selected=picked ?? Math.max(0,Math.min(schedule.length-1,current));
     const [job,title,place,runway,plane,picture,brief]=schedule[selected];
-    const date=selected+21;
+    const {id:date,short,full,year}=dates[selected];
     const live=current===selected;
     const past=current>selected;
     if (previous!==selected) {
       $('score').value='';
       $('mode').value='Assisted';
     }
-    $('season').textContent=current<0?'Starts 21 Dec · 00:00 GMT':current>5?'Practice flights only':'Today · '+(21+current)+' Dec GMT';
+    $('season').textContent=current<0?'Starts 21 Dec · 00:00 GMT':current>=schedule.length?'Practice flights only':'Today · '+dates[current].short+' GMT';
+    const today=schedule[current];
+    if(today) {
+      $('cover-jet').src=today[5];
+      $('cover-jet').alt=today[4]+' in 27 LEFT, '+today[2];
+    }
+    $('hook').textContent=current===4?'Land the 747 over Maho Beach. Pass the phone round after lunch. Lowest score does the washing up.':
+      today?today[2]+' · '+today[4]+'. '+today[6]:'Pick a landing and see who gets closest to the centreline. One go each.';
+    $('start').textContent=today?'Open 27 LEFT → Daily landing → Fly now':'Pick a flight below for practice.';
     days.forEach((a,i)=>{
       a.classList.toggle('today',i===current);
       if (i===selected) a.setAttribute('aria-current','true');
       else a.removeAttribute('aria-current');
-      a.setAttribute('aria-label', (i+21)+' December, '+schedule[i][2]+', '+schedule[i][4]+(i===current?', today':''));
+      a.setAttribute('aria-label', dates[i].full+', '+schedule[i][2]+', '+schedule[i][4]+(i===current?', today':''));
     });
-    $('when').textContent=date+' Dec 2026   /   RWY '+runway;
+    $('when').textContent=short+' '+year+'   /   RWY '+runway;
     $('port').textContent=place;
     $('plane').textContent=plane;
     $('aircraft').src=picture;
-    $('status').textContent=live?'Today · ends 00:00 GMT':past?'Practice only':'Opens '+date+' Dec · 00:00 GMT';
+    $('status').textContent=live?'Today · ends 00:00 GMT':past?'Practice only':'Opens '+short+' · 00:00 GMT';
     $('title').textContent=title;
     $('brief').textContent=brief;
     $('how').textContent=past?'The daily board has closed. Fly this approach for practice or challenge a mate.':
-      (live?'In':'On '+date+' December, in')+' 27 LEFT choose Home → Daily landing → Fly now. After a successful landing, choose Post score to join the world board. It keeps your best posted score.';
+      (live?'In':'On '+full+', in')+' 27 LEFT choose Home → Daily landing → Fly now. After a successful landing, choose Post score to join the world board. It keeps your best posted score.';
     $('rules').hidden=selected!==2 || current>2;
     $('practise').href='../fly/?ct=xmas'+date+'#'+code(job,90);
-    $('chosen').textContent=date+' Dec · '+title+' · '+place;
+    $('chosen').textContent=short+' · '+title+' · '+place;
     $('meet').textContent=current>2?'The 23 December board has closed. You can still fly Kowloon roofs for practice.':meetup;
     $('pilot-steps').hidden=current>2;
     $('pilot-invite').hidden=current>2;
@@ -112,9 +132,11 @@
   }
   function navigate(initial) {
     const hash=location.hash;
-    if (/^#day2[1-6]$/.test(hash)) picked=Number(hash.slice(4))-21;
+    const anchor=dates.findIndex(d=>hash==='#day'+d.id);
+    const campaign=dates.findIndex(d=>launch==='xmas'+d.id);
+    if (anchor!==-1) picked=anchor;
     else if (hash==='#pilot') picked=2;
-    else if (!hash || initial) picked=/^xmas2[1-6]$/.test(launch)?Number(launch.slice(4))-21:launch==='pilot26'?2:null;
+    else if (!hash || initial) picked=campaign!==-1?campaign:launch==='pilot26'?2:null;
     if (hash==='#pilot' && $('mode').value!=='Assisted') {
       $('score').value='';
       $('mode').value='Assisted';

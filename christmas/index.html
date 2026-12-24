@@ -6,57 +6,68 @@
 <meta name="theme-color" content="#0a1825">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>Six Christmas landings | 27 LEFT</title>
-<meta name="description" content="One go each. Six Christmas landings from 21 to 26 December 2026. Take a 747 into Kai Tak for Beat the Pilot, then fly over Maho Beach on Christmas Day.">
+<title>Christmas to New Year | 27 LEFT</title>
+<meta name="description" content="Download 27 LEFT free on iPhone and iPad. Take turns landing a 747 or Concorde from 21 December to 1 January. A different approach every day.">
 <meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=christmas26&amp;mt=8">
 <link rel="canonical" href="https://wudwerd.github.io/27-left/christmas/">
 <meta property="og:url" content="https://wudwerd.github.io/27-left/christmas/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="27 LEFT">
-<meta property="og:title" content="Six Christmas landings. Who does the washing up?">
-<meta property="og:description" content="Pass the phone round on Christmas Day. One go each over Maho Beach. Highest score wins. Free on compatible iPhones, iPads and Macs.">
-<meta property="og:image" content="https://wudwerd.github.io/27-left/fly/card1.jpg">
+<meta property="og:title" content="Can you land a 747 over Maho Beach? | 27 LEFT">
+<meta property="og:description" content="Download 27 LEFT free on iPhone and iPad. Pick Daily landing and pass the phone round. Highest score wins.">
+<meta property="og:image" content="https://wudwerd.github.io/27-left/fly/card2.jpg">
 <meta property="og:image:width" content="1500">
 <meta property="og:image:height" content="736">
-<meta property="og:image:alt" content="A 747 on final over the rooftops of Kowloon in 27 LEFT">
+<meta property="og:image:alt" content="A 747 on approach to St Maarten in 27 LEFT">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../spot/headline.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../spot/body.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../landing.css">
-<link rel="stylesheet" href="christmas.css">
-<script defer src="../campaign.js?v=xmas26"></script>
-<script defer src="christmas.js"></script>
+<link rel="stylesheet" href="christmas.css?v=ny27">
+<script defer src="../campaign.js?v=ny27"></script>
+<script defer src="christmas.js?v=ny27"></script>
+<link rel="stylesheet" href="../christmas/install.css?v=1">
+<script defer src="../spot/qr.js"></script>
+<script defer src="../christmas/install.js?v=1"></script>
 </head>
 <body>
 <div class="wrap">
 <nav class="top" aria-label="Main">
 <a href="../" class="logo"><img src="../icon.png" alt="" width="40" height="40">27 LEFT</a>
-<a href="#flights">Flights</a><a href="#pilot">Beat the Pilot</a>
+<a href="#flights">Flights</a><a href="#invite">Invite a mate</a>
 </nav>
 <main>
 <section class="cover" id="get">
-<img src="../fly/card1.jpg" alt="A 747 over Kowloon on the approach to Kai Tak" width="1500" height="736" fetchpriority="high">
+<img id="cover-jet" src="../fly/card2.jpg" alt="A 747 over Maho Beach at St Maarten" width="1500" height="736" fetchpriority="high">
+<canvas id="app-qr" role="img" aria-label="Scan to download 27 LEFT free on the App Store" hidden></canvas>
 <div>
-<p class="mark">21 to 26 December 2026</p>
-<h1>Six Christmas<br><span>landings</span></h1>
-<p class="lede">One go each. Highest score wins. On Christmas Day, last place does the washing up.</p>
+<p class="mark">21 Dec 2026 to 1 Jan 2027</p>
+<h1>12 days of<br><span>landings</span></h1>
+<p class="lede" id="hook">Pass the phone round. One landing each, highest score wins.</p>
 <div class="actions">
-<a id="store" class="btn" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=christmas26&amp;mt=8">Free on iPhone &amp; iPad ↗</a>
-<a id="mac" class="outline" href="https://github.com/wudwerd/27-left/releases/download/mac-1.4-96/27-LEFT-Mac-1.4-96.zip">Mac preview ↓</a>
+<a id="store" class="btn" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=christmas26&amp;mt=8">Download free on the App Store ↗</a>
 </div>
-<small>Compatible devices with iOS or iPadOS 26 or later.<br>Mac download 1.33 GB. <a href="../#mac">Mac instructions</a></small>
+<small>Compatible iPhones and iPads · iOS or iPadOS 26+<br>No ads or in-app purchases.</small>
+<p class="start" id="start">Open 27 LEFT → Daily landing → Fly now</p>
+<small><a id="mac" href="https://github.com/wudwerd/27-left/releases/download/mac-1.4-96/27-LEFT-Mac-1.4-96.zip">Mac preview ↓</a> · 1.33 GB · <a href="../#mac">Instructions</a></small>
 </div>
 </section>
 <section id="flights" aria-labelledby="board">
-<div class="rowtitle"><h2 id="board">Pick a flight</h2><span class="stamp" id="season">December 2026 · UTC</span></div>
-<div id="calendar" role="group" aria-label="Six December landings">
+<div class="rowtitle"><h2 id="board">Pick a flight</h2><span class="stamp" id="season">December to January · UTC</span></div>
+<div id="calendar" role="group" aria-label="Twelve landings from December to January">
 <a href="#day21" id="day21"><span>Mon 21</span>Barbados</a>
 <a href="#day22" id="day22"><span>Tue 22</span>Heathrow</a>
 <a href="#day23" id="day23"><span>Wed 23</span>Kai Tak</a>
 <a href="#day24" id="day24"><span>Thu 24</span>Barbados</a>
 <a href="#day25" id="day25"><span>Fri 25</span>St Maarten</a>
 <a href="#day26" id="day26"><span>Sat 26</span>Heathrow</a>
+<a href="#day27" id="day27"><span>Sun 27</span>Kai Tak</a>
+<a href="#day28" id="day28"><span>Mon 28</span>St Maarten</a>
+<a href="#day29" id="day29"><span>Tue 29</span>Barbados</a>
+<a href="#day30" id="day30"><span>Wed 30</span>Heathrow</a>
+<a href="#day31" id="day31"><span>Thu 31</span>Kai Tak</a>
+<a href="#day01" id="day01"><span>Fri 1 Jan</span>St Maarten</a>
 </div>
 <noscript><p>Open 27 LEFT and choose Daily landing on Home. Turn on JavaScript for the flight briefs and score links.</p></noscript>
 <div id="selected" hidden>
@@ -71,9 +82,9 @@
 <p id="brief"></p>
 <p id="how"></p>
 <div class="options">
+<a class="btn" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=christmas26&amp;mt=8">Download 27 LEFT free ↗</a>
 <a id="practise">Practise for gold ↗</a>
 <a id="rules" hidden href="#pilot">Beat the Pilot rules ↓</a>
-<a href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=christmas26&amp;mt=8">Free on iPhone &amp; iPad ↗</a>
 <a href="#get">Mac ↑</a>
 </div>
 <small>Gold is 90/100. Practice flights stay off the world board.</small>
@@ -107,7 +118,7 @@
 <h2 id="pilot-title">Beat the Pilot</h2>
 <p class="lede">Would you back yourself against a pilot at Kai Tak? One 747, the same short final and just one attempt.</p>
 <p id="meet">Fly any time that day, midnight to midnight GMT. Joining the group? Aim for 19:00 GMT.</p>
-<div class="actions"><a id="join" class="btn" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=pilot26&amp;mt=8">Free on iPhone &amp; iPad ↗</a><a class="outline" href="#get">Mac ↑</a></div>
+<div class="actions"><a id="join" class="btn" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=pilot26&amp;mt=8">Download free on the App Store ↗</a><a href="#get">Mac ↑</a></div>
 <div class="options"><a id="pilot-invite" href="#invite">Invite a mate ↑</a><a href="#day23">See the flight ↑</a></div>
 </div>
 <div>
@@ -122,7 +133,7 @@
 </main>
 <footer>
 <a href="../touchdown/">Play four seconds at Heathrow in your browser →</a>
-<a href="../#support">Help</a><a href="../privacy.html">Privacy</a><a href="../notices.zip">Credits</a>
+<a href="../#support">Help</a><a href="../privacy.html">Privacy</a><a href="../spot/QR-LICENSE.txt">QR licence</a><a href="../notices.zip">Credits</a>
 </footer>
 </div>
 </body>

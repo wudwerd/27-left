@@ -97,3 +97,10 @@ li::marker{color:var(--mint);font:700 18px var(--mono)}
  .actions .btn,.actions .outline{font-size:14px}
  .fields{display:grid;grid-template-columns:1fr}
 }
+
+.start{font:600 17px/1.35 Barlow,sans-serif;margin:14px 0 8px;color:var(--paper)}
+.options .btn{padding:12px 16px}
+#calendar a.today{border-color:var(--mint)}
+.cover .actions{margin:14px 0 8px}
+#store{font-size:clamp(16px,2vw,19px);min-height:52px}
+@media(max-width:760px){#store{width:100%}.cover h1{font-size:clamp(30px,9.7vw,52px)}.start{font-size:16px}}

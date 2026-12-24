@@ -92,7 +92,7 @@
     open.onclick = e => {
       if (location.hash.slice(1)!==code || !parse(code)) e.preventDefault();
     };
-    open.className = 'primary';
+    open.className = 'installed';
     open.hidden = false;
   } else copy.className = 'primary';
   field.value = code;

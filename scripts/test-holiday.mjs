@@ -12,7 +12,7 @@ function christmas(day, hash='') {
       value: '', classList: {toggle(){}}, setAttribute(){}, removeAttribute(key){ delete this[key]; }
     });
   }
-  const days = [21,22,23,24,25,26].map(d=>fields['day'+d]);
+  const days = [21,22,23,24,25,26,27,28,29,30,31,"01"].map(d=>fields['day'+d]);
   const document = Object.assign(new EventTarget(), {
     getElementById: name=>fields[name], querySelectorAll:()=>days
   });
@@ -25,9 +25,9 @@ function christmas(day, hash='') {
   return {fields, roll(){now+=86400000;document.dispatchEvent(new Event('visibilitychange'));}};
 }
 
-test('Six UTC flights match the game. Only practice codes are shared.',()=>{
+test('Twelve UTC flights match the game. Only practice codes are shared.',()=>{
   const {fields,roll} = christmas(21);
-  for(const [day,job] of [[21,21],[22,6],[23,11],[24,23],[25,18],[26,4]]){
+  for(const [day,job] of [[21,21],[22,6],[23,11],[24,23],[25,18],[26,4],[27,13],[28,16],[29,25],[30,5],[31,14],['01',19]]){
     assert.match(fields.status.textContent,/Today/);
     const code = '27L1-'+String(job).padStart(2,'0')+'-00000-090-'+String((43*job+7*90)%97).padStart(2,'0');
     assert.equal(fields.practise.href,'../fly/?ct=xmas'+day+'#'+code);
@@ -51,11 +51,68 @@ test('A pilot invite is pinned to Kai Tak. Invalid scores cannot be shared.',()=
 });
 test('Store tags survive both hosts. Unknown and repeated tags cannot replace them.',()=>{
   for (const base of [root,'https://two7-left.onrender.com/']) {
-    for (const tag of ['ig-pilot26','xmas25','unknown','pilot26&ct=other']) {
+    for (const tag of ['ig-pilot26','xmas25','xmas27','xmas01','ig-xmas26','tt-xmas26','yt-xmas26','unknown','pilot26&ct=other']) {
       const a={href:'https://apps.apple.com/app/apple-store/id6847284000?ct=christmas26',getAttribute(){return this.href;}};
       const document={querySelectorAll:()=>[a],querySelector:()=>null};
       runInNewContext(read('campaign.js'),{document,location:new URL(base+'christmas/?ct='+tag),URL});
-      assert.equal(new URL(a.href).searchParams.get('ct'),['ig-pilot26','xmas25'].includes(tag)?tag:'christmas26');
+      assert.equal(new URL(a.href).searchParams.get('ct'),['ig-pilot26','xmas25','xmas27','xmas01','ig-xmas26','tt-xmas26','yt-xmas26'].includes(tag)?tag:'christmas26');
     }
+  }
+});
+
+test('January invites, New Year rollover, finished boards and composed scores',()=>{
+  const january=christmas(31,'?ct=xmas01#day01');
+  const {fields,roll}=january;
+  const invite=()=>new URL(fields.whatsapp.href).searchParams.get('text');
+  assert.match(fields.when.textContent,/1 Jan 2027/);
+  assert.match(fields.status.textContent,/Opens 1 Jan/);
+  assert.match(invite(),/1 January .*xmas01#day01/s);
+  roll();
+  assert.match(fields.status.textContent,/Today/);
+  assert.equal(fields.title.textContent,'Tropical squall');
+  assert.match(fields.practise.href,/xmas01#27L1-19-/);
+  roll();
+  assert.match(fields.status.textContent,/Practice/);
+  assert.match(fields.start.textContent,/practice/);
+  const dec=christmas(31);
+  dec.fields.score.value='97';
+  dec.roll();
+  assert.match(dec.fields.whatsapp.href,/27L1-14-00000-097/);
+  assert.equal(dec.fields.title.textContent,'Neon right');
+  assert.equal(christmas(28,'#day27').fields.title.textContent,'Monsoon');
+  assert.equal(christmas(28,'?ct=xmas01&ct=xmas27').fields.title.textContent,'Over the fence');
+});
+
+test('First call to action and QR go straight to Apple with the correct source and region',()=>{
+  for (const page of ['index.html','iphone/index.html','christmas/index.html']) {
+    const html=read(page);
+    assert.ok(html.indexOf('href="https://apps.apple.com/app/apple-store/id6847284000?')<html.indexOf('href="'+(page==='index.html'?'':'../')+'touchdown/'));
+    assert.ok(html.indexOf('campaign.js?')<html.indexOf('install.js?'));
+  }
+  for (const ct of ['web-home','web-iphone','ig-xmas26','tt-xmas26','yt-paid']) {
+    const src='https://apps.apple.com/gb/app/apple-store/id6847284000?pt=120290037&ct='+ct+'&mt=8';
+    const headline={},desc={},strip={querySelector:s=>s==='strong'?headline:desc};
+    const canvas={getContext(){return {fillRect(){}}}};
+    const document=Object.assign(new EventTarget(),{querySelector:()=>({href:src}),getElementById:id=>id==='app-strip'?strip:canvas});
+    let now=Date.UTC(2026,11,25),encoded;
+    class Clock extends Date {static now(){return now;}}
+    const make=runInNewContext(read('spot/qr.js')+';qrcode');
+    function qrcode(...args) {
+      const qr=make(...args),add=qr.addData;
+      qr.addData=value=>{encoded=value;add(value);};
+      return qr;
+    }
+    runInNewContext(read('christmas/install.js'),{URL,Date:Clock,document,qrcode,window:new EventTarget(),setTimeout(){},clearTimeout(){}});
+    assert.equal(strip.href,encoded);
+    assert.equal(strip.href,ct.startsWith('web-')?src.replace(ct,'web-festive26'):src);
+    assert.match(desc.textContent,/Maho/);
+    now=Date.UTC(2027,0,1);
+    document.dispatchEvent(new Event('visibilitychange'));
+    assert.match(desc.textContent,/First landing/);
+    now+=86400000;
+    document.dispatchEvent(new Event('visibilitychange'));
+    assert.equal(strip.href,src);
+    assert.equal(encoded,src);
+    assert.equal(headline.textContent,'27 LEFT · Flight Simulator');
   }
 });

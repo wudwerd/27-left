@@ -28,9 +28,12 @@
 #daily h3{font:800 clamp(32px,3vw,40px)/1 var(--display);text-transform:uppercase;margin:12px 0}
 #daily .actions{margin-bottom:6px}#daily textarea{width:100%;color:white;background:#183248}
 </style>
-<script defer src="campaign.js?v=xmas26"></script>
+<script defer src="campaign.js?v=ny27"></script>
 <script defer src="challenge.js?v=td1"></script>
 <script defer src="daily.js"></script>
+<link rel="stylesheet" href="christmas/install.css?v=1">
+<script defer src="spot/qr.js"></script>
+<script defer src="christmas/install.js?v=1"></script>
 </head>
 <body>
 <div class="wrap">
@@ -40,10 +43,10 @@
 <a href="#ipad">iPad</a><a href="#mac">Mac</a><a href="#support">Support</a>
 </nav>
 <main>
-<a class="touchdown" href="touchdown/">
-<img src="touchdown/hero.jpg" alt="" width="1280" height="720">
-<span><strong>Call the touchdown</strong>4 seconds · Free in your browser</span>
-<b>Play →</b>
+<a id="app-strip" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-home&amp;mt=8">
+<div><strong>27 LEFT · Flight Simulator</strong><span>Five aircraft. No ads or in-app purchases.</span></div>
+<b>Download free on the App Store ↗</b>
+<canvas id="app-qr" role="img" aria-label="Scan to download 27 LEFT free on the App Store" hidden></canvas>
 </a>
 <section class="hero">
 <img class="picture" src="spot/approach.jpg" alt="The 747 banking between Kowloon's hillside and tower blocks in 27 LEFT" width="1080" height="1920" fetchpriority="high">
@@ -58,7 +61,7 @@
 <small>Five free aircraft on compatible iPhones and iPads · iOS or iPadOS 26+<br><a href="#ipad">Check iPad compatibility</a> &nbsp; · &nbsp; <a href="#mac">Mac preview 1.4, 1.33 GB</a></small>
 <div class="secondary">
 <a href="#cessna">New in 2.0 · Cessna 172S ↓</a>
-<a href="christmas/">Six Christmas landings →</a>
+<a href="christmas/">Christmas to New Year →</a>
 <button class="share" hidden id="send"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V2m-5 5 5-5 5 5M7 10H3v12h18V10h-4"/></svg>Challenge a mate</button>
 <a href="kai-tak/#make">Share your score →</a>
 </div>
@@ -67,6 +70,11 @@
 </div>
 <a id="watch" class="play" href="kai-tak/turn91.mp4">Watch 8s replay</a>
 </section>
+<a class="touchdown" style="margin-top:14px" href="touchdown/">
+<img src="touchdown/hero.jpg" alt="" width="1280" height="720">
+<span><strong>Call the touchdown</strong>4 seconds · Free in your browser</span>
+<b>Play →</b>
+</a>
 <div class="quick"><a href="christmas/?ct=pilot26#pilot">Practise the Kai Tak approach →</a><span>Choose <strong>Quick Flights → Kai Tak</strong> for The checkerboard.</span><a href="spot/">Play Spot the Runway in your browser →</a></div>
 <dialog id="player" aria-label="Assisted landing replay">
 <form method="dialog"><button class="close">Close ×</button></form>
@@ -89,7 +97,7 @@
 <output id="daily-status" role="status"></output></div>
 <div><p class="mark">World scores &nbsp; / &nbsp; Daily landing</p><h3>A new flight every day</h3>
 <p>For a place on the board, choose <strong>Home → Daily landing → Fly now</strong> in 27 LEFT. Assisted and Simulation have separate scores. Today’s flight changes at midnight UTC.</p>
-<p>The link opens a practice flight. <a href="christmas/">See the six Christmas challenges</a>.</p></div>
+<p>The link opens a practice flight. <a href="christmas/">See all 12 festive landings</a>.</p></div>
 </section>
 <section class="band" id="mac">
 <div>
@@ -144,7 +152,7 @@
 <span>© 2026 Chris Woodward</span><a href="iphone/">iPhone</a><a href="#ipad">iPad</a><a href="#mac">Mac</a><a href="press/">Press kit</a><a href="#support">Player support</a><a href="privacy.html">Privacy</a>
 <details><summary>Gameplay and map credits</summary>
 <p>27 LEFT. Edited, assisted gameplay and soundtrack. The 91 was a scripted run on Mac build 89. Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. © <a href="https://doi.org/10.5281/zenodo.7254221">ESA WorldCover project 2021</a>. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Terrain by Mapzen, NASA and USGS. Runways from OurAirports.</p></details>
-</footer>
+<a href="spot/QR-LICENSE.txt">QR licence</a></footer>
 </div>
 </body>
 </html>

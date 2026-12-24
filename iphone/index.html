@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#081421">
 <meta name="referrer" content="no-referrer">
-<script defer src="../campaign.js?v=xmas26"></script>
+<script defer src="../campaign.js?v=ny27"></script>
 <title>27 LEFT | Free flight simulator for iPhone and iPad</title>
 <meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=web-iphone&amp;mt=8">
 <meta name="description" content="Can you score 95 landing a 747 at Heathrow in the rain? Fly the new Cessna 172S, Concorde, the A380 and the Super Hornet too. All five aircraft are free.">
@@ -109,11 +109,18 @@ h1{font-size:clamp(25px,4.7vw,40px)}
 @media(max-width:600px){.hero{max-height:28svh}.play-now{font-size:15px;padding:7px}}
 </style>
 
+<link rel="stylesheet" href="../christmas/install.css?v=1">
+<script defer src="../spot/qr.js"></script>
+<script defer src="../christmas/install.js?v=1"></script>
 </head>
 <body>
 <header>
 <nav><img src="../icon.png" alt="" width="44" height="44"><b>27 LEFT</b><a href="../#support">Player support</a></nav>
-<a class="play-now" href="../touchdown/"><span>When do the wheels touch?</span> Play 4 seconds in your browser →</a>
+<a id="app-strip" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">
+<div><strong>27 LEFT · Flight Simulator</strong><span>Five aircraft. No ads or in-app purchases.</span></div>
+<b>Download free on the App Store ↗</b>
+<canvas id="app-qr" role="img" aria-label="Scan to download 27 LEFT free on the App Store" hidden></canvas>
+</a>
 <img class="hero" src="heathrow-day.webp" width="1640" height="754" fetchpriority="high" alt="Heathrow’s runway straight ahead through the 747’s rain-covered windscreen in 27 LEFT">
 </header>
 <main>
@@ -121,7 +128,7 @@ h1{font-size:clamp(25px,4.7vw,40px)}
 <div><p class="kicker" id="status">Heathrow 27L / Boeing 747-400</p>
 <h1>Can you score 95 in the rain?</h1>
 <p class="lead">Land the 747. Share your replay and see if a mate can beat your score.</p>
-<a href="../christmas/">Six Christmas landings</a> · <a href="../christmas/?ct=pilot26#pilot">Kai Tak practice →</a></div>
+<a href="../christmas/">Christmas to New Year</a> · <a href="../christmas/?ct=pilot26#pilot">Kai Tak practice →</a></div>
 <div class="action" id="download">
 <a id="store" aria-describedby="details" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Free on iPhone &amp; iPad <span aria-hidden="true">↗</span></a>
 <p id="details">iPhone with A17 Pro or later, or iPad with M-series or A17 Pro. iOS or iPadOS 26+. All five aircraft free. No ads or in-app purchases.</p>
@@ -304,6 +311,7 @@ h1{font-size:clamp(25px,4.7vw,40px)}
 </div></div></details>
 </div>
 </div>
+<a class="play-now" href="../touchdown/"><span>When do the wheels touch?</span> Play 4 seconds in your browser →</a>
 <div class="platforms">
   <div><a href="../#mac">Free Mac preview →</a><a href="../#ipad">iPad details →</a></div>
   <p><a href="#cessna">New in 2.0 · Cessna 172S over Oxfordshire ↓</a></p>
@@ -344,7 +352,7 @@ h1{font-size:clamp(25px,4.7vw,40px)}
 </main>
 <footer><p>27 LEFT is an independent flight game. The three gallery images were captured on an iPhone 17 Pro Max. The daytime Heathrow approach was captured on Mac using the iPhone game package. The film was recorded on Mac with a separate sound mix.</p>
 <p>Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Contains modified Copernicus Sentinel data 2024. New York aerial imagery © <a href="https://github.com/CityOfNewYork/nyc-geo-metadata/blob/main/Metadata/Metadata_AerialImagery.md">City of New York 2024</a>, adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="../notices.zip">Full credits</a>.</p>
-<p>Availability depends on your Apple Account country or region. &nbsp; <a href="../privacy.html">Privacy</a> &nbsp; <a href="../#support">Support</a> &nbsp; <a href="../press/">Press kit</a></p></footer>
+<p>Availability depends on your Apple Account country or region. &nbsp; <a href="../privacy.html">Privacy</a> &nbsp; <a href="../#support">Support</a> &nbsp; <a href="../press/">Press kit</a></p><a href="../spot/QR-LICENSE.txt">QR licence</a></footer>
 <script>
 (() => {
   const query = new URL(location.href).searchParams;
