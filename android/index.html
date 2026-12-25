@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0a1825">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
-<title>27 LEFT for Android | Google Play closed test</title>
-<meta name="description" content="Test 27 LEFT on Android. Land the A380 in Dubai and tell me how it handles on your phone. Google Play closed test, £4.99 UK or $4.99 US.">
+<title>27 LEFT flight simulator for Android | Google Play closed test</title>
+<meta name="description" content="Try five aircraft in 27 LEFT for Android. See the game, check your phone and request a Google Play closed test invite. £4.99 UK or $4.99 US. Stay opted in for 14 days.">
 <link rel="canonical" href="https://wudwerd.github.io/27-left/android/">
 <meta property="og:url" content="https://wudwerd.github.io/27-left/android/">
 <meta property="og:type" content="website">
@@ -21,22 +21,23 @@
 <link rel="icon" href="../icon.png">
 <link rel="preload" as="font" href="../spot/headline.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../landing.css">
-<link rel="stylesheet" href="test.css">
-<script defer src="test.js"></script>
+<link rel="stylesheet" href="test.css?v=2">
+<script defer src="test.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
 <nav class="top" aria-label="27 LEFT"><a class="logo" href="../"><img src="../icon.png" alt="" width="40" height="40">27 LEFT</a>
-<a href="#invite">Get an invite</a><a href="../#support">Support</a></nav>
+<a href="#invite">Ask for an invite</a><a href="../#support">Support</a></nav>
 <main>
 <section class="approach" aria-labelledby="challenge">
 <div class="brief">
 <p class="mark">27 LEFT 2.0 &nbsp; / &nbsp; Android</p>
 <h1 id="challenge">Land the A380<br><span>in Dubai</span></h1>
-<p class="lede">The crosswind is 12 knots. Can you get the wheels down in the first 600 metres?</p>
-<p class="terms">I’m looking for Android testers. Try a few flights, stay opted in for <strong>14 days</strong> and tell me how the A380 handles on your phone.</p>
+<p class="lede">12 knots of crosswind. The wheels have to touch down in the first 600 metres. Can you beat 93?</p>
+<p class="terms">I’m looking for Android players in the UK and US. Fly a few times, stay opted in for <strong>at least 14 days</strong> and tell me how it handles on your phone.</p>
 <div class="price"><strong>£4.99 UK &nbsp; / &nbsp; $4.99 US</strong><small>Google Play closed test. Testers buy the full game.</small></div>
 <div class="actions"><a class="btn" href="#invite">Ask for an invite ↓</a><button class="outline" hidden id="share" type="button">Share the test ↗</button></div>
+<p class="see-build"><a href="#android-build">See the Android screenshots</a></p>
 <output id="shared" role="status"></output>
 <input id="manual" aria-label="Test link to copy" readonly hidden>
 </div>
@@ -52,18 +53,37 @@
 <form method="dialog"><button class="close">Close ×</button></form>
 <video id="film" controls playsinline preload="none" poster="../dubai/poster.jpg" src="27-LEFT-Android.mp4" aria-label="An assisted A380 landing in Dubai captured on Mac"><track kind="captions" src="landing.vtt" srclang="en" label="English"></video>
 <p>93/100. The wheels touched down 494 metres in, one metre off the centreline. Filmed on Mac.</p>
+<a class="btn" id="film-invite" href="#invite">Ask for an Android invite</a>
 </dialog>
+<section class="build" id="android-build" aria-labelledby="included">
+<div class="build-head">
+<div><p class="mark">Android &nbsp; / &nbsp; Build 218</p><h2 id="included">Five aircraft. One purchase.</h2></div>
+<p>Fly the 747, A380, Concorde, F/A-18 Super Hornet and Cessna 172S. All eight Dubai flights are included. No adverts or in-app purchases.</p>
+</div>
+<div class="captures">
+<figure>
+<a href="kai-tak.webp" aria-label="Open the 747 approach at full size"><img src="kai-tak.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="A British Airways 747 banking right above Kowloon with the runway ahead and the touch controls visible"></a>
+<figcaption><strong>747-400</strong> &nbsp; / &nbsp; Final turn into Kai Tak</figcaption>
+</figure>
+<figure>
+<a href="banbury.webp" aria-label="Open the Cessna flight at full size"><img src="banbury.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="The Cessna heads for the first checkpoint above Oxford at sunset"></a>
+<figcaption><strong>Cessna 172S</strong> &nbsp; / &nbsp; Oxford to Banbury</figcaption>
+</figure>
+</div>
+<p class="capture-source">Both screenshots come from the Android build running in an emulator. The Dubai film was recorded on Mac.</p>
+</section>
 <section class="invite" id="invite" tabindex="-1" aria-labelledby="ask">
 <div>
 <p class="mark">Google Play &nbsp; / &nbsp; Closed test</p>
 <h2 id="ask">Fancy a go?</h2>
+<p class="requirement"><strong>UK or US Google Play account</strong> · £4.99 UK / $4.99 US<br>Android 10 or later, a 64-bit ARM device, touchscreen and Vulkan 1.1 level 1 support.</p>
 <p>Email me your <strong>phone model</strong>, <strong>Play Store country</strong> and the <strong>email address you use for Google Play</strong> so I can check your device and country for the test.</p>
-<p class="note">Keep those details private. If you’re invited, opt in using the same Google account. Buy the game through Google Play once you’re invited.</p>
+<p class="note">Keep those details private. If invited, use that Google account to opt in and buy the game on Google Play. Stay opted in for at least 14 days. I’d like to hear about any stutters, crashes or awkward controls.</p>
 </div>
 <div class="address">
 <p>Email Chris Woodward</p><strong id="email">chris@kw-pr.com</strong>
 <p>Subject &nbsp; <span id="subject">27 LEFT Android</span></p>
-<div class="actions"><button class="btn" id="copy" type="button" hidden>Copy email address</button></div>
+<div class="actions"><button class="btn" id="copy" type="button" hidden>Copy email address</button><button class="outline" id="copy-subject" type="button" hidden>Copy subject</button></div>
 <output id="copied" role="status"></output>
 </div>
 </section>

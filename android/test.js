@@ -6,22 +6,24 @@
     ['home','Home'],['iphone','iPhone'],['dubai','Dubai'],['christmas','Christmas'],
     ['kai','Kai Tak'],['spot','Spot'],['touchdown','Touchdown'],['press','Press'],
     ['280','280'],['concorde','Concorde'],['flight','Flight club'],['github','GitHub'],
-    ['tt','TikTok'],['ig','Instagram'],['yt','YouTube'],['protech','Protech'],['mate','Friend']
+    ['tt','TikTok'],['ig','Instagram'],['yt','YouTube'],['protech','Protech'],['mate','Friend'],
+    ['ytpost','YouTube post'],['ytshort','YouTube Short'],['ytprofile','YouTube profile']
   ]);
   const via = new URL(location.href).searchParams.getAll('via');
   if (via.length === 1 && sources.has(via[0])) get('subject').textContent += ' (' + sources.get(via[0]) + ')';
 
-  const copy = get('copy');
   if (navigator.clipboard?.writeText) {
-    copy.hidden = false;
-    copy.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(get('email').textContent);
-        get('copied').textContent = 'Address copied. Paste it into your email.';
-      } catch {
-        get('copied').textContent = 'Select the email address above to copy it.';
-      }
-    };
+    for (const [button, field, label] of [['copy','email','Address'],['copy-subject','subject','Subject']]) {
+      get(button).hidden = false;
+      get(button).onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(get(field).textContent);
+          get('copied').textContent = label + ' copied. Paste it into your email.';
+        } catch {
+          get('copied').textContent = 'Select the ' + label.toLowerCase() + ' above to copy it.';
+        }
+      };
+    }
   }
 
   const share = get('share');
@@ -59,5 +61,6 @@
       film.play().catch(() => {});
     };
     player.onclose = () => film.pause();
+    get('film-invite').onclick = () => player.close();
   }
 })();
