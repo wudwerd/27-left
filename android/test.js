@@ -6,7 +6,7 @@
     ['home','Home'],['iphone','iPhone'],['dubai','Dubai'],['christmas','Christmas'],
     ['kai','Kai Tak'],['spot','Spot'],['touchdown','Touchdown'],['press','Press'],
     ['280','280'],['concorde','Concorde'],['flight','Flight club'],['github','GitHub'],
-    ['ig','Instagram'],['yt','YouTube'],['protech','Protech'],['mate','Friend']
+    ['tt','TikTok'],['ig','Instagram'],['yt','YouTube'],['protech','Protech'],['mate','Friend']
   ]);
   const via = new URL(location.href).searchParams.getAll('via');
   if (via.length === 1 && sources.has(via[0])) get('subject').textContent += ' (' + sources.get(via[0]) + ')';
