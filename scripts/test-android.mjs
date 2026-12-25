@@ -24,7 +24,7 @@ function page(suffix = '', navigator = {}, dialog = false) {
 }
 test('Android requests are private, require the published price and link to the right clip', () => {
   const html = read('android/index.html');
-  for (const s of ['£4.99 UK', '$4.99 US', 'closed test', '14 days', 'phone model', 'Play Store country',
+  for (const s of ['Free for the first 20 testers', '£4.99 UK', '$4.99 US', 'India', 'closed test', '14 days', 'phone model', 'Play Store country',
     'chris@kw-pr.com', '27-LEFT-Android.mp4', 'Assisted flight on Mac', 'href="#invite"']) assert.ok(html.includes(s),s);
   assert.doesNotMatch(html, /mailto:|type="email"|play\.google\.com\/store/);
   assert.ok(read('sitemap.xml').includes('<loc>' + target + '</loc>'));
@@ -84,7 +84,7 @@ test('Only known sources affect the suggested subject. Shares omit private URL d
   const native = page('?via=ig#private',{share:async data=>{shared=data;}});
   await native.share.onclick();
   assert.equal(shared.url,target+'?via=mate');
-  assert.match(shared.text,/£4.99/);
+  assert.match(shared.text,/free for the first 20 testers/);
 });
 test('Entrances keep Apple links and select an Android invitation without redirecting',()=>{
   for (const dir of ['','iphone/','dubai/','kai-tak/','spot/','touchdown/','christmas/','280/','concorde/','concorde-flight-simulator/','fly/','press/']) {

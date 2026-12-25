@@ -35,7 +35,7 @@
     get('manual').hidden = true;
     if (navigator.share) {
       try {
-        await navigator.share({title:'27 LEFT for Android', text:'Fancy testing 27 LEFT on Android? It’s £4.99 UK or $4.99 US on Google Play. Stay opted in for 14 days and try a few flights.', url:link});
+        await navigator.share({title:'27 LEFT for Android', text:'Fancy testing 27 LEFT on Android? It’s free for the first 20 testers. Stay opted in for 14 days and try a few flights.', url:link});
         return;
       } catch (e) {
         if (e.name === 'AbortError') return;
