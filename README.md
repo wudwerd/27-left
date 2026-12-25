@@ -4,6 +4,8 @@
 
 I started it so I could fly Concorde with my son, and got a bit carried away.
 
+[Test 27 LEFT on Android](https://wudwerd.github.io/27-left/android/?via=github). Try the A380 approach into Dubai and tell me how it handles on your phone. It’s a Google Play closed test. Testers buy the game (£4.99 UK or $4.99 US) and stay opted in for 14 days.
+
 [Call the touchdown at Heathrow](https://wudwerd.github.io/27-left/touchdown/). Watch four seconds of a 747 landing and tap as the wheels touch. Play free in your browser on Android, iPhone or desktop.
 
 [Free Mac preview (Intel and Apple silicon)](https://github.com/wudwerd/27-left/releases/tag/mac-1.4-96) · [Mac controls](https://wudwerd.github.io/27-left/#mac) · [iPad compatibility](https://wudwerd.github.io/27-left/#ipad)
