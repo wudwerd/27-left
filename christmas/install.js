@@ -31,7 +31,7 @@
       if (flights[index] && direct) target.searchParams.set('ct','web-festive26');
       strip.href=target.href;
       strip.querySelector('strong').textContent=flights[index]?'Today’s landing in 27 LEFT':'27 LEFT · Flight Simulator';
-      strip.querySelector('span').textContent=flights[index]||'Five aircraft. No ads or in-app purchases.';
+      strip.querySelector('span').textContent=flights[index]||'Five aircraft. Free, with no ads.';
     }
     const canvas=document.getElementById('app-qr');
     if (!canvas || typeof qrcode!=='function') return;

@@ -23,7 +23,7 @@ I started it so I could fly Concorde with my son, and got a bit carried away.
 - [Press kit and Cessna screenshot](https://wudwerd.github.io/27-left/press/#cessna)
 - [Player support](https://wudwerd.github.io/27-left/#support)
 
-It has no ads and no in-app purchases. You'll need an iPhone 15 Pro, 15 Pro Max or a newer iPhone with an A17 Pro chip or later, running iOS 26 or later. On iPad you’ll need an M-series or A17 Pro chip and iPadOS 26 or later.
+It’s free, with no ads. You'll need an iPhone 15 Pro, 15 Pro Max or a newer iPhone with an A17 Pro chip or later, running iOS 26 or later. On iPad you’ll need an M-series or A17 Pro chip and iPadOS 26 or later.
 
 This repository holds the game's website, map data and licence notices. 27 LEFT is an independent flight game. No airline, airport or aircraft maker sponsors or endorses it.
 
