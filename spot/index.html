@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08131e">
+<meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=web-spot&amp;mt=8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://club-27-left.onrender.com/v1/spot/; style-src 'self' 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://club-27-left.onrender.com/v1/spot/ https://club-27-left.onrender.com/v1/interest; style-src 'self' 'unsafe-inline'">
 <title>Spot the runway | The Kai Tak challenge · 27 LEFT</title>
 <meta name="description" content="A 747 over Hong Kong. One tap. How quickly can you find the runway at Kai Tak? Play free in your browser and challenge a mate.">
 <link rel="canonical" href="https://wudwerd.github.io/27-left/spot/">
@@ -35,6 +36,9 @@ main:has(#install:not([hidden]))+footer .next-game{display:none}
 
 <link rel="stylesheet" href="../android/links.css">
 <script defer src="../android/links.js"></script>
+<link rel="stylesheet" href="../go/results.css">
+<script defer src="../go/route.js"></script>
+<script defer src="../go/results.js"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -71,7 +75,7 @@ main:has(#install:not([hidden]))+footer .next-game{display:none}
    <a href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-spot&amp;mt=8">iPhone</a>
    <a href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-spot&amp;mt=8">iPad</a>
    <a href="../#mac">Mac preview</a>
-   <a href="../android/?via=spot">Android test (paid)</a>
+   <a href="../android/?via=spot">Android closed test</a>
   </nav>
  </div>
 </section>
@@ -92,6 +96,7 @@ main:has(#install:not([hidden]))+footer .next-game{display:none}
    <button class="primary" id="challenge"><svg aria-hidden="true"><use href="#send"/></svg><span id="shareText">Challenge a mate</span></button>
    <button class="plain" id="retry"><svg aria-hidden="true"><use href="#again"/></svg>Try again</button>
   </div>
+  <div id="playerAccess" data-game="spot"></div>
   <div class="row">
    <a id="whatsapp" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#chat"/></svg>WhatsApp</a>
    <button id="copy"><svg aria-hidden="true"><use href="#links"/></svg>Copy link</button>
@@ -105,14 +110,14 @@ main:has(#install:not([hidden]))+footer .next-game{display:none}
  <div class="landing-copy">
   <h3 id="landing-title"><a href="../kai-tak/?ct=web-spot-result">Now land the 747 <svg aria-hidden="true"><use href="#chev"/></svg></a></h3>
   <p>In 27 LEFT, choose <strong>Kai Tak</strong> › <strong>The checkerboard</strong>.</p>
-  <a class="next-game" href="../touchdown/">4 seconds at Heathrow · Call the touchdown →</a>
+  <a class="access-score" href="../fly/#27L1-12-00000-091-86">Flight Club · Beat 91 at Kai Tak →</a>
+  <a class="next-game" href="../touchdown/">Call the touchdown at Heathrow →</a>
  </div>
  <nav class="downloads" aria-label="Get 27 LEFT">
   <a href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-spot-result&amp;mt=8" id="app" aria-describedby="requirements">iPhone &amp; iPad</a>
-  <a href="https://github.com/wudwerd/27-left/releases/download/mac-1.4-96/27-LEFT-Mac-1.4-96.zip" id="maczip" aria-label="Download the free Mac preview, version 1.4, 1.33 GB ZIP"><svg aria-hidden="true"><use href="#down"/></svg>Mac preview</a>
-  <span id="requirements">iOS or iPadOS 26+</span>
-  <span>Free · 1.4 ZIP · 1.33 GB</span>
-  <a class="play-invite" href="../android/?via=spot">Test 27 LEFT on Android · Paid ↗</a>
+  <a href="https://github.com/wudwerd/27-left/releases/download/mac-1.4-96/27-LEFT-Mac-1.4-96.zip" id="maczip" aria-label="Download the free Mac preview, version 1.4, 1.33 GB ZIP"><svg aria-hidden="true"><use href="#down"/></svg>Mac · 1.33 GB ZIP</a>
+  <span id="requirements">A17 Pro or later on iPhone, M-series or A17 Pro on iPad · OS 26+</span>
+  <a class="play-invite" href="../android/?via=spot">Join the Android closed test ↗</a>
   <a href="../?ct=web-spot-result#ipad" id="ipad">Check iPad compatibility</a>
  </nav>
 </section>

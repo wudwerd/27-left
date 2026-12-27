@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a1522">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=web-touchdown&amp;mt=8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://club-27-left.onrender.com/v1/touchdown/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://club-27-left.onrender.com/v1/touchdown/ https://club-27-left.onrender.com/v1/interest">
 <title>Call the touchdown | 27 LEFT · Free 747 landing game</title>
 <meta name="description" content="Watch four seconds of a Boeing 747 landing at Heathrow. Tap the instant the wheels touch. How many frames off were you? Play in your browser and challenge a mate.">
 <link rel="canonical" href="https://wudwerd.github.io/27-left/touchdown/">
@@ -24,11 +24,14 @@
 <link rel="stylesheet" href="touch.css?v=4">
 <script src="../campaign.js?v=ny27" defer></script>
 <script src="stats.js?v=2" defer></script>
-<script src="touch.js?v=4" defer></script>
+<script src="touch.js?v=5" defer></script>
 <script src="../spot/qr.js" defer></script>
 
 <link rel="stylesheet" href="../android/links.css">
 <script defer src="../android/links.js"></script>
+<link rel="stylesheet" href="../go/results.css">
+<script defer src="../go/route.js"></script>
+<script defer src="../go/results.js"></script>
 </head>
 <body>
 <header><a class="brand" href="../"><img src="../icon.png" width="34" height="34" alt="">27 LEFT</a>
@@ -52,14 +55,15 @@
 <h1 id="heading">Call the<br><em>touchdown</em></h1>
 <p id="instruction">Tap the instant the 747’s wheels touch the runway. Closest frame wins.</p>
 <div id="rival" hidden></div>
-<div id="top" hidden><a class="btn" id="topStore" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-touchdown&amp;mt=8"><span>Land it yourself, free</span><span aria-hidden="true">↗</span></a><small>iPhone 15 Pro or newer, or M-series iPad</small></div>
+<div id="top" hidden><a class="btn" id="topStore" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-touchdown&amp;mt=8"><span>Land it yourself, free</span><span aria-hidden="true">↗</span></a><small>A17 Pro or later on iPhone, M-series or A17 Pro on iPad · OS 26+</small></div>
 <div id="controls">
 <button id="primary" class="btn"><span id="label">Play now</span><span aria-hidden="true" id="symbol">▶</span></button>
 <button class="outline" id="retry" hidden>Try again</button>
 </div>
 <div id="results" hidden>
-<a class="play-invite" href="../android/?via=touchdown">Test 27 LEFT on Android · Paid ↗</a>
-<a class="takeoff" id="resultStore" aria-describedby="compatibility"><span>Fly this 747 free</span><span>iPhone &amp; iPad ↗</span></a>
+<div id="playerAccess" data-game="touchdown"></div>
+<a class="play-invite" href="../android/?via=touchdown">Join the Android closed test ↗</a>
+<a class="takeoff" id="resultStore" aria-describedby="compatibility"><span>Fly the 747 at Heathrow</span><span>Free on iOS ↗</span></a>
 <a class="takeoff" id="resultMac" hidden><span>Free Mac preview</span><span>1.33 GB ZIP ↓</span></a>
 <small id="installed" hidden>After installing, return here to <a id="openFlight">Open flight ↗</a></small>
 </div>
@@ -75,13 +79,13 @@
 </div>
 </section>
 <section id="download" aria-label="Download the full game">
-<div><span class="small">27 LEFT &nbsp; / &nbsp; Flight simulator</span><h2>Now land it yourself</h2><p>Fly the 747 into Heathrow on <strong>After the rain</strong>. Score <strong>90/100</strong> for gold.</p>
+<div><span class="small">27 LEFT &nbsp; / &nbsp; Flight simulator</span><h2>Now land it yourself</h2><p>Fly the 747 into Heathrow on <strong>After the rain</strong>. Gold starts at 90. Can you beat <strong>92/100</strong> on your first go?</p>
 <p class="guide">Once you’ve installed 27 LEFT, copy the flight code here. In the game, choose <strong>Flight club → Paste challenge → Fly the challenge</strong>.</p>
-<div class="handoff"><a id="fly" hidden href="left27://challenge/27L1-03-00000-090-80">Installed? Open the flight ↗</a><button id="flight">Copy flight code</button><a href="../#daily">Today’s flight →</a></div>
-<p id="flyNote" role="status"></p><textarea id="manual" aria-label="Flight code" readonly rows="1" hidden>27L1-03-00000-090-80</textarea></div>
+<div class="handoff"><a id="fly" hidden href="left27://challenge/27L1-03-00000-092-94">Installed? Open the flight ↗</a><button id="flight">Copy flight code</button><a href="../#daily">Today’s flight →</a></div>
+<p id="flyNote" role="status"></p><textarea id="manual" aria-label="Flight code" readonly rows="1" hidden>27L1-03-00000-092-94</textarea></div>
 <nav><a id="iphone" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-touchdown&amp;mt=8">Free on iPhone &amp; iPad ↗</a><a id="mac" href="https://github.com/wudwerd/27-left/releases/download/mac-1.4-96/27-LEFT-Mac-1.4-96.zip">Free Mac preview ↓</a>
-<a class="play-invite" href="../android/?via=touchdown">Android · Paid closed test →</a>
-<small id="compatibility">Compatible iPhones and iPads with iOS or iPadOS 26 or later.<br><a href="../#ipad">Check compatibility</a> &nbsp; · &nbsp; Mac ZIP, 1.33 GB</small></nav>
+<a class="play-invite" href="../android/?via=touchdown">Android closed test →</a>
+<small id="compatibility">iPhone with A17 Pro or later, or iPad with an M-series or A17 Pro chip. Requires iOS or iPadOS 26 or later.<br><a href="../#ipad">Check compatibility</a> &nbsp; · &nbsp; Mac ZIP, 1.33 GB</small></nav>
 </section>
 </main>
 <footer><a href="../spot/">Play Spot the Runway →</a><a href="../christmas/">Christmas to New Year →</a><button id="counts" hidden aria-label="Anonymous counts" aria-pressed="false">Stats off</button><a href="../privacy.html#touchdown">Privacy</a><button id="credits">Credits</button></footer>

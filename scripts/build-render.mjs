@@ -18,7 +18,7 @@ const write = (name, data) => {
 };
 
 // Copy public resources only. Skip build scripts, local settings and repository metadata.
-const folders = new Set(['android','iphone','spot','kai-tak','280','concorde','concorde-flight-simulator','dubai','fly','touchdown','replay','christmas','press']);
+const folders = new Set(['go','android','iphone','spot','kai-tak','280','concorde','concorde-flight-simulator','dubai','fly','touchdown','replay','christmas','press']);
 const types = new Set(['.png','.webp','.jpg','.woff2','.css','.js','.mp4','.vtt','.zip','.gif']);
 const files = new Set();
 function collect(dir = '') {
@@ -88,7 +88,13 @@ for (const file of files) {
     assert(files.has(target), file+' references missing '+target);
     if (u.hash && output.has(target)) {
       const id = decodeURIComponent(u.hash.slice(1));
-      assert(output.get(target).includes('id="'+id+'"'),file+' references missing '+target+'#'+id);
+      // Practice codes in the Flight Club fragment are interpreted by fly.js.
+      const code = target === 'fly/index.html' && /^27L1-(\d{2})-00000-(\d{3})-(\d{2})$/.exec(id);
+      if (code) {
+        const [job,score,check] = code.slice(1).map(Number);
+        assert(job <= 25 && job !== 8 &&
+          score > 0 && score <= 100 && (job*43+score*7)%97 === check, file+' invalid Flight Club target');
+      } else assert(output.get(target).includes('id="'+id+'"'),file+' references missing '+target+'#'+id);
     }
     checked++;
   }

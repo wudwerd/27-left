@@ -50,6 +50,10 @@ test('Render publishes both landing URLs and validates links before replacing th
   assert.ok(read('dist/privacy.html').includes('https://render.com/privacy'));
   assert.ok(read('dist/replay/index.html').includes('location.replace("https://wudwerd.github.io/27-left/replay/"+location.hash)'));
   for (const name of ['scripts', 'iphone/.local.js', '.git']) assert.ok(!existsSync(path('dist/'+name)));
+  const go = read('dist/go/index.html');
+  assert.ok(go.includes('href="https://wudwerd.github.io/27-left/spot/"'));
+  assert.ok(go.includes('href="/support.html#mac"'));
+  assert.ok(go.includes('src="/go/route.js"'));
   const original = read('dist/index.html');
   const source = read('iphone/index.html');
   const marker = 'dist/previous-release';
@@ -60,6 +64,7 @@ test('Render publishes both landing URLs and validates links before replacing th
   for (const [broken, cause] of [
     [source.replaceAll('../#support','../#missing'), /Check support link/],
     [source+'<a href="../#deleted">Test</a>',/missing support.html#deleted/],
+    [source+'<a href="../fly/#27L1-12-00000-091-99">Test</a>',/invalid Flight Club target/],
     [source+'<img src="missing.jpg">',/missing iphone\/missing.jpg/]
   ]) {
     writeFileSync(path('iphone/index.html'),broken);
