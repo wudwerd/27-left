@@ -250,7 +250,7 @@
     $('resultMac').hidden = false;
   }
   $('flight').onclick = async ()=>{
-    const guide='In 27 LEFT, choose Flight club → Paste challenge → Fly the challenge. The score to beat is 92/100.';
+    const guide='In 27 LEFT, choose Flight club → Paste challenge → Fly the challenge. The score to beat is '+$('targetScore').textContent+'.';
     const code=$('manual');
     try {
       await navigator.clipboard.writeText(code.value);

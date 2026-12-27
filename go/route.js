@@ -8,8 +8,11 @@
   const platform = old ? 'older' : mobile ? 'apple' : mac ? 'desktop' :
     /Android/i.test(ua) ? 'android' : 'other';
   document.documentElement.dataset.platform = platform;
+  const tags = new URL(location.href).searchParams.getAll('ct');
+  const rematch = tags.length === 1 && /^(?:tt|ig|yt)-heathrow98$/.test(tags[0]);
+  if (rematch) document.documentElement.dataset.flight = 'heathrow98';
   if (!document.getElementById('deviceLinks')) return;
-  const destination = ['apple','desktop'].includes(platform) ? platform : 'browser';
+  const destination = ['apple','desktop'].includes(platform) ? platform : rematch ? 'heathrow' : 'browser';
   // Only follow our fixed links after campaign.js has applied an approved tag.
   if (!new URL(location.href).searchParams.has('choose')) {
     location.replace(document.getElementById(destination).href);

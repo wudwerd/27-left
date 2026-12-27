@@ -65,3 +65,12 @@ test('the challenge targets survive both game pages and match the Flight Club ch
     }
   }
 });
+test('the Heathrow film opens its own browser game or a tagged store page',()=>{
+  for (const channel of ['tt','ig','yt']) {
+    const tag=channel+'-heathrow98';
+    const params='?ct='+tag+'&next=wrong#private';
+    assert.equal(follow('Android',4,params),root+'touchdown/?ct='+tag);
+    assert.equal(follow('iPhone',5,params),'https://apps.apple.com/app/id6847284000?pt=120290037&ct='+tag+'&mt=8');
+  }
+  assert.equal(follow('Android',5,'?ct=yt-heathrow98&ct=bad'),root+'spot/');
+});

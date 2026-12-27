@@ -52,7 +52,8 @@ async function play(browser,name,userAgent,width,height,game,scenario) {
   });
   try {
     const el=selector=>page.locator(selector);
-    await page.goto(site+game+'/?ct=yt-profile&ignored=123#private',{waitUntil:'domcontentloaded'});
+    const rematch = name==='android' && !spot;
+    await page.goto(site+game+'/?ct='+(rematch?'tt-heathrow98':'yt-profile')+'&ignored=123#private',{waitUntil:'domcontentloaded'});
     assert.equal(checks,0);
     await el(spot?'#start':'#primary').click();
     await page.waitForFunction(id=>document.querySelector(id).currentTime>.22,spot?'#film':'#video');
@@ -60,8 +61,10 @@ async function play(browser,name,userAgent,width,height,game,scenario) {
     await el(spot?'#result':'#results').waitFor();
     if(spot) assert.match(await el('.access-score').getAttribute('href'),/fly\/\?ct=yt-profile#27L1-12-00000-091-86$/);
     else {
-      assert.equal(await el('#manual').inputValue(),'27L1-03-00000-092-94');
-      assert.equal(await el('#openFlight').getAttribute('href'),'left27://challenge/27L1-03-00000-092-94');
+      const code=rematch?'27L1-03-00000-098-39':'27L1-03-00000-092-94';
+      assert.equal(await el('#manual').inputValue(),code);
+      assert.equal(await el('#openFlight').getAttribute('href'),'left27://challenge/'+code);
+      assert.equal(await el('#targetScore').textContent(),rematch?'98/100':'92/100');
     }
     const panel=el('#playerAccess details');
     if (scenario==='unavailable') {

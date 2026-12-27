@@ -23,6 +23,12 @@
     if (mac) button('Fly Kai Tak in the free Mac preview · 1.33 GB ZIP ↓', get('maczip'));
     if (android) button('Join the Android closed test →', document.querySelector('.downloads .play-invite'));
   } else {
+    if (document.documentElement.dataset.flight === 'heathrow98') {
+      const code = '27L1-03-00000-098-39';
+      get('manual').value = code;
+      get('targetScore').textContent = '98/100';
+      get('openFlight').href = get('fly').href = 'left27://challenge/' + code;
+    }
     // Keep the original tap counters and the secondary platform links below.
     get('resultStore').hidden = !apple;
     get('resultMac').hidden = !mac;
