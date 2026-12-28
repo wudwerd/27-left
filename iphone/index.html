@@ -8,10 +8,10 @@
 <script defer src="../campaign.js?v=ny27"></script>
 <title>27 LEFT | Free flight simulator for iPhone and iPad</title>
 <meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=web-iphone&amp;mt=8">
-<meta name="description" content="Can you score 95 landing a 747 at Heathrow in the rain? Fly the new Cessna 172S, Concorde, the A380 and the Super Hornet too. All five aircraft are free.">
+<meta name="description" content="Land a 747 at Heathrow in the rain. Try Oxford to Heathrow free in a Cessna 172S. One optional World Flight purchase opens the other routes on iPhone and iPad.">
 <link rel="canonical" href="https://wudwerd.github.io/27-left/iphone/">
 <meta property="og:title" content="27 LEFT for iPhone and iPad">
-<meta property="og:description" content="Land a 747 in the rain at Heathrow or fly a Cessna 172S over Oxfordshire. All five aircraft are free.">
+<meta property="og:description" content="Land a 747 at Heathrow in the rain. Try Oxford to Heathrow free in a Cessna 172S. One optional World Flight purchase opens the other routes on iPhone and iPad.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://wudwerd.github.io/27-left/iphone/heathrow-day.webp">
 <meta property="og:image:alt" content="The 747 on final approach to Heathrow in the rain in 27 LEFT">
@@ -107,6 +107,18 @@ h1{font-size:clamp(25px,4.7vw,40px)}
 .play-now span{color:var(--paper)}
 .play-now:hover{text-decoration:underline}
 @media(max-width:600px){.hero{max-height:28svh}.play-now{font-size:15px;padding:7px}}
+#world-flight{scroll-margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px 6%;padding-block:clamp(32px,5vw,64px);border-top:1px solid #32475b}
+#world-flight h2{font-size:clamp(36px,4.4vw,56px);line-height:1.02;letter-spacing:-.025em;margin:12px 0 16px;text-wrap:balance}
+#world-flight p:not(.mark):not(.kicker){color:#d5e3ef;font-size:17px;line-height:1.48;max-width:52ch}
+#world-flight strong{color:#fff}
+#world-flight .route{border-top:1px solid #496174;padding:16px 0}
+#world-flight .route:last-child{padding-bottom:0}
+#world-flight h3{font:700 18px/1.35 system-ui,sans-serif;color:#8af6ce;margin:0 0 7px;letter-spacing:-.02em}
+#world-flight .route:last-child h3{color:#ffa580}
+#world-flight .fare,#world-flight .returning{margin:12px 0 0}
+#world-flight .get{display:inline-flex;align-items:center;min-height:48px;margin-top:18px;padding:12px 18px;background:#8af6ce;color:#071623;font:750 16px/1.35 system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;border-radius:9px}
+#world-flight .get:hover{background:#c7ffe9}
+@media(max-width:760px){#world-flight{grid-template-columns:minmax(0,1fr);gap:24px}#world-flight .route p{font-size:16px}}
 </style>
 
 <link rel="stylesheet" href="../christmas/install.css?v=1">
@@ -119,9 +131,9 @@ h1{font-size:clamp(25px,4.7vw,40px)}
 <body>
 <header>
 <nav><img src="../icon.png" alt="" width="44" height="44"><b>27 LEFT</b><a href="../#support">Player support</a></nav>
-<a class="play-invite play-bar" href="../android/?via=iphone"><span>Test 27 LEFT on Android →</span><small>Google Play · Free for the first 20 testers · 14 days</small></a>
+<a class="play-invite play-bar" href="../android/?via=iphone"><span>Android closed test →</span><small>Google Play · By invitation</small></a>
 <a id="app-strip" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">
-<div><strong>27 LEFT · Flight Simulator</strong><span>Five aircraft. Free, with no ads.</span></div>
+<div><strong>27 LEFT · Flight Simulator</strong><span>Five free aircraft. No ads. Optional World Flight unlock.</span></div>
 <b>Download free on the App Store ↗</b>
 <canvas id="app-qr" role="img" aria-label="Scan to download 27 LEFT free on the App Store" hidden></canvas>
 </a>
@@ -135,7 +147,7 @@ h1{font-size:clamp(25px,4.7vw,40px)}
 <a href="../christmas/">Christmas to New Year</a> · <a href="../christmas/?ct=pilot26#pilot">Kai Tak practice →</a></div>
 <div class="action" id="download">
 <a id="store" aria-describedby="details" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-iphone&amp;mt=8">Free on iPhone &amp; iPad <span aria-hidden="true">↗</span></a>
-<p id="details">iPhone with A17 Pro or later, or iPad with M-series or A17 Pro. iOS or iPadOS 26+. All five aircraft free. No ads.</p>
+<p id="details">iPhone with A17 Pro or later, or iPad with M-series or A17 Pro. iOS or iPadOS 26+. Five free aircraft. No ads.<br><a href="#world-flight">Optional World Flight · £4.99 UK / $4.99 US ↓</a></p>
 <details class="shortcuts"><summary>Choose a country or region</summary><div class="market" id="market" role="group" aria-label="App Store links">
 <input type="search" id="find-market" hidden aria-label="Find a country or region" placeholder="Find a country or region" autocomplete="off" spellcheck="false">
 <div class="regions">
@@ -318,8 +330,24 @@ h1{font-size:clamp(25px,4.7vw,40px)}
 <a class="play-now" href="../touchdown/"><span>When do the wheels touch?</span> Play 4 seconds in your browser →</a>
 <div class="platforms">
   <div><a href="../#mac">Free Mac preview →</a><a href="../#ipad">iPad details →</a></div>
-  <p><a href="#cessna">New in 2.0 · Cessna 172S over Oxfordshire ↓</a></p>
+  <p><a href="#cessna">Cessna 172S over Oxfordshire ↓</a></p>
 </div>
+<section id="world-flight" aria-labelledby="wf-title">
+<div>
+<p class="kicker">World Flight &nbsp; / &nbsp; iPhone and iPad</p>
+<h2 id="wf-title">Where would you land next?</h2>
+<p>Start three miles from Heathrow in a Cessna 172S. Fly the approach free. Then plan a route of your own from 12,680 airfields. Jets need longer runways.</p>
+<p class="fare"><strong>One payment unlocks the other routes.</strong> £4.99 in the UK or $4.99 in the US. No subscription.</p>
+<a id="wf-store" class="get" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-wf-phone&amp;mt=8">Fly Heathrow free ↗</a>
+</div>
+<div>
+<div class="route"><h3>01 &nbsp; Oxford to Heathrow · Free</h3>
+<p>From Home, choose <strong>World flight → Oxford → Final approach</strong>. Can you land on runway 27L and beat 81 out of 100?</p></div>
+<div class="route"><h3>02 &nbsp; JFK to LaGuardia · Paid</h3>
+<p>On the scorecard, tap <strong>Edit route → New York</strong>. Check for <strong>KJFK → KLGA</strong>, then tap <strong>Final approach</strong> to see the price. After unlocking, tap it again to fly.</p>
+<p class="returning"><strong>Already playing?</strong> From Home, go straight to <strong>World flight → New York → Final approach</strong>.</p></div>
+</div>
+</section>
 <section id="heathrow" aria-labelledby="question">
   <div class="brief">
     <div><p class="kicker">Heathrow landing challenge &nbsp; / &nbsp; 27L</p>
@@ -335,7 +363,7 @@ h1{font-size:clamp(25px,4.7vw,40px)}
   <div class="challenge-foot"><span>Tag 27 LEFT on <a href="https://www.instagram.com/fly27left/">Instagram</a> or <a href="https://www.tiktok.com/@27.left">TikTok</a>.</span><a href="#download">Free on iPhone &amp; iPad ↑</a></div>
 </section>
 <section id="cessna" aria-labelledby="cessna-title">
-  <div><p class="kicker">New in 2.0 / Cessna 172S</p>
+  <div><p class="kicker">Free flight / Cessna 172S</p>
   <h2 id="cessna-title">Oxford to Banbury</h2>
   <p class="lead">Fly the Cessna 172S from Oxford to Banbury. For a shorter run, start at Adderbury. Can you get all five checkpoints on your first go?</p>
   <a class="download" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-cessna&amp;mt=8">Fly the Cessna free ↗</a></div>
@@ -381,6 +409,8 @@ h1{font-size:clamp(25px,4.7vw,40px)}
       const destination = new URL(a.href);
       destination.searchParams.set('ct', 'web-cessna');
       cessna.href = destination.href;
+      destination.searchParams.set('ct', 'web-wf-phone');
+      document.getElementById('wf-store').href = destination.href;
     }
     return {a, region, text: normal(a.textContent + ' ' + (aliases[region] || ''))};
   });

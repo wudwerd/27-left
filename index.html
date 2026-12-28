@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>27 LEFT | Flight simulator for iPhone, iPad and Mac. Android closed test</title>
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Can you beat 91 at Kai Tak in a 747? 27 LEFT 2.0 adds the Cessna 172S over Oxfordshire. Free on compatible iPhones and iPads. Separate Mac preview.">
+<meta name="description" content="Can you beat 91 in a 747 at Kai Tak? Try Oxford to Heathrow free in a Cessna 172S. One optional World Flight purchase opens the other routes on iPhone and iPad.">
 <meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=web-home&amp;mt=8">
 <meta property="og:title" content="One go at Kai Tak | 27 LEFT">
-<meta property="og:description" content="Can you beat 91 at Kai Tak in a 747? 27 LEFT 2.0 adds the Cessna 172S over Oxfordshire. Free on compatible iPhones and iPads. Separate Mac preview.">
+<meta property="og:description" content="Can you beat 91 in a 747 at Kai Tak? Try Oxford to Heathrow free in a Cessna 172S. One optional World Flight purchase opens the other routes on iPhone and iPad.">
 <meta property="og:image" content="https://wudwerd.github.io/27-left/spot/approach.jpg">
 <meta property="og:image:alt" content="A 747 banks over Kowloon on the way into Kai Tak in 27 LEFT">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,6 +27,18 @@
 @media(max-width:639px) and (max-height:720px){.hero{--h:clamp(104px,20svh,144px)}.intro{padding-top:calc(var(--h) + 6px)}}
 #daily h3{font:800 clamp(32px,3vw,40px)/1 var(--display);text-transform:uppercase;margin:12px 0}
 #daily .actions{margin-bottom:6px}#daily textarea{width:100%;color:white;background:#183248}
+#world-flight{scroll-margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px 6%;padding-block:clamp(32px,5vw,64px);border-top:1px solid #32475b}
+#world-flight h2{font-size:clamp(36px,4.4vw,56px);line-height:1.02;letter-spacing:-.025em;margin:12px 0 16px;text-wrap:balance}
+#world-flight p:not(.mark):not(.kicker){color:#d5e3ef;font-size:17px;line-height:1.48;max-width:52ch}
+#world-flight strong{color:#fff}
+#world-flight .route{border-top:1px solid #496174;padding:16px 0}
+#world-flight .route:last-child{padding-bottom:0}
+#world-flight h3{font:700 18px/1.35 system-ui,sans-serif;color:#8af6ce;margin:0 0 7px;letter-spacing:-.02em}
+#world-flight .route:last-child h3{color:#ffa580}
+#world-flight .fare,#world-flight .returning{margin:12px 0 0}
+#world-flight .get{display:inline-flex;align-items:center;min-height:48px;margin-top:18px;padding:12px 18px;background:#8af6ce;color:#071623;font:750 16px/1.35 system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;border-radius:9px}
+#world-flight .get:hover{background:#c7ffe9}
+@media(max-width:760px){#world-flight{grid-template-columns:minmax(0,1fr);gap:24px}#world-flight .route p{font-size:16px}}
 </style>
 <script defer src="campaign.js?v=ny27"></script>
 <script defer src="challenge.js?v=td1"></script>
@@ -46,9 +58,9 @@
 <a href="#ipad">iPad</a><a href="#mac">Mac</a><a href="#support">Support</a>
 </nav>
 <main>
-<a class="play-invite play-bar" href="android/?via=home"><span>Test 27 LEFT on Android →</span><small>Google Play · Free for the first 20 testers · 14 days</small></a>
+<a class="play-invite play-bar" href="android/?via=home"><span>Android closed test →</span><small>Google Play · By invitation</small></a>
 <a id="app-strip" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-home&amp;mt=8">
-<div><strong>27 LEFT · Flight Simulator</strong><span>Five aircraft. Free, with no ads.</span></div>
+<div><strong>27 LEFT · Flight Simulator</strong><span>Five free aircraft. No ads. Optional World Flight unlock.</span></div>
 <b>Download free on the App Store ↗</b>
 <canvas id="app-qr" role="img" aria-label="Scan to download 27 LEFT free on the App Store" hidden></canvas>
 </a>
@@ -62,9 +74,9 @@
 <a class="btn" id="app" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-home&amp;mt=8"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 19h4"/></svg>Free on iPhone &amp; iPad</a>
 <a class="outline" id="maczip" href="https://github.com/wudwerd/27-left/releases/download/mac-1.4-96/27-LEFT-Mac-1.4-96.zip" aria-label="Download the free Mac preview, version 1.4, 1.33 GB ZIP"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Download for Mac</a>
 </div>
-<small>Five free aircraft on compatible iPhones and iPads · iOS or iPadOS 26+<br><a href="#ipad">Check iPad compatibility</a> &nbsp; · &nbsp; <a href="#mac">Mac preview 1.4, 1.33 GB</a></small>
+<small>iPhone with A17 Pro or later, or compatible iPad · iOS or iPadOS 26+<br><a href="#world-flight">Optional World Flight · £4.99 UK / $4.99 US ↓</a><br><a href="#ipad">Check iPad compatibility</a> &nbsp; · &nbsp; <a href="#mac">Mac preview 1.4, 1.33 GB</a></small>
 <div class="secondary">
-<a href="#cessna">New in 2.0 · Cessna 172S ↓</a>
+<a href="#cessna">Cessna 172S ↓</a>
 <a href="christmas/">Christmas to New Year →</a>
 <button class="share" hidden id="send"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V2m-5 5 5-5 5 5M7 10H3v12h18V10h-4"/></svg>Challenge a mate</button>
 <a href="kai-tak/#make">Share your score →</a>
@@ -85,8 +97,24 @@
 <video controls playsinline preload="none" id="film" poster="kai-tak/turn91.jpg" src="kai-tak/turn91.mp4" aria-label="A 747 turns over Kowloon and scores 91 out of 100 at Kai Tak, with music and effects."></video>
 <p>91/100, 0.6 m off centre. Scripted, assisted flight in Mac build 89.</p>
 </dialog>
+<section id="world-flight" aria-labelledby="wf-title">
+<div>
+<p class="mark">World Flight &nbsp; / &nbsp; iPhone and iPad</p>
+<h2 id="wf-title">Where would you land next?</h2>
+<p>Start three miles from Heathrow in a Cessna 172S. Fly the approach free. Then plan a route of your own from 12,680 airfields. Jets need longer runways.</p>
+<p class="fare"><strong>One payment unlocks the other routes.</strong> £4.99 in the UK or $4.99 in the US. No subscription.</p>
+<a id="wf-store" class="get" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-wf-home&amp;mt=8">Fly Heathrow free ↗</a>
+</div>
+<div>
+<div class="route"><h3>01 &nbsp; Oxford to Heathrow · Free</h3>
+<p>From Home, choose <strong>World flight → Oxford → Final approach</strong>. Can you land on runway 27L and beat 81 out of 100?</p></div>
+<div class="route"><h3>02 &nbsp; JFK to LaGuardia · Paid</h3>
+<p>On the scorecard, tap <strong>Edit route → New York</strong>. Check for <strong>KJFK → KLGA</strong>, then tap <strong>Final approach</strong> to see the price. After unlocking, tap it again to fly.</p>
+<p class="returning"><strong>Already playing?</strong> From Home, go straight to <strong>World flight → New York → Final approach</strong>.</p></div>
+</div>
+</section>
 <section class="band" id="cessna" aria-labelledby="cessna-title">
-<div><p class="mark">New in 2.0 &nbsp; / &nbsp; iPhone and iPad</p>
+<div><p class="mark">Free flight &nbsp; / &nbsp; iPhone and iPad</p>
 <h2 id="cessna-title">Oxford to Banbury</h2>
 <p>Fly the Cessna 172S from Oxford to Banbury. For a shorter run, start at Adderbury. Can you get all five checkpoints on your first go?</p>
 <div class="actions"><a class="btn" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-cessna&amp;mt=8">Fly the Cessna free</a></div>
@@ -122,7 +150,7 @@
 <p>Go again <kbd>R</kbd></p>
 </div></section>
 <section class="band" id="ipad">
-<div><p class="mark">iPad &nbsp; / &nbsp; Version 2.0</p>
+<div><p class="mark">iPad &nbsp; / &nbsp; Version 2.1</p>
 <h2>On final in the 747</h2>
 <p>27 LEFT needs iPadOS 26 or later and an iPad with an M-series or A17 Pro chip. The <strong>iPad (A16)</strong> can’t install the current version.</p>
 <p>You can also <a href="touchdown/">try the free Heathrow timing game in Safari</a>. Watch the 747 and tap when the wheels touch. No download or sign-up.</p>
