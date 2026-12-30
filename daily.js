@@ -12,12 +12,14 @@
     const job=rotation[((day-20805)%rotation.length+rotation.length)%rotation.length];
     const name=title[job], place=job<11?'Heathrow':job<16?'Kai Tak':job<21?'St Maarten':'Barbados';
     const jet=[2,4,7,9,21,23,25].includes(job)?'Concorde':'the 747';
-    const code='27L1-'+String(job).padStart(2,'0')+'-00000-090-'+String((job*43+90*7)%97).padStart(2,'0');
+    const target=day===Date.UTC(2026,11,31)/86400000?75:90;
+    const code='27L1-'+String(job).padStart(2,'0')+'-00000-'+String(target).padStart(3,'0')+'-'+String((job*43+target*7)%97).padStart(2,'0');
     url='https://wudwerd.github.io/27-left/fly/#'+code;
-    text='Can you score 90 at '+place+' first go? Fly '+jet+' in 27 LEFT. Choose '+name+'.';
+    text=(target===75?'Can you beat 75 at ':'Can you score 90 at ')+place+' first go? Fly '+jet+' in 27 LEFT. Choose '+name+'.';
     $('today').textContent='Today’s flight  /  '+new Date(ms).toLocaleDateString('en-GB',{timeZone:'UTC',month:'long',day:'numeric'});
     $('daily-heading').textContent=name;
-    $('daily-intro').textContent='Land '+jet+' at '+place+'. Aim for 90 out of 100 on your first go. Closest to the centreline wins a tie.';
+    $('daily-intro').textContent='Land '+jet+' at '+place+(target===75?'. Can you beat 75 first go?':'. Aim for 90 out of 100 on your first go. Closest to the centreline wins a tie.');
+    $('daily-play').textContent=target===75?'Beat 75':'Try for 90';
     $('daily-play').href='fly/?ct=daily-flight#'+code;
     $('daily-manual').hidden=true;
     $('daily-status').textContent='';

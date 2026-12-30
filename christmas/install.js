@@ -15,7 +15,11 @@
     'Bring Concorde into Barbados at night.',
     'Keep the 747 on the centreline at Heathrow.',
     'Can you beat 75 in the 747 at Kai Tak? Play free before midnight GMT. Home → Daily landing → Fly now.',
-    'First landing of the year. A 747 in a tropical squall.'
+    'First landing of the year. A 747 in a tropical squall.',
+    'Land a 747 at Heathrow as the sun goes down.',
+    'Bring the 747 over Maho Beach at St Maarten.',
+    'Land Concorde at Heathrow in the rain.',
+    'One go in the 747 on a wet runway at Heathrow.'
   ];
   const start = Date.UTC(2026,11,25), day = 86400000;
   let last, timer;
@@ -28,7 +32,7 @@
     last=index;
     const target = new URL(destination);
     if (strip) {
-      if (flights[index] && direct) target.searchParams.set('ct',index===6?'web-kaitak75':'web-festive26');
+      if (flights[index] && direct) target.searchParams.set('ct',index===6?'web-kaitak75':index>=5?'ny27':'web-festive26');
       strip.href=target.href;
       strip.querySelector('strong').textContent=flights[index]?'Today’s landing in 27 LEFT':'27 LEFT · Flight Simulator';
       strip.querySelector('span').textContent=flights[index]||'Five aircraft. Free, with no ads.';

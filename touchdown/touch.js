@@ -14,7 +14,7 @@
     ? {delta:+incoming[1],first:incoming[2]==='f'} : null;
   let invited = !!rival, opened = false;
   window.addEventListener('hashchange',()=>location.reload());
-  let phase, round = 0, best, result, target, sentence, showedMarker;
+  let phase, round = 0, firstTap, best, result, target, sentence, showedMarker;
   let history = [], handle, timer, blockClick = false;
   const frames = n => Math.abs(n) + (Math.abs(n) === 1 ? ' frame' : ' frames');
   const call = n => n === 0 ? 'Dead on' : frames(n) + (n < 0 ? ' early' : ' late');
@@ -36,6 +36,7 @@
   function note(text='') { $('note').textContent = text; }
   function ready(message='') {
     setPhase('ready');
+    $('topStore').href = $('iphone').href;
     display($('cover'));
     $('cover').src = 'hero.jpg';
     $('tag').textContent = 'LHR  /  27L';
@@ -132,6 +133,7 @@
     const shown = history.slice().reverse().find(([at])=>at<=time);
     const frame = Math.max(0,Math.min(last,shown ? shown[1] : Math.round(film.currentTime * fps)));
     setPhase('result');
+    $('topStore').href = $('resultStore').href;
     stop();
     result = frame - marker;
     round++;
@@ -147,13 +149,17 @@
       },{once:true});
       film.currentTime = (frame+.2)/fps;
     }
+    if (round===1) firstTap=result;
     if (best==null || Math.abs(result)<Math.abs(best)) best = result;
     const diff = rival && Math.abs(rival.delta)-Math.abs(result);
     $('kicker').textContent = (round===1 ? 'First go' : 'Go '+round)+'  /  '+(rival ? (diff===0 ? 'Draw' : diff>0 ? 'You won' : 'You lost') : Math.abs(result)<=3 ? 'On target' : 'Heathrow');
     $('heading').innerHTML = (result ? frames(result) : 'Dead')+' <br><em>'+(result ? (result<0 ? 'early' : 'late') : 'on')+'</em>';
     $('instruction').textContent = rival ? (diff===0 ? 'Level. Time for a rematch?' : (diff>0 ? 'You were closer by ' : 'They were closer by ')+frames(diff)+'.') :
       (result===0 ? 'You caught the first puff of tyre smoke. Can a mate match it?' : 'That’s '+Math.round(Math.abs(result)*1000/fps)+' ms from touchdown. Can a mate get closer?');
-    $('hint').textContent = 'Best this round  ·  '+call(best);
+    $('hint').textContent = (round>1 ? 'First go · '+(firstTap==null?'Missed':call(firstTap))+' · ' : '')+'Best · '+call(best);
+    $('coach').textContent = result===0 ? 'Exactly on the smoke. Can you land the 747 yourself?' :
+      result<0 ? 'Early. Wait for the first puff of smoke from the main wheels.' :
+      'Late. Watch the main wheels and tap as the first smoke appears.';
     $('pass').textContent = navigator.maxTouchPoints ? 'Pass to a mate →' : 'Let a mate try here →';
     $('review').hidden = $('results').hidden = $('sharing').hidden = $('retry').hidden = false;
     $('pin').style.left = (50+48*result/Math.max(12,Math.abs(result)))+'%';
@@ -203,7 +209,7 @@
   $('swap').onclick = ()=>review(!showedMarker);
   $('pass').onclick = ()=>{
     rival = {delta:result,first:round===1};
-    round = 0; best = null;
+    round = 0; firstTap = best = null;
     invited = false;
     ready();
     main.focus({preventScroll:true});
@@ -238,9 +244,11 @@
   // campaign.js has already applied the incoming tag to the original store link.
   // Use the same destinations and anonymous tap events on the score itself.
   for(const [id,shortcut] of [['mac','resultMac'],['iphone','resultStore']]) {
-    $(shortcut).href = $(id).href;
+    // Keep paid, creator and referral attribution. Split only untagged web results.
+    $(shortcut).href = id==='iphone' ? $(id).href.replace('ct=web-touchdown&','ct=web-touch-result&') : $(id).href;
     $(shortcut).onclick = $(id).onclick = ()=>track(id);
   }
+  $('topStore').onclick = ()=>track('iphone');
   $('openFlight').href = $('fly').href;
   const mac = /Macintosh/.test(navigator.userAgent);
   if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (mac && navigator.maxTouchPoints>1)) {

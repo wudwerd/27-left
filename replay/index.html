@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=web-replay&amp;mt=8">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#08131e">
 <meta property="og:title" content="27 LEFT | Can you beat this landing?">
 <meta property="og:description" content="Watch the flight path, then take the same approach in 27 LEFT.">
 <meta property="og:image" content="https://wudwerd.github.io/27-left/icon.png">
 <title>27 LEFT | Landing replay</title>
-<link rel="icon" href="../icon.png"><link rel="stylesheet" href="replay.css">
+<link rel="icon" href="../icon.png"><link rel="stylesheet" href="replay.css?v=ny5">
 <style>
 footer{flex-wrap:wrap;justify-content:flex-start;gap:0 20px}
 footer a{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
@@ -18,23 +19,38 @@ footer a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 footer .other{flex-basis:100%;margin:0}
 footer .other a{font:inherit}
 </style>
-<script defer src="../campaign.js?v=xmas26"></script>
-<script defer src="replay.js"></script>
+<script defer src="../campaign.js?v=ny5"></script>
+<script defer src="replay.js?v=ny5"></script>
 </head>
 <body>
 <header><a href="../"><i></i>27 LEFT</a><span>FLIGHT CLUB &nbsp; / &nbsp; REPLAY</span></header>
 <main>
-<section id="notice" role="status"><h1 id="status">Loading flight path…</h1><p id="why"></p><button id="retry" hidden>Try again</button></section>
+<section id="notice">
+<div role="status"><h1 id="status">Loading flight path…</h1><p id="why"></p></div>
+<button id="retry" hidden>Try again</button>
+<div id="alternatives" hidden>
+<p>Try the free Cessna landing at Heathrow. In 27 LEFT, choose <span class="steps">Fly anywhere → Oxford → Final approach</span>. Can you beat 81?</p>
+<div class="cta">
+<a class="install" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-replay&amp;mt=8" rel="noreferrer">Free on iPhone &amp; iPad ↗</a>
+<a class="browser" href="../touchdown/?ct=web-replay">Free 747 timing game in your browser →</a>
+</div>
+</div>
+</section>
 <section hidden id="replay">
 <div class="route"><div><div id="plane"></div><h1 id="runway"></h1></div><strong><span id="score"></span><small> / 100</small></strong></div>
+<div class="cta">
+<a class="install" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-replay&amp;mt=8" rel="noreferrer">Free on iPhone &amp; iPad ↗</a>
+<button id="copy">Copy race code</button>
+</div>
+<p id="help" aria-live="polite">After installing 27 LEFT, come back here and tap Copy race code. In the game, choose <span class="steps">Flight club → Paste challenge</span> to fly the same approach.</p>
 <div class="chart">
 <div class="hud"><span>HEIGHT <b id="height"></b> FT</span><span id="phase">APPROACH</span></div>
 <canvas id="map" role="img" aria-label="Overhead animated track of the approach and landing"></canvas>
 <div class="controls"><button id="play" type="button">Play</button><span id="time"></span><input id="scrub" type="range" min="0" step="0.01" value="0" aria-label="Replay time"><button type="button" id="speed">4×</button></div>
 </div>
-<div class="cta"><button id="copy">Copy race code</button><button id="share">Share replay</button></div>
-<p id="help" aria-live="polite">Copy the code. Open 27 LEFT, choose Flight club, then Paste challenge to race the same approach.</p>
-<p class="meta"><code id="code"></code><span id="expiry"></span></p>
+<div class="details"><button id="share">Share replay</button>
+<p class="meta"><code id="code"></code><span id="expiry"></span></p></div>
+<p id="shareStatus" aria-live="polite"></p>
 </section>
 </main>
 <footer>

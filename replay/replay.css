@@ -15,7 +15,32 @@ canvas{display:block;width:100%;height:clamp(195px,35vh,340px)}
 input{flex:1;min-width:20px;accent-color:var(--mint);height:32px}
 button{background:#183043;border:1px solid #466778;border-radius:8px;font:600 18px Barlow,sans-serif;color:white;cursor:pointer;min-height:44px;padding:8px 13px}
 button:hover,button:focus-visible{border-color:white;filter:brightness(1.15)}#play{width:85px}#speed{width:58px}
-.cta{margin-top:18px}.cta button{flex:1;height:52px}#copy,#retry{background:var(--coral);border:none;color:#09111c}
-p{color:var(--muted);margin:12px 0}.meta{font-size:.85rem;flex-wrap:wrap;margin:16px 0;gap:5px}code{user-select:all;color:white}
+.cta>*{flex:1;min-height:48px}
+.cta a{display:flex;align-items:center;justify-content:center;border-radius:8px;padding:8px;text-align:center;font-size:18px;text-decoration:none}
+.install{background:var(--mint);color:#08131e}
+.browser{border:1px solid #466778}
+.cta a:hover{filter:brightness(1.12);text-decoration:underline}
+.cta a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#copy,#retry{background:var(--coral);border:none;color:#09111c}
+p{color:var(--muted);margin:12px 0}.steps{color:#fff}
+.details{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.meta{flex:auto;font-size:.85rem;flex-wrap:wrap;margin:0;gap:5px}code{user-select:all;color:white}
+#alternatives{margin-top:24px;border-top:1px solid var(--line)}
 #notice{padding:50px 0}#notice h1{font-size:39px}
 @media(max-width:490px){.controls,.hud{padding:8px}.controls,.cta{gap:6px}button{padding:6px;font-size:16px}#play{width:62px}#speed{width:46px}header,footer{font-size:.79rem}#plane,.hud{font-size:.76rem}.route{padding:14px 0}#help{font-size:16px}small{font-size:14px}}
+@media(max-width:490px){
+  .cta a{font-size:16px;line-height:1.15}
+  #copy{flex:none;padding:6px 12px}
+  #alternatives .cta{align-items:stretch;flex-direction:column}
+  #notice{padding:28px 0}
+  .details{flex-wrap:nowrap;gap:10px}
+  #share{flex:none}
+  .meta{justify-content:flex-end;text-align:right}
+  canvas{height:clamp(195px,30vh,300px)}
+}
+@media(max-width:360px){
+  header{font-size:.7rem}
+  .details{flex-wrap:wrap}
+  .meta{justify-content:flex-start;text-align:left}
+  #copy{padding:6px}
+}

@@ -56,7 +56,7 @@ function render(file) {
   if (file === 'replay/index.html') {
     // The API accepts replay lookups only from the original player. Keep the
     // replay code in the fragment and the destination fixed on that origin.
-    html = html.replace('<script defer src="/replay/replay.js"></script>',
+    html = html.replace('<script defer src="/replay/replay.js?v=ny5"></script>',
       '<script>location.replace("'+pages+'replay/"+location.hash)</script>');
     assert(html.includes('location.replace('), 'Check replay handoff');
   }
