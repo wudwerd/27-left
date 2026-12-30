@@ -1,0 +1,95 @@
+@font-face{font-family:Flight;src:url(../spot/headline.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{color-scheme:dark;--bg:#081520;--ink:#fffdf5;--sea:#8cf7d1;--grey:#bfd1dc;--line:#304656;--amber:#ff9e67;--type:Flight,"Arial Narrow",Impact,sans-serif;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+a{color:var(--sea);text-underline-offset:.23em}
+a:hover,button:hover,summary:hover{color:#fff}
+body,h1,h2,p,figure{margin:0}
+input,button,select,textarea{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.width{width:min(1120px,90%);margin:auto}
+header,.brand,.route,.get,.actions,.alternatives,.fields,footer{display:flex;align-items:center;gap:14px}
+header,.route,.fields{justify-content:space-between}
+header{min-height:80px;font-weight:650;font-size:15px}
+.brand{text-decoration:none;color:var(--ink);font:800 27px/1 var(--type);gap:10px}
+.brand img{border-radius:8px}
+section{display:grid;grid-template-columns:1.07fr 1fr;align-items:center;gap:clamp(26px,5vw,80px);padding:42px 0;border-bottom:1px solid var(--line)}
+.flight{padding-top:14px}
+.target{align-self:stretch;isolation:isolate;position:relative;text-align:center;border-radius:18px;overflow:hidden;padding:24px 22px 29%;border:1px solid #456274;background:linear-gradient(170deg,#142637,#17405a 68%,#985e4f);display:flex;align-items:center;flex-direction:column;justify-content:center}
+.route{width:100%;font:600 13px/1.2 var(--mono);letter-spacing:.13em;color:#e3eff5;position:absolute;top:22px;padding:0 24px}
+.route b{color:#081520;background:var(--amber);font:800 22px/1 var(--type);padding:4px 9px;letter-spacing:.04em;border-radius:3px}
+h1,h2,.ask{font:800 clamp(38px,4.3vw,56px)/1 var(--type);letter-spacing:-.015em}
+h1{margin-top:58px}
+.ask{font-size:clamp(46px,6vw,72px);display:flex;align-items:baseline;justify-content:center;gap:.14em;margin:8px 0;color:var(--sea)}
+.ask strong{font:inherit;font-size:clamp(112px,13.5vw,168px);line-height:1;letter-spacing:-.04em}
+.denom{font-size:.44em;color:#def0f4}
+#credit{max-width:36ch;color:#e4eff2;font-size:15px;line-height:1.4}
+.runway{position:absolute;bottom:0;left:0;width:100%;height:auto;z-index:-1}
+.eyebrow{font:650 12px/1.4 var(--mono);color:var(--amber);letter-spacing:.09em;margin-bottom:12px}
+h2{margin-bottom:12px}
+.fly>p:not(.eyebrow,.small),#score>div>p:not(.eyebrow),.pilots p{color:#d6e4ee;font-size:17px}
+.get{margin:22px 0;gap:24px}
+.get>div{flex:1}
+.button,button{display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:8px;text-decoration:none;line-height:1.25}
+.button{font-weight:750;font-size:17px;background:var(--sea);color:var(--bg);padding:14px 18px;min-height:52px;text-align:center}
+.button:hover{background:#c5ffec;color:var(--bg)}
+#store{width:100%}
+.small,details p,figcaption{color:var(--grey);font-size:14px;line-height:1.45}
+.get .small{margin-top:8px}
+figure{text-align:center}
+#qr{width:108px;height:108px;display:block;border-radius:5px;image-rendering:pixelated}
+figcaption{font-size:12px;margin-top:4px}
+.steps{padding:12px 0;border-top:1px solid var(--line)}
+.steps p{font-size:14px;color:var(--grey);margin-bottom:3px}
+.steps strong{color:var(--ink);line-height:1.35;font-size:clamp(16px,1.6vw,20px)}
+summary{font-size:15px;color:var(--sea);font-weight:650;padding:12px 0 4px}
+details p{margin:5px 0}
+#score{scroll-margin-top:20px}
+#score p{max-width:43ch}
+.fields{margin-bottom:10px;font-size:14px;font-weight:640}
+select,input,textarea{border:1px solid #537185;background:#102331;border-radius:7px}
+select{padding:8px;max-width:52%}
+input{width:124px;text-align:center;min-width:0;height:56px;font-weight:700;font-size:21px}
+input::placeholder{font-size:16px;color:var(--grey);font-weight:500}
+input[aria-invalid=true]{border-color:var(--amber)}
+textarea{width:100%;padding:10px;font-size:16px}
+.actions .button{flex:1;min-height:56px}
+.alternatives{flex-wrap:wrap;gap:0 26px}
+.alternatives button{background:transparent;font-weight:640;color:var(--sea);font-size:15px;min-height:44px;padding:6px 0}
+.alternatives button:hover{text-decoration:underline}
+#status{min-height:21px}
+.pilots{align-items:start}
+.pilots p+p{margin-top:12px}
+.email{user-select:all;overflow-wrap:anywhere}
+footer{flex-wrap:wrap;gap:10px 20px;padding:24px 0 40px;font-size:13px;color:var(--grey)}
+footer span{margin-right:auto}
+@media(max-width:960px) and (min-width:761px){.get{gap:12px}.button{padding:12px 8px;font-size:16px}.target{padding-inline:12px}.ask strong{font-size:104px}#qr{width:94px;height:94px}.actions input{width:95px}}
+@media(max-width:760px){
+.width{width:min(540px,90%)}
+header{min-height:64px;font-size:14px}.brand{font-size:24px}.brand img{width:30px;height:30px}
+section{grid-template-columns:minmax(0,1fr);gap:20px;padding:28px 0}
+.flight{padding-top:4px;gap:24px}
+.target{padding:15px 10px 13%;border-radius:14px}
+.route{top:14px;font-size:11px;padding:0 16px}
+.route b{font-size:18px}
+.runway{height:16%}
+h1{font-size:clamp(32px,8.6vw,41px);margin-top:34px}
+h2{font-size:38px;margin-bottom:8px}
+.ask{font-size:clamp(39px,10vw,50px);margin:2px 0}
+.ask strong{font-size:clamp(86px,22vw,110px)}
+#credit{font-size:13px;margin-bottom:7px}
+.eyebrow{margin-bottom:7px;font-size:11px}
+.fly>p:not(.eyebrow,.small),#score>div>p:not(.eyebrow),.pilots p{font-size:16px}
+.get{margin:15px 0;gap:10px}.get .small{font-size:13px}.get figure{display:none}
+.actions input{width:29%}.actions{gap:9px}.actions .button{padding:10px;font-size:16px}
+.pilots{gap:5px}
+footer span{width:100%}
+}
+@media(max-width:355px){.fields{font-size:13px}.ask strong{font-size:74px}.alternatives{gap:14px}input::placeholder{font-size:14px}}
+.none{display:flex;align-items:center;gap:10px;font-size:14px;min-height:42px;cursor:pointer}
+#no-score{width:18px;height:18px;margin:0;accent-color:var(--sea)}
+#points:disabled{opacity:.5}
+.ask.try{font-size:clamp(34px,5vw,52px);margin:26px auto}
+.try strong,.try .denom{display:none}

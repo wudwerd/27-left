@@ -122,9 +122,9 @@ summary{cursor:pointer;color:var(--mint)}
 #top .btn:hover{background:#ffb491;color:var(--sky)}
 #top:not([hidden])~#controls{margin-top:14px}
 #top:not([hidden])~#controls #primary{background:none;border:1px solid #678496;color:var(--paper)}
-#next-route{display:block;padding:12px 0 3px;border-top:1px solid var(--line);color:var(--mint);font:650 16px/1.4 system-ui,sans-serif}
-#next-route:hover strong,#top small a{text-decoration:underline;text-underline-offset:3px}
-#next-route small{display:block;margin-top:4px}
-.on-android #next-route{display:none}
+#next-route,#cessna-go{display:block;padding:12px 0 3px;border-top:1px solid var(--line);color:var(--mint);font:650 16px/1.4 system-ui,sans-serif}
+#next-route:hover strong,#cessna-go:hover strong,#top small a{text-decoration:underline;text-underline-offset:3px}
+#next-route small,#cessna-go small{display:block;margin-top:4px}
+.on-android #next-route,.on-android #cessna-go{display:none}
 /* On Apple mobile the orange App Store link is already above the replay controls. */
 #top:not([hidden])~#results :is(#resultStore,.play-invite){display:none}
