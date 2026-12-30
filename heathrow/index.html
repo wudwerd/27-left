@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081520">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'; img-src 'self' data: blob:">
+<title>One go at Heathrow | 27 LEFT</title>
+<meta name="description" content="Three miles from Heathrow. One go at landing a Cessna 172S on runway 27L. Fly free in 27 LEFT, then send a friend your score to beat.">
+<link rel="canonical" href="https://wudwerd.github.io/27-left/heathrow/">
+<meta property="og:title" content="One go at Heathrow | 27 LEFT">
+<meta property="og:description" content="Cessna 172S. Three miles out. Fly the free final approach on iPhone or iPad.">
+<meta property="og:image" content="https://wudwerd.github.io/27-left/iphone/cessna-bloxham.jpg">
+<meta property="og:image:alt" content="The 27 LEFT Cessna over Oxfordshire in a Mac development build">
+<meta name="apple-itunes-app" content="app-id=6847284000, affiliate-data=pt=120290037&amp;ct=heathrow20&amp;mt=8">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="approach.css">
+<script src="../campaign.js?v=27l1" defer></script>
+<script src="../spot/qr.js" defer></script>
+<script src="approach.js" defer></script>
+</head>
+<body>
+<header class="width">
+  <a class="brand" href="../iphone/"><img alt="" src="../icon.png" width="36" height="36">27 LEFT</a>
+  <a href="#score" id="jump" hidden>Got a score? ↓</a>
+</header>
+<main class="width">
+  <section class="flight" aria-labelledby="title">
+    <div class="target">
+      <div class="route"><span>EGLL &nbsp; / &nbsp; HEATHROW</span><b>27L</b></div>
+      <h1 id="title">One go at Heathrow</h1>
+      <p class="ask" aria-live="polite"><span id="verb">Beat</span> <strong id="target">81</strong><span class="denom">/100</span></p>
+      <p id="credit">81 is our test flight score.</p>
+      <svg class="runway" viewBox="0 0 600 151" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 16H600" stroke="#88bfc9" opacity=".5"/>
+        <path fill="#05111b" d="M0 21L186 16H414L600 21V151H0Z"/>
+        <path fill="#203749" d="M278 17H322L536 151H64Z"/>
+        <g fill="none" stroke-width="3">
+          <path stroke="#b2d2da" d="M279 17L70 151M321 17L530 151"/>
+          <path stroke="#fff" stroke-width="5" stroke-dasharray="3 14" d="M257 18L12 146M343 18L588 146"/>
+          <path stroke="#ffc27b" stroke-dasharray="2 9" d="M0 17H266M334 17H600"/>
+        </g>
+        <path fill="#fff" d="M299 20H301V25H299ZM298 29H302V38H298ZM297 46H303V60H297ZM295 73H305V95H295ZM292 112H308V145H292Z"/>
+        <path fill="#d8edee" d="M244 59H259L234 87H213ZM356 59H341L366 87H387ZM204 111H221L187 151H165ZM396 111H379L413 151H435Z"/>
+        <path stroke="#85f5cd" stroke-width="4" stroke-dasharray="5 4" d="M276 17H324"/>
+      </svg>
+    </div>
+    <div class="fly">
+      <p class="eyebrow">CESSNA 172S &nbsp; / &nbsp; FINAL APPROACH</p>
+      <h2>Three miles to go.</h2>
+      <p>Land on runway 27L at Heathrow. Stay on the runway until you stop. Screenshot your first result, good or bad.</p>
+      <div class="get">
+        <div><a id="store" class="button" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=heathrow20&amp;mt=8">Get 27 LEFT free ↗</a>
+        <p class="small">iPhone or iPad · iOS or iPadOS 26+<br>No purchase needed for this flight.</p></div>
+        <figure id="scan" hidden><canvas id="qr" width="270" height="270" role="img" aria-label="Scan to open 27 LEFT on the App Store"></canvas><figcaption>App Store</figcaption></figure>
+      </div>
+      <div class="steps"><p>From Home in 27 LEFT</p><strong>Fly anywhere → Oxford → Final approach</strong></div>
+      <p class="small">Fly solo. Choose the Cessna, runway 27L, Day and Calm. Fly by hand. Check your mode in Flight setup → Loading.</p>
+      <details><summary>Which devices can play?</summary><p>You need an iPhone with A17 Pro or later, or an iPad with an M-series or A17 Pro chip. Check Compatibility on the App Store.</p>
+      <p>On another device? <a href="../touchdown/">Try the 747 timing game in your browser.</a></p></details>
+    </div>
+  </section>
+  <section id="score" hidden aria-labelledby="score-title">
+    <div>
+      <p class="eyebrow">YOUR FIRST LANDING</p>
+      <h2 id="score-title">Challenge a mate</h2>
+      <p>Enter your score from the game. Your link shows the score and control mode you enter. It leaves out your name and screenshot.</p>
+    </div>
+    <div>
+      <div class="fields"><label for="points">Score out of 100</label>
+      <select aria-label="Controls used" id="mode"><option value="">Mode unknown</option><option value="assisted">Assisted</option><option value="simulation">Simulation</option></select></div>
+      <div class="actions"><input id="points" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="1 to 100" aria-describedby="status">
+      <button class="button" type="button" id="share">Share challenge</button></div>
+      <label class="none"><input type="checkbox" id="no-score"> I didn’t get a score</label>
+      <div class="alternatives"><button id="copy" type="button">Copy link</button><button id="save" type="button" hidden>Save scorecard ↓</button></div>
+      <p role="status" class="small" id="status"></p>
+      <textarea hidden id="fallback" aria-label="Challenge link to copy" rows="3" readonly></textarea>
+      <a id="file" hidden download="27-LEFT-Heathrow.png">Download your scorecard ↓</a>
+    </div>
+  </section>
+  <noscript><p>To compare scores, send a screenshot to a friend and ask them to try this approach.</p></noscript>
+  <section class="pilots" aria-labelledby="pilots-title">
+    <h2 id="pilots-title">Do you fly?</h2>
+    <div>
+      <p>I built 27 LEFT for my son. I’ve asked 20 pilots to try this landing. If you’re a pilot and fancy a go, send me your first result.</p>
+      <p>Reply to my invitation or email <strong class="email">chris@kw-pr.com</strong> with “27 LEFT Heathrow” in the subject. Include the control mode if you know it. Crop out personal details. I’ll ask before sharing your name or score.</p>
+      <p>Chris Woodward</p>
+    </div>
+  </section>
+</main>
+<footer class="width">
+  <span>27 LEFT is a game. For entertainment only.</span>
+  <a href="https://www.youtube.com/watch?v=qIux9Q_jvZE">Watch the Cessna landing on Mac ↗</a>
+  <a href="../privacy.html">Privacy</a><a href="../#support">Support</a><a href="../iphone/cessna-LICENSE.txt">Image credits</a><a href="../spot/QR-LICENSE.txt">QR licence</a>
+</footer>
+</body>
+</html>
