@@ -11,6 +11,12 @@ function message(title, body, retry=false) {
   $('why').textContent=body;
   $('retry').hidden=!retry;
   $('retry').onclick=()=>location.reload();
+  $('alternatives').hidden=false;
+  $('replay').hidden=true;
+  $('notice').hidden=false;
+}
+function expired() {
+  message('This replay has expired','Replay links last seven days. Ask the pilot for a new one.');
 }
 async function init() {
   if (!/^27G1-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{15}$/.test(code)) {
@@ -23,11 +29,13 @@ async function init() {
       method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal,
       headers:{'Content-Type':'text/plain'},body:JSON.stringify({code})});
     if (r.status===404) return message('Replay unavailable','Replay links last seven days. Ask the pilot for a new one.');
+    if (r.status===410) return expired();
     if (!r.ok) throw Error();
     const data=await r.json(), t=data.track;
     if (data.v!==1 || !Number.isInteger(data.job) || !names[data.job] || !Number.isInteger(data.score) ||
         data.score<1 || data.score>100 || !Number.isInteger(data.expires) || !Array.isArray(t) ||
         t.length<11 || t.length>1326 || t.some(p=>!Array.isArray(p)||p.length!==3||p.some(n=>!Number.isInteger(n)||Math.abs(n)>24000))) throw Error();
+    if (data.expires*1000<=Date.now()) return expired();
     display(data);
   } catch {
     message('Couldn’t load this flight','Check your connection and try again in a moment.',true);
@@ -44,9 +52,10 @@ function display({track,score,job,expires}) {
   $('expiry').textContent='Available until '+new Date(expires*1000).toUTCString().slice(5,22)+' UTC';
   $('notice').hidden=true;
   $('replay').hidden=false;
-  const tip=$('help'), url=location.href;
+  const url='https://wudwerd.github.io/27-left/replay/#'+code;
   const share={title:'27 LEFT | '+port, text:'Can you '+(score===100?'match':'beat')+' '+score+'/100 at '+port+' in 27 LEFT?',url};
   async function copy(item,success,fallback) {
+    const tip=$(item===code?'help':'shareStatus');
     try {await navigator.clipboard.writeText(item); tip.textContent=success;}
     catch {
       tip.textContent=fallback;

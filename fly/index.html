@@ -16,9 +16,9 @@
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../spot/headline.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../spot/body.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fly.css">
-<script defer src="../campaign.js?v=ny27"></script>
-<script defer src="fly.js?v=ny27"></script>
+<link rel="stylesheet" href="fly.css?v=ny5">
+<script defer src="../campaign.js?v=ny5"></script>
+<script defer src="fly.js?v=ny5"></script>
 
 <link rel="stylesheet" href="../android/links.css">
 <script defer src="../android/links.js"></script>
@@ -35,6 +35,7 @@
 <div class="entry">
 <p class="label" id="goal">Score to beat</p>
 <div class="score"><strong id="points"></strong><span>/ 100</span></div>
+<p id="peer" class="note" hidden></p>
 <p id="tip"></p>
 <p id="dated" hidden></p>
 <p class="note" id="older" hidden>On version 1.3? <a id="practice">Open the same flight without the date</a>.</p>
@@ -46,7 +47,8 @@
 <a class="play-invite" href="../android/?via=flight">Android · Paid closed test →</a>
 <input id="code" aria-label="Flight code" readonly autocomplete="off" spellcheck="false">
 <output id="notice" role="status"></output>
-<p class="note">On Mac, or if the app doesn’t open, copy the code. In 27 LEFT, choose <strong>Flight club → Paste challenge → Fly the challenge</strong>.</p>
+<p class="note">After installing, return here to open this flight or copy the code. In 27 LEFT, choose <strong>Flight club → Paste challenge → Fly the challenge</strong>.</p>
+<p id="back" class="note" hidden><a id="reply">Send your score back →</a></p>
 </div>
 </section>
 <section id="invalid">

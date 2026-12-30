@@ -6,11 +6,12 @@ import {runInNewContext} from 'node:vm';
 
 const read = file => readFileSync(new URL('../touchdown/'+file, import.meta.url), 'utf8');
 const script = read('touch.js');
-function game(withFrames=false) {
+function game(withFrames=false,tag='web-touchdown') {
   const elements = {};
   for (const [,id] of read('index.html').matchAll(/\bid="([^"]+)"/g)) {
-    elements[id] = Object.assign(new EventTarget(), {dataset:{}, style:{}, setAttribute(){}});
+    elements[id] = Object.assign(new EventTarget(), {dataset:{}, style:{}, setAttribute(){}, focus(){}, scrollIntoView(){}});
   }
+  elements.iphone.href='https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&ct='+tag+'&mt=8';
   const doc = Object.assign(new EventTarget(), {
     getElementById:id=>elements[id], querySelector:()=>null,
     body:{tagName:'BODY',classList:{toggle(){}}}
@@ -92,6 +93,9 @@ test('a wait one frame before touchdown resumes without losing the first go',()=
   film.currentTime=197/60;
   fire(elements.screen,'pointerdown',{button:0,isPrimary:true});
   assert.match(decodeURIComponent(elements.whatsapp.href),/#1\.4\.r$/);
+  assert.match(elements.hint.textContent,/First go · Dead on/);
+  assert.match(elements.coach.textContent,/Late/);
+  assert.match(elements.resultStore.href,/ct=web-touch-result&/);
   assert.deepEqual(actions,['start','hit','retry','miss']);
 });
 
@@ -116,4 +120,19 @@ test('leaving a stalled flight cancels the timer and ignores late playback',()=>
   assert.equal(phase(),'ready');
   assert.equal(timers.size,0);
   assert.deepEqual(actions,['start']);
+});
+
+test('Mobile install button counts the result without overwriting a paid or referred visit',()=>{
+  for (const tag of ['web-touchdown','tt-paid','mate-touchdown','webbrowser-games']) {
+    const {elements,film,media,space} = game(false,tag);
+    assert.equal(elements.topStore.href,elements.iphone.href);
+    media('playing');
+    film.currentTime=192/60;
+    space();
+    const expected = tag==='web-touchdown'?'web-touch-result':tag;
+    assert.equal(new URL(elements.topStore.href).searchParams.get('ct'),expected);
+    assert.equal(elements.topStore.href,elements.resultStore.href);
+    elements.pass.onclick();
+    assert.equal(elements.topStore.href,elements.iphone.href);
+  }
 });

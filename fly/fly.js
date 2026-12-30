@@ -77,6 +77,25 @@
   byId('points').textContent = score;
   if (score === 100) byId('goal').textContent = 'Score to match';
   byId('tip').textContent = tip;
+  // A shared practice target is a player's own claim. It never selects the
+  // controls on another device or sets a score on the world board.
+  const params = new URL(location.href).searchParams;
+  const one = key => params.getAll(key).length === 1 ? params.get(key) : null;
+  const attempt = one('try'), control = one('mode');
+  if (!day && one('ct')==='ny-rematch' && ['first','retry'].includes(attempt) && ['sim','assist'].includes(control)) {
+    const mode = control==='sim' ? 'Simulation' : 'Assisted';
+    byId('peer').textContent = 'Self-reported '+(attempt==='first'?'first go':'retry')+' · '+mode+'. Choose '+mode+' in 27 LEFT to compare.';
+    byId('peer').hidden = false;
+    const firstDay = Date.UTC(2026,11,30)/dayMs;
+    for (let offset=0; offset<7; offset++) {
+      const date = firstDay+offset;
+      if (world[(date-20805)%world.length]!==job) continue;
+      const id = String(new Date(date*dayMs).getUTCDate()).padStart(2,'0');
+      byId('reply').href='../christmas/?ct=ny-return&mode='+control+'#day'+id;
+      byId('back').hidden = false;
+      break;
+    }
+  }
   if (day) {
     byId('dated').textContent = new Date(day*dayMs).toLocaleDateString('en-GB',{timeZone:'UTC',dateStyle:'medium'})+' · This flight may need the latest version.';
     byId('dated').hidden = false;
