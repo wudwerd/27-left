@@ -1,0 +1,34 @@
+#playerAccess{min-width:0;text-align:left;font:500 15px/1.4 system-ui,sans-serif}
+#playerAccess:not(:has(> :not([hidden]))){display:none}
+.verdict #playerAccess{margin:14px 0 8px}
+#playerAccess .access-link,#playerAccess button,#results .takeoff{
+  display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;
+  background:var(--mint);color:#08131e;font:700 16px/1.3 Barlow,system-ui,sans-serif;
+  border-radius:9px;min-height:46px;padding:11px 12px;width:100%
+}
+#playerAccess button:hover,#playerAccess .access-link:hover,#results .takeoff:hover{background:#beffe6}
+#playerAccess small{display:block;margin:6px 0;color:#c4d4e3;font:500 13px/1.45 system-ui,sans-serif}
+#playerAccess details{border-top:1px solid #375265;margin-top:10px}
+#playerAccess summary{cursor:pointer;color:var(--mint);min-height:44px;padding:12px 0;font-weight:600}
+#playerAccess form{display:grid;gap:7px}
+#playerAccess input[type=email]{background:#08131e;border:1px solid #7592a7;border-radius:7px;width:100%;min-width:0;padding:12px;color:#fffdf6;font-size:16px}
+#playerAccess label{display:flex;align-items:center;gap:10px}
+#playerAccess label:has(input){cursor:pointer;min-height:42px}
+#playerAccess input[type=checkbox]{flex:none;width:21px;height:21px;accent-color:var(--mint);margin:0}
+#playerAccess small a{text-decoration:underline;text-underline-offset:3px}
+#playerAccess [role=status]:not(:empty){margin:10px 0;color:#fffdf6}
+#playerAccess :focus-visible{outline:3px solid #ff9765;outline-offset:3px}
+#playerAccess button:disabled{opacity:.7;cursor:progress}
+[data-phase=result] #top{display:none}
+#results #installed{order:0}
+#results .takeoff{flex-wrap:nowrap;justify-content:space-between;text-align:left}
+#results .takeoff span+span{flex:none}
+#install .next-game{font-size:15px}
+#requirements{grid-column:1/-1}
+#install .access-score{display:flex;justify-content:flex-start;color:var(--mint);font-size:16px}
+[data-platform="apple"] #install .downloads #app,[data-platform="apple"] #install #requirements,
+[data-platform="desktop"] #install .downloads #maczip,[data-platform="android"] #install .downloads .play-invite{display:none}
+[data-platform="apple"] #install .downloads #maczip,[data-platform="desktop"] #install .downloads #app{grid-column:1/-1}
+#results .play-invite{order:1}
+#results #resultMac{order:0}
+#results #resultStore span+span{font-size:inherit}

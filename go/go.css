@@ -1,0 +1,10 @@
+@font-face{font-family:Flight;src:url(../spot/headline.woff2) format("woff2");font-weight:800;font-display:swap}
+body{margin:0;background:#08131e;color:#fffdf6;font:500 17px/1.5 system-ui,sans-serif}
+main{width:min(88%,480px);margin:5vh auto}
+header{display:flex;gap:12px;align-items:center;font:italic 900 24px Arial,sans-serif}
+img{border-radius:9px}
+h1{font:800 clamp(56px,15vw,90px)/1 Flight,sans-serif;text-transform:uppercase;margin:28px 0 4px}
+a{display:block;background:#163146;border-radius:10px;padding:15px 18px;color:inherit;font-weight:650;text-decoration:none;margin-top:14px}
+#apple{background:#84ffd1;color:#08131e}
+a:hover,a:focus-visible{outline:3px solid #ff8752;outline-offset:3px}
+small{display:block;margin:9px 3px 18px;color:#c3d2df}
