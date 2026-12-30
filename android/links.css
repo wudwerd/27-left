@@ -5,6 +5,7 @@ a.play-invite:hover{color:white}
 a.play-bar{display:flex;justify-content:space-between;padding:8px 16px;margin:0 0 12px;background:#142e42;border-radius:9px;text-decoration:none}
 a.play-bar:hover{background:#1c3f58}
 .downloads .play-invite{grid-column:1/-1}
+.on-ios a.play-bar{display:none}
 .on-android #app-strip{display:none}
 .on-android a.play-invite,.on-android .downloads a.play-invite{order:-2;width:100%;padding:13px 12px;border-radius:8px;background:#8af6ce;color:#081421;text-decoration:none}
 .on-android a.play-invite:hover{background:#c7ffe9}
@@ -15,3 +16,5 @@ a.play-bar:hover{background:#1c3f58}
  a.play-bar{justify-content:center;gap:3px 10px;font-size:15px}
  a.play-bar small{font-size:13px}
 }
+.btn.ios-download{display:none}
+.on-ios .btn.ios-download{display:flex;margin-bottom:12px}

@@ -29,7 +29,8 @@ test('Sixteen UTC flights match the game. Only practice codes are shared.',()=>{
   const {fields,roll} = christmas(21);
   for(const [day,job] of [[21,21],[22,6],[23,11],[24,23],[25,18],[26,4],[27,13],[28,16],[29,25],[30,5],[31,14],['01',19],['02',1],['03',20],['04',7],['05',3]]){
     assert.match(fields.status.textContent,/Today/);
-    const code = '27L1-'+String(job).padStart(2,'0')+'-00000-090-'+String((43*job+7*90)%97).padStart(2,'0');
+    const aim=day===31?75:90;
+    const code = '27L1-'+String(job).padStart(2,'0')+'-00000-'+String(aim).padStart(3,'0')+'-'+String((43*job+7*aim)%97).padStart(2,'0');
     assert.equal(fields.practise.href,'../fly/?ct=xmas'+day+'#'+code);
     roll();
   }
@@ -106,6 +107,11 @@ test('First call to action and QR go straight to Apple with the correct source a
     assert.equal(strip.href,encoded);
     assert.equal(strip.href,ct.startsWith('web-')?src.replace(ct,'web-festive26'):src);
     assert.match(desc.textContent,/Maho/);
+    now=Date.UTC(2026,11,31);
+    document.dispatchEvent(new Event('visibilitychange'));
+    assert.match(desc.textContent,/beat 75/);
+    assert.equal(strip.href,ct.startsWith('web-')?src.replace(ct,'web-kaitak75'):src);
+    assert.equal(encoded,strip.href);
     now=Date.UTC(2027,0,1);
     document.dispatchEvent(new Event('visibilitychange'));
     assert.match(desc.textContent,/First landing/);
@@ -183,5 +189,31 @@ test('Attribution for a new invitation coexists with paid and established channe
     assert.equal(target.searchParams.get('ct'),tag);
     assert.equal(target.hash,'');
     assert.equal(target.searchParams.size,3);
+  }
+});
+
+test('New Year’s Eve aligns the shared flight and the home page for one day only',()=>{
+  const fields={};
+  const document=Object.assign(new EventTarget(),{getElementById:id=>fields[id]??={}});
+  let now=Date.UTC(2026,11,31);
+  class Clock extends Date {static now(){return now;}}
+  runInNewContext(read('daily.js'),{document,window:new EventTarget(),Date:Clock,setTimeout(){}});
+  assert.equal(fields['daily-play'].textContent,'Beat 75');
+  assert.match(fields['daily-play'].href,/27L1-14-00000-075-60$/);
+  const f=christmas(31).fields;
+  assert.equal(fields['daily-play'].href.split('#')[1],f.practise.href.split('#')[1]);
+  assert.match(new URL(f.whatsapp.href).searchParams.get('text'),/beat 75/);
+  now+=86400000;
+  document.dispatchEvent(new Event('visibilitychange'));
+  assert.match(fields['daily-play'].href,/27L1-19-00000-090/);
+  assert.equal(fields['daily-play'].textContent,'Try for 90');
+});
+
+test('Partner links keep their sources after the New Year update',()=>{
+  for (const [path,tag] of [['iphone/?utm_source=indiegames.gg','web-indiegames'],['android/?via=protech','yt-protech'],['android/?via=protech&ct=yt-paid','yt-paid']]) {
+    const a={href:'https://apps.apple.com/app/apple-store/id6847284000?ct=web-home',getAttribute(){return this.href;}};
+    const document={querySelectorAll:()=>[a],querySelector:()=>null};
+    runInNewContext(read('campaign.js'),{document,location:new URL(root+path),URL});
+    assert.equal(new URL(a.href).searchParams.get('ct'),tag);
   }
 });

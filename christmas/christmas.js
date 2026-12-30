@@ -12,7 +12,7 @@
     [16,'Over the fence','St Maarten','10','747-400','../fly/card2.jpg','The runway starts just beyond Maho Beach. Who can put the 747 down closest to the centreline?'],
     [25,'Last light','Barbados','09','Concorde','../fly/card3.jpg','Bring Concorde in after dark. Aim to touch down within 160 metres of the aiming point.'],
     [5,'Across the runway','Heathrow','27L','747-400','../touchdown/hero.jpg','The crosswind builds as you come in over London. Watch the centreline on 27L.'],
-    [14,'Neon right','Kai Tak','13','747-400','../fly/card1.jpg','Turn right over Kowloon at night. Can you line up with runway 13?'],
+    [14,'Neon right','Kai Tak','13','747-400','../fly/card1.jpg','Can you beat 75? Turn right over Kowloon at night and line up with runway 13.'],
     [19,'Tropical squall','St Maarten','10','747-400','../fly/card2.jpg','First landing of the year. Try to score 90 in heavy rain over Maho Beach.'],
     [1,'West into the sun','Heathrow','27L','747-400','../touchdown/hero.jpg','Fly into the setting sun. Keep the 747 lined up with runway 27L.'],
     [20,'28 October 2016','St Maarten','10','747-400','../fly/card2.jpg','Bring the 747 in over Maho Beach. The runway starts just beyond the fence.'],
@@ -70,7 +70,7 @@
       $('explain').textContent='You entered '+raw+'/100 for '+title+'. Your mate gets the same approach for practice. Scores here are self-reported. The world board keeps your best posted score.';
     } else {
       const pilot = selected===2 && mode==='Assisted' && current<=2;
-      const what = pilot?'Beat the Pilot at Kai Tak on 23 December. Fly any time that day. The group slot is 19:00 GMT.':'Fancy a go at '+label+'?';
+      const what = pilot?'Beat the Pilot at Kai Tak on 23 December. Fly any time that day. The group slot is 19:00 GMT.':selected===10?'Can you beat 75 at Kai Tak on Neon right?':'Fancy a go at '+label+'?';
       const when = current>selected ? 'Use the practice link.' : 'Choose Daily landing on '+full+' (GMT).';
       const url = root+'christmas/?ct='+(pilot?'pilot26#pilot':selected<9?'xmas'+date+'#day'+date:
         'ny-invite&mode='+(mode==='Simulation'?'sim':'assist')+'#day'+date);
@@ -128,7 +128,7 @@
     $('how').textContent=past?'The daily board has closed. Fly this approach for practice or challenge a mate.':
       (live?'In':'On '+full+', in')+' 27 LEFT choose Home → Daily landing → Fly now. After a successful landing, choose Post score to join the world board. It keeps your best posted score.';
     $('rules').hidden=selected!==2 || current>2;
-    $('practise').href='../fly/?ct=xmas'+date+'#'+code(job,90);
+    $('practise').href='../fly/?ct=xmas'+date+'#'+code(job,selected===10?75:90);
     $('chosen').textContent=short+' · '+title+' · '+place;
     $('meet').textContent=current>2?'The 23 December board has closed. You can still fly Kowloon roofs for practice.':meetup;
     $('pilot-steps').hidden=current>2;
