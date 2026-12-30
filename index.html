@@ -35,8 +35,12 @@
 #world-flight .route:last-child{padding-bottom:0}
 #world-flight h3{font:700 18px/1.35 system-ui,sans-serif;color:#8af6ce;margin:0 0 7px;letter-spacing:-.02em}
 #world-flight .route:last-child h3{color:#ffa580}
-#world-flight .fare,#world-flight .returning{margin:12px 0 0}
-#world-flight .get{display:inline-flex;align-items:center;min-height:48px;margin-top:18px;padding:12px 18px;background:#8af6ce;color:#071623;font:750 16px/1.35 system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;border-radius:9px}
+#world-flight .fare{margin:12px 0 0}
+#world-flight .local-routes{margin-top:10px}
+#world-flight summary{padding:12px 0;cursor:pointer;color:#8af6ce;font:650 16px/1.4 system-ui,sans-serif}
+#world-flight dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:14px 0;padding:14px;border-radius:8px;background:#132a3c;font:600 15px/1.5 system-ui,sans-serif}
+#world-flight dd{margin:0;font-family:ui-monospace,monospace;white-space:nowrap;color:#8af6ce;-webkit-user-select:all;user-select:all}
+#world-flight .get{display:inline-flex;max-width:100%;text-align:center;align-items:center;min-height:48px;margin-top:18px;padding:12px 18px;background:#8af6ce;color:#071623;font:750 16px/1.35 system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;border-radius:9px}
 #world-flight .get:hover{background:#c7ffe9}
 @media(max-width:760px){#world-flight{grid-template-columns:minmax(0,1fr);gap:24px}#world-flight .route p{font-size:16px}}
 </style>
@@ -74,7 +78,7 @@
 <a class="btn" id="app" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-home&amp;mt=8"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 19h4"/></svg>Free on iPhone &amp; iPad</a>
 <a class="outline" id="maczip" href="https://github.com/wudwerd/27-left/releases/download/mac-1.4-96/27-LEFT-Mac-1.4-96.zip" aria-label="Download the free Mac preview, version 1.4, 1.33 GB ZIP"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Download for Mac</a>
 </div>
-<small>iPhone with A17 Pro or later, or compatible iPad · iOS or iPadOS 26+<br><a href="#world-flight">Optional World Flight · £4.99 UK / $4.99 US ↓</a><br><a href="#ipad">Check iPad compatibility</a> &nbsp; · &nbsp; <a href="#mac">Mac preview 1.4, 1.33 GB</a></small>
+<small>iPhone with A17 Pro or later, or compatible iPad · iOS or iPadOS 26+<br><a href="#world-flight">Your airport in World Flight · £4.99 UK / $4.99 US ↓</a><br><a href="#ipad">Check iPad compatibility</a> &nbsp; · &nbsp; <a href="#mac">Mac preview 1.4, 1.33 GB</a></small>
 <div class="secondary">
 <a href="#cessna">Cessna 172S ↓</a>
 <a href="christmas/">Christmas to New Year →</a>
@@ -100,17 +104,22 @@
 <section id="world-flight" aria-labelledby="wf-title">
 <div>
 <p class="mark">World Flight &nbsp; / &nbsp; iPhone and iPad</p>
-<h2 id="wf-title">Where would you land next?</h2>
-<p>Start three miles from Heathrow in a Cessna 172S. Fly the approach free. Then plan a route of your own from 12,680 airfields. Jets need longer runways.</p>
-<p class="fare"><strong>One payment unlocks the other routes.</strong> £4.99 in the UK or $4.99 in the US. No subscription.</p>
-<a id="wf-store" class="get" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-wf-home&amp;mt=8">Fly Heathrow free ↗</a>
+<h2 id="wf-title">Can you land at your local airport?</h2>
+<p>Fly the last three miles into Heathrow free. Then choose from 12,680 airports with real runways and simple scenery. Jets need longer runways.</p>
+<p class="fare"><strong>£4.99 UK or $4.99 US, paid once.</strong> Unlock the other World Flight routes in the app. No subscription.</p>
+<a id="wf-store" class="get" href="https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&amp;ct=web-wf-home&amp;mt=8">Download 27 LEFT free ↗</a>
 </div>
 <div>
 <div class="route"><h3>01 &nbsp; Oxford to Heathrow · Free</h3>
-<p>From Home, choose <strong>World flight → Oxford → Final approach</strong>. Can you land on runway 27L and beat 81 out of 100?</p></div>
+<p>From Home, tap <strong>Fly anywhere → Oxford → Final approach</strong>. Try the Cessna 172 solo. Can you beat 81 on runway 27L?</p></div>
 <div class="route"><h3>02 &nbsp; JFK to LaGuardia · Paid</h3>
-<p>On the scorecard, tap <strong>Edit route → New York</strong>. Check for <strong>KJFK → KLGA</strong>, then tap <strong>Final approach</strong> to see the price. After unlocking, tap it again to fly.</p>
-<p class="returning"><strong>Already playing?</strong> From Home, go straight to <strong>World flight → New York → Final approach</strong>.</p></div>
+<p>Tap <strong>Fly anywhere → New York → Final approach</strong> to see the price. If you unlock World Flight, tap <strong>Final approach</strong> again to fly.</p>
+<details class="local-routes">
+<summary>Try Birmingham, Edinburgh or Bristol</summary>
+<p>In <strong>Fly anywhere</strong>, select the Cessna 172. Replace the text in <strong>Route</strong> with one pair of codes, then tap <strong>Final approach</strong>. These routes from Oxford are part of the same unlock.</p>
+<dl><dt>Birmingham</dt><dd>EGTK EGBB</dd><dt>Edinburgh</dt><dd>EGTK EGPH</dd><dt>Bristol</dt><dd>EGTK EGGD</dd></dl>
+<p>For another destination, tap <strong>Find → Arrival</strong> and search by name or code.</p>
+</details></div>
 </div>
 </section>
 <section class="band" id="cessna" aria-labelledby="cessna-title">

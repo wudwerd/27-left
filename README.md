@@ -1,6 +1,10 @@
 # 27 LEFT
 
-27 LEFT is a free flight simulator for iPhone and iPad. Version 2.0 adds the [Cessna 172S over Oxfordshire](https://wudwerd.github.io/27-left/#cessna) alongside the A380, Concorde, the 747-400 and the F/A-18 Super Hornet. The separate Mac preview has the original four aircraft. Take Concorde out of Heathrow and climb to Mach 2, fly over Manhattan at night from the window seat, or try landing a 747 on Heathrow's runway 27L in the rain.
+[Get 27 LEFT free on iPhone and iPad](https://apps.apple.com/app/apple-store/id6847284000?pt=120290037&ct=gh-home&mt=8). Fly the [Cessna 172S over Oxfordshire](https://wudwerd.github.io/27-left/#cessna), the A380, Concorde, the 747-400 and the F/A-18 Super Hornet free.
+
+**Can you beat 81 at Heathrow?** From Home, tap **Fly anywhere → Oxford → Final approach**. This flight is free. [World Flight](https://wudwerd.github.io/27-left/iphone/?ct=gh-home#world-flight) unlocks the other routes across 12,680 airports for £4.99 in the UK or $4.99 in the US, paid once.
+
+The separate Mac preview has the original four aircraft. Take Concorde out of Heathrow and climb to Mach 2, fly over Manhattan at night from the window seat, or try landing a 747 on Heathrow's runway 27L in the rain.
 
 I started it so I could fly Concorde with my son, and got a bit carried away.
 
